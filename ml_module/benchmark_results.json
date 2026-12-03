@@ -1,0 +1,272 @@
+{
+  "mode": "quick",
+  "n_train": 179823,
+  "n_val": 21345,
+  "n_test": 21345,
+  "n_eval_users_ranking": 150,
+  "top_k": 10,
+  "weighted_hybrid_weights": {
+    "UCF": 0.1,
+    "Item-CF": 0.3,
+    "MF": 0.1,
+    "CBF": 0.5
+  },
+  "stacking_meta_weights": {
+    "UCF": 0.1501,
+    "Item-CF": 0.2797,
+    "MF": 0.1139,
+    "CBF": 0.5311,
+    "intercept": -0.3136
+  },
+  "xgboost_feature_importances": {
+    "cbf_cosine": 0.4691,
+    "genre_affinity": 0.174,
+    "svd_score": 0.1109,
+    "user_mean": 0.0598,
+    "book_mean": 0.0517,
+    "author_match_count": 0.0422,
+    "user_std": 0.0367,
+    "book_std": 0.0249,
+    "book_count": 0.0083,
+    "log_ratings_count": 0.0072,
+    "user_count": 0.0067,
+    "num_pages": 0.0051,
+    "pub_year": 0.0034
+  },
+  "metrics": [
+    {
+      "track": "Classic Baselines",
+      "model": "UCF",
+      "RMSE": 0.9437,
+      "MAE": 0.7198,
+      "Precision@10": 0.0047,
+      "Recall@10": 0.0059,
+      "NDCG@10": 0.0049,
+      "HitRate@10": 0.0467,
+      "fit_sec": 0.74,
+      "eval_sec": 0.37
+    },
+    {
+      "track": "Classic Baselines",
+      "model": "Item-CF",
+      "RMSE": 0.8667,
+      "MAE": 0.6496,
+      "Precision@10": 0.0213,
+      "Recall@10": 0.0317,
+      "NDCG@10": 0.0248,
+      "HitRate@10": 0.18,
+      "fit_sec": 3.44,
+      "eval_sec": 0.51
+    },
+    {
+      "track": "Classic Baselines",
+      "model": "CBF",
+      "RMSE": 0.8539,
+      "MAE": 0.6568,
+      "Precision@10": 0.0527,
+      "Recall@10": 0.0716,
+      "NDCG@10": 0.0806,
+      "HitRate@10": 0.38,
+      "fit_sec": 1.51,
+      "eval_sec": 4.94
+    },
+    {
+      "track": "Track 1 (ML)",
+      "model": "BiasedMF",
+      "RMSE": 1.0215,
+      "MAE": 0.7847,
+      "Precision@10": 0.008,
+      "Recall@10": 0.0098,
+      "NDCG@10": 0.0128,
+      "HitRate@10": 0.08,
+      "fit_sec": 7.96,
+      "eval_sec": 0.52
+    },
+    {
+      "track": "Track 1 (ML)",
+      "model": "XGBoost",
+      "RMSE": 0.8376,
+      "MAE": 0.637,
+      "Precision@10": 0.0347,
+      "Recall@10": 0.0509,
+      "NDCG@10": 0.05,
+      "HitRate@10": 0.3,
+      "fit_sec": 15.82,
+      "eval_sec": 72.35
+    },
+    {
+      "track": "Track 1 (ML)",
+      "model": "NCF",
+      "RMSE": 0.8738,
+      "MAE": 0.6916,
+      "Precision@10": 0.0027,
+      "Recall@10": 0.0033,
+      "NDCG@10": 0.0049,
+      "HitRate@10": 0.0267,
+      "fit_sec": 4.3,
+      "eval_sec": 0.75
+    },
+    {
+      "track": "Track 2 (Hybrid)",
+      "model": "WeightedHybrid",
+      "RMSE": 0.8447,
+      "MAE": 0.6498,
+      "Precision@10": 0.0613,
+      "Recall@10": 0.0844,
+      "NDCG@10": 0.0933,
+      "HitRate@10": 0.3867,
+      "fit_sec": 18.18,
+      "eval_sec": 1.72
+    },
+    {
+      "track": "Track 2 (Hybrid)",
+      "model": "SwitchingHybrid",
+      "RMSE": 0.9065,
+      "MAE": 0.7004,
+      "Precision@10": 0.0387,
+      "Recall@10": 0.0507,
+      "NDCG@10": 0.0556,
+      "HitRate@10": 0.2733,
+      "fit_sec": 0.82,
+      "eval_sec": 0.57
+    },
+    {
+      "track": "Track 2 (Hybrid)",
+      "model": "CascadeHybrid",
+      "RMSE": 0.9284,
+      "MAE": 0.7211,
+      "Precision@10": 0.0167,
+      "Recall@10": 0.0192,
+      "NDCG@10": 0.0268,
+      "HitRate@10": 0.1467,
+      "fit_sec": 0.82,
+      "eval_sec": 3.15
+    },
+    {
+      "track": "Track 2 (Hybrid)",
+      "model": "StackingHybrid",
+      "RMSE": 0.8434,
+      "MAE": 0.6473,
+      "Precision@10": 0.058,
+      "Recall@10": 0.0814,
+      "NDCG@10": 0.0885,
+      "HitRate@10": 0.3933,
+      "fit_sec": 2.35,
+      "eval_sec": 2.0
+    }
+  ],
+  "sample_user_id": 2043,
+  "sample_recommendations": {
+    "XGBoost": [
+      {
+        "book_id": 175,
+        "score": 4.6991,
+        "title": "The Last Olympian (Percy Jackson and the Olympians, #5)",
+        "authors": "Rick Riordan",
+        "reason": "Điểm dự đoán 4.70★ từ mô hình XGBoost"
+      },
+      {
+        "book_id": 428,
+        "score": 4.6872,
+        "title": "The Mark of Athena (The Heroes of Olympus, #3)",
+        "authors": "Rick Riordan",
+        "reason": "Điểm dự đoán 4.69★ từ mô hình XGBoost"
+      },
+      {
+        "book_id": 159,
+        "score": 4.6808,
+        "title": "The Battle of the Labyrinth (Percy Jackson and the Olympians, #4)",
+        "authors": "Rick Riordan",
+        "reason": "Điểm dự đoán 4.68★ từ mô hình XGBoost"
+      },
+      {
+        "book_id": 9740,
+        "score": 4.6801,
+        "title": "Percy Jackson and the Sword of Hades (Percy Jackson and the Olympians, #4.5)",
+        "authors": "Rick Riordan",
+        "reason": "Điểm dự đoán 4.68★ từ mô hình XGBoost"
+      },
+      {
+        "book_id": 8599,
+        "score": 4.6793,
+        "title": "Vampire Knight, Vol. 4 (Vampire Knight, #4)",
+        "authors": "Matsuri Hino, Nancy Thistlethwaite",
+        "reason": "Điểm dự đoán 4.68★ từ mô hình XGBoost"
+      }
+    ],
+    "WeightedHybrid": [
+      {
+        "book_id": 159,
+        "score": 4.6011,
+        "title": "The Battle of the Labyrinth (Percy Jackson and the Olympians, #4)",
+        "authors": "Rick Riordan",
+        "reason": "Lai có trọng số (CBF:0.50, Item-CF:0.30, UCF:0.10) · 4.60★"
+      },
+      {
+        "book_id": 175,
+        "score": 4.5339,
+        "title": "The Last Olympian (Percy Jackson and the Olympians, #5)",
+        "authors": "Rick Riordan",
+        "reason": "Lai có trọng số (CBF:0.50, Item-CF:0.30, UCF:0.10) · 4.53★"
+      },
+      {
+        "book_id": 7314,
+        "score": 4.4327,
+        "title": "Cardcaptor Sakura: Master of the Clow, Vol. 1 (Cardcaptor Sakura, #7)",
+        "authors": "Clamp",
+        "reason": "Lai có trọng số (CBF:0.50, Item-CF:0.30, UCF:0.10) · 4.43★"
+      },
+      {
+        "book_id": 5780,
+        "score": 4.3891,
+        "title": "Shugo Chara!, Vol. 1: Who Do You Want to Be?",
+        "authors": "Peach-Pit",
+        "reason": "Lai có trọng số (CBF:0.50, Item-CF:0.30, UCF:0.10) · 4.39★"
+      },
+      {
+        "book_id": 163,
+        "score": 4.3776,
+        "title": "The Lost Hero (The Heroes of Olympus, #1)",
+        "authors": "Rick Riordan",
+        "reason": "Lai có trọng số (CBF:0.50, Item-CF:0.30, UCF:0.10) · 4.38★"
+      }
+    ],
+    "CascadeHybrid": [
+      {
+        "book_id": 2369,
+        "score": 4.7187,
+        "title": "Half-Blood (Covenant, #1)",
+        "authors": "Jennifer L. Armentrout",
+        "reason": "Cascade (MF->CBF): Khớp nội dung & thể loại (Fantasy, Mythology, Paranormal) · 4.72★"
+      },
+      {
+        "book_id": 355,
+        "score": 4.7104,
+        "title": "Graceling (Graceling Realm, #1)",
+        "authors": "Kristin Cashore",
+        "reason": "Cascade (MF->CBF): Khớp nội dung & thể loại (Adventure, Fantasy, Fiction) · 4.71★"
+      },
+      {
+        "book_id": 183,
+        "score": 4.7093,
+        "title": "Clockwork Angel (The Infernal Devices, #1)",
+        "authors": "Cassandra Clare",
+        "reason": "Cascade (MF->CBF): Khớp nội dung & thể loại (Fantasy, Historical Fiction, Paranormal) · 4.71★"
+      },
+      {
+        "book_id": 393,
+        "score": 4.7041,
+        "title": "Throne of Glass (Throne of Glass, #1)",
+        "authors": "Sarah J. Maas",
+        "reason": "Cascade (MF->CBF): Khớp nội dung & thể loại (Fantasy, Fiction, Magic) · 4.70★"
+      },
+      {
+        "book_id": 3052,
+        "score": 4.704,
+        "title": "The Warrior Heir (The Heir Chronicles, #1)",
+        "authors": "Cinda Williams Chima",
+        "reason": "Cascade (MF->CBF): Khớp nội dung & thể loại (Fantasy, Fiction, Magic) · 4.70★"
+      }
+    ]
+  }
+}
