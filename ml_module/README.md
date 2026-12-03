@@ -1,27 +1,35 @@
-# `ml_module` — Module Machine Learning & Lọc kết hợp (Hybrid Filtering)
+# `ml_module` — Module Machine Learning & Hybrid Filtering
 
-Thư mục này triển khai **2 phương án song song** cho hệ thống gợi ý sách (Goodbooks-10k + `books_mapped.jsonl`), tách biệt khỏi `ucf.py` và `content_filtering.py` để dễ đánh giá đối chứng và tích hợp trực tiếp vào kiến trúc **K3**.
+Thư mục này triển khai độc lập các thuật toán gợi ý hướng **Machine Learning**, **Lọc kết hợp (Hybrid Filtering)** và bộ đánh giá đối chứng thống nhất trên tập Goodbooks-10k + `books_mapped.jsonl`.
 
-## 1. Cấu trúc module
+Toàn bộ mã nguồn nằm gói gọn trong `ml_module/`, không chỉnh sửa các file hiện có (`ucf.py`, `content_filtering.py`, `app_demo/`, `data/`) để tránh xung đột khi merge.
 
-* `base.py`: Interface chung `BaseRecommender` (`fit`, `attach_catalog`, `predict_rating`, `predict_batch`, `recommend(user_id, top_k)` trả về `{book_id, score, title, authors, reason}`).
-* `data_loader.py`: Đọc `data/*.csv` và `books_mapped.jsonl`, lọc stop-tags/stop-genres, chuẩn hóa nhãn đồng nghĩa và tách tag ghép (`TAG_SYNONYMS`, `COMPOUND_TAGS`), chia tập `train / val / test` theo từng người dùng (chống rò rỉ dữ liệu), xây dựng ma trận TF-IDF (12.000 đặc trưng).
-* `classic_models.py`: Phiên bản ma trận thưa (`scipy.sparse.csr_matrix`) của các thuật toán cơ sở:
-  * `SparseUserCF` (User-Based CF)
-  * `SparseItemCF` (Item-Based CF — Adjusted Cosine)
-  * `ContentBasedModel` (TF-IDF + Cosine + hồ sơ trọng số)
-* `ml_models.py` (**Phương án 1 — Model-Based Machine Learning**):
-  * `BiasedMFModel`: Matrix Factorization có bias học qua PyTorch AdamW (lưu/tải `.npz`).
-  * `XGBoostRecommender`: Trích xuất 13 đặc trưng `(user, book, interaction)` hoàn toàn từ `train_df` (`user_mean`, `book_mean`, `cbf_cosine`, `genre_affinity`, `author_match_count`, `svd_score`, ...).
-  * `NCFRecommender`: Neural Collaborative Filtering (PyTorch NeuMF: GMF + MLP).
-* `hybrid_models.py` (**Phương án 2 — Lọc kết hợp / Hybrid Filtering**):
-  * `WeightedHybridRecommender`: Tổ hợp tuyến tính có trọng số tối ưu trên `val_df`.
-  * `SwitchingHybridRecommender`: Chuyển mạch chiến lược theo số lượt chấm $n_u$ của độc giả (xử lý Cold-Start).
-  * `CascadeHybridRecommender`: Lọc 2 tầng (`MF` lấy Top-100 ứng viên → `CBF` xếp hạng lại Top-K kèm giải thích).
-  * `StackingHybridRecommender`: Meta-model `Ridge` học trọng số kết hợp các thuật toán cơ sở trên `val_df`.
-* `evaluate.py`: Script benchmark chạy cùng lúc cả 10 mô hình trên 1 bộ chia chuẩn, xuất `RMSE`, `MAE`, `Precision@10`, `Recall@10`, `NDCG@10`, `HitRate@10`.
+## 1. Chức năng chính đã làm
 
-## 2. Cách cài đặt & chạy Benchmark
+1. **Chuẩn hóa dữ liệu & chống rò rỉ (`data_loader.py`):**
+   * Hợp nhất `books.csv`, `tags.csv`, `book_tags.csv` và `books_mapped.jsonl`.
+   * Lọc stop-tags/stop-genres, chuẩn hóa từ đồng nghĩa và tách tag ghép (`TAG_SYNONYMS`, `COMPOUND_TAGS`), tạo ma trận TF-IDF 12.000 chiều.
+   * Chia tập `train / val / test` (80/10/10) phân tầng theo từng người dùng.
+2. **Interface thống nhất chuẩn K3 (`base.py`):**
+   * Lớp cơ sở `BaseRecommender` thống nhất `fit`, `attach_catalog`, `predict_rating`, `predict_batch`, `score_all_items` và `recommend(user_id, top_k)` trả về `{book_id, score, title, authors, reason}`.
+3. **3 nhóm thuật toán (tổng 10 mô hình):**
+   * **Classic Baselines (`classic_models.py`):** Bản ma trận thưa (`csr_matrix`) cho `SparseUserCF`, `SparseItemCF` (Adjusted Cosine), `ContentBasedModel` (TF-IDF + hồ sơ trọng số) để chạy chung benchmark và làm đầu vào cho Hybrid.
+   * **Track 1 — Model-Based ML (`ml_models.py`):** `BiasedMFModel` (PyTorch, `.npz`), `XGBoostRecommender` (13 đặc trưng user/item/interaction + early stopping trên `val`, `.pkl`), `NCFRecommender` (PyTorch NeuMF: GMF + MLP, `.pt`).
+   * **Track 2 — Hybrid Filtering (`hybrid_models.py`):** `WeightedHybridRecommender` (tổ hợp tuyến tính tối ưu trên `val`), `SwitchingHybridRecommender` (xử lý cold-start theo số lượt chấm $n_u$), `CascadeHybridRecommender` (lọc 2 tầng MF → CBF), `StackingHybridRecommender` (meta-model Ridge trên `val`).
+4. **Đánh giá đối chứng (`evaluate.py`):**
+   * Đo đồng thời cả 10 mô hình trên cùng bộ chia với 6 chỉ số: `RMSE`, `MAE`, `Precision@10`, `Recall@10`, `NDCG@10`, `HitRate@10`.
+
+## 2. Các file chính trong `ml_module/`
+
+* `base.py` — Lớp cơ sở `BaseRecommender`
+* `data_loader.py` — Tiền xử lý metadata, chuẩn hóa tag/genre, chia `train/val/test`, dựng TF-IDF
+* `classic_models.py` — `SparseUserCF`, `SparseItemCF`, `ContentBasedModel`
+* `ml_models.py` — `BiasedMFModel`, `XGBoostRecommender`, `NCFRecommender`
+* `hybrid_models.py` — `Weighted`, `Switching`, `Cascade`, `Stacking` Hybrid
+* `evaluate.py` — Script chạy benchmark & xuất báo cáo
+* `requirements.txt`, `benchmark_results.md`, `benchmark_results.json`
+
+## 3. Cách cài đặt & chạy nhanh
 
 Chạy từ thư mục gốc `Recommendation_system/`:
 
@@ -29,22 +37,20 @@ Chạy từ thư mục gốc `Recommendation_system/`:
 # Cài đặt thư viện cần thiết cho ml_module
 pip install -r ml_module/requirements.txt
 
-# Chế độ nhanh (~2.000 người dùng) để kiểm thử & lấy số liệu nhanh
+# Chạy benchmark nhanh (~2.000 người dùng)
 python -m ml_module.evaluate --mode quick
 
-# Chế độ toàn bộ dữ liệu (53.424 người dùng, ~5.97 triệu ratings) + lưu checkpoint
+# Chạy toàn bộ dữ liệu (53.424 người dùng, ~5.97 triệu ratings) + lưu checkpoint
 python -m ml_module.evaluate --mode full --save-models
 ```
 
 Kết quả được lưu tại `ml_module/benchmark_results.md` và `ml_module/benchmark_results.json`.
 
-## 3. Tích hợp với kiến trúc K3 / Backend
-
-Mọi mô hình đều kế thừa `BaseRecommender` và có cùng hàm gọi:
+## 4. Tích hợp với kiến trúc K3 / Backend
 
 ```python
 recs = model.recommend(user_id=2043, top_k=10, exclude_seen=True)
 # -> [{"book_id": ..., "score": ..., "title": ..., "authors": ..., "reason": ...}, ...]
 ```
 
-Khi nạp lại checkpoint đã lưu (`.npz` của `BiasedMFModel` hoặc `.pt` của `NCFRecommender`), gọi thêm `model.attach_catalog(train_df, books_df)` để khôi phục `books_meta` và tập sách đã đọc `user_seen` trước khi gọi `recommend()`.
+Khi nạp lại checkpoint đã lưu (`.npz` của `BiasedMFModel` hoặc `.pt` của `NCFRecommender`), gọi thêm `model.attach_catalog(train_df, books_df)` để khôi phục `books_meta` và `user_seen` trước khi gọi `recommend()`.
