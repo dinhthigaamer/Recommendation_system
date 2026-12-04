@@ -1,0 +1,335 @@
+[
+ {
+  "seq": 0,
+  "type": "run_started",
+  "t_ms": 0,
+  "payload": {
+   "stream": "s1",
+   "user_id": 1,
+   "flags": {
+    "use_profiler": true,
+    "use_planner": true,
+    "use_verifier": true,
+    "use_critic": true,
+    "use_revision": true
+   }
+  }
+ },
+ {
+  "seq": 1,
+  "type": "edge",
+  "t_ms": 0,
+  "payload": {
+   "from": "ui",
+   "to": "api",
+   "label": "s1"
+  }
+ },
+ {
+  "seq": 2,
+  "type": "edge",
+  "t_ms": 1,
+  "payload": {
+   "from": "api",
+   "to": "controller",
+   "label": "s1"
+  }
+ },
+ {
+  "seq": 3,
+  "type": "step_started",
+  "t_ms": 1,
+  "payload": {
+   "step": "S0",
+   "kind": "code",
+   "agent": null,
+   "component": "sqlite",
+   "from": []
+  }
+ },
+ {
+  "seq": 4,
+  "type": "edge",
+  "t_ms": 1,
+  "payload": {
+   "from": "controller",
+   "to": "sqlite",
+   "label": "S0"
+  }
+ },
+ {
+  "seq": 5,
+  "type": "step_finished",
+  "t_ms": 1,
+  "payload": {
+   "step": "S0",
+   "status": "ok",
+   "ms": 0,
+   "tokens_in": 0,
+   "tokens_out": 0
+  }
+ },
+ {
+  "seq": 6,
+  "type": "step_started",
+  "t_ms": 2,
+  "payload": {
+   "step": "S1",
+   "kind": "llm",
+   "agent": "Profiler",
+   "component": "profiler",
+   "from": [
+    "S0"
+   ]
+  }
+ },
+ {
+  "seq": 7,
+  "type": "edge",
+  "t_ms": 2,
+  "payload": {
+   "from": "controller",
+   "to": "profiler",
+   "label": "S1"
+  }
+ },
+ {
+  "seq": 8,
+  "type": "edge",
+  "t_ms": 2,
+  "payload": {
+   "from": "profiler",
+   "to": "openai",
+   "label": "S1"
+  }
+ },
+ {
+  "seq": 9,
+  "type": "step_finished",
+  "t_ms": 2,
+  "payload": {
+   "step": "S1",
+   "status": "fallback",
+   "ms": 1,
+   "tokens_in": 0,
+   "tokens_out": 0
+  }
+ },
+ {
+  "seq": 10,
+  "type": "step_started",
+  "t_ms": 3,
+  "payload": {
+   "step": "S2",
+   "kind": "code",
+   "agent": null,
+   "component": "controller",
+   "from": [
+    "S1"
+   ]
+  }
+ },
+ {
+  "seq": 11,
+  "type": "step_finished",
+  "t_ms": 3,
+  "payload": {
+   "step": "S2",
+   "status": "ok",
+   "ms": 0,
+   "tokens_in": 0,
+   "tokens_out": 0
+  }
+ },
+ {
+  "seq": 12,
+  "type": "step_started",
+  "t_ms": 4,
+  "payload": {
+   "step": "S3",
+   "kind": "code",
+   "agent": null,
+   "component": "tools",
+   "from": [
+    "S2"
+   ]
+  }
+ },
+ {
+  "seq": 13,
+  "type": "edge",
+  "t_ms": 4,
+  "payload": {
+   "from": "controller",
+   "to": "tools",
+   "label": "S3"
+  }
+ },
+ {
+  "seq": 14,
+  "type": "edge",
+  "t_ms": 4,
+  "payload": {
+   "from": "tools",
+   "to": "sqlite",
+   "label": "S3"
+  }
+ },
+ {
+  "seq": 15,
+  "type": "step_finished",
+  "t_ms": 5,
+  "payload": {
+   "step": "S3",
+   "status": "ok",
+   "ms": 1,
+   "tokens_in": 0,
+   "tokens_out": 0
+  }
+ },
+ {
+  "seq": 16,
+  "type": "step_started",
+  "t_ms": 5,
+  "payload": {
+   "step": "S4",
+   "kind": "llm",
+   "agent": "Verifier",
+   "component": "verifier",
+   "from": [
+    "S3"
+   ]
+  }
+ },
+ {
+  "seq": 17,
+  "type": "edge",
+  "t_ms": 5,
+  "payload": {
+   "from": "controller",
+   "to": "verifier",
+   "label": "S4"
+  }
+ },
+ {
+  "seq": 18,
+  "type": "edge",
+  "t_ms": 6,
+  "payload": {
+   "from": "verifier",
+   "to": "openai",
+   "label": "S4"
+  }
+ },
+ {
+  "seq": 19,
+  "type": "step_finished",
+  "t_ms": 6,
+  "payload": {
+   "step": "S4",
+   "status": "fallback",
+   "ms": 1,
+   "tokens_in": 0,
+   "tokens_out": 0
+  }
+ },
+ {
+  "seq": 20,
+  "type": "step_started",
+  "t_ms": 7,
+  "payload": {
+   "step": "S5",
+   "kind": "code",
+   "agent": null,
+   "component": "controller",
+   "from": [
+    "S4"
+   ]
+  }
+ },
+ {
+  "seq": 21,
+  "type": "step_finished",
+  "t_ms": 7,
+  "payload": {
+   "step": "S5",
+   "status": "ok",
+   "ms": 0,
+   "tokens_in": 0,
+   "tokens_out": 0
+  }
+ },
+ {
+  "seq": 22,
+  "type": "step_started",
+  "t_ms": 7,
+  "payload": {
+   "step": "S8",
+   "kind": "code",
+   "agent": null,
+   "component": "controller",
+   "from": [
+    "S5"
+   ]
+  }
+ },
+ {
+  "seq": 23,
+  "type": "step_finished",
+  "t_ms": 7,
+  "payload": {
+   "step": "S8",
+   "status": "ok",
+   "ms": 0,
+   "tokens_in": 0,
+   "tokens_out": 0
+  }
+ },
+ {
+  "seq": 24,
+  "type": "step_started",
+  "t_ms": 8,
+  "payload": {
+   "step": "S9",
+   "kind": "code",
+   "agent": null,
+   "component": "sqlite",
+   "from": [
+    "S8"
+   ]
+  }
+ },
+ {
+  "seq": 25,
+  "type": "edge",
+  "t_ms": 8,
+  "payload": {
+   "from": "controller",
+   "to": "sqlite",
+   "label": "S9"
+  }
+ },
+ {
+  "seq": 26,
+  "type": "step_finished",
+  "t_ms": 8,
+  "payload": {
+   "step": "S9",
+   "status": "ok",
+   "ms": 1,
+   "tokens_in": 0,
+   "tokens_out": 0
+  }
+ },
+ {
+  "seq": 27,
+  "type": "run_finished",
+  "t_ms": 8,
+  "payload": {
+   "status": "fallback",
+   "label": "hồ sơ đơn giản; xếp hạng cổ điển",
+   "ms": 8,
+   "llm_calls": 0
+  }
+ }
+]
