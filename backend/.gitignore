@@ -1,0 +1,8 @@
+*.db
+*.db-wal
+*.db-shm
+*.tmp
+.env
+__pycache__/
+.pytest_cache/
+eval_out/

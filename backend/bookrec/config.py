@@ -1,0 +1,19 @@
+"""Hằng số cấu hình của luồng K3."""
+POOL = 30
+TOP = 10
+SOURCE_N = 100
+RRF_K = 60
+DEFAULT_SOURCES = ("user_cf", "item_cf", "svd", "tfidf_anchor", "popularity")
+RRF_WEIGHTS = {"user_cf": 1.0, "item_cf": 2.0, "svd": 1.0, "tfidf_anchor": 1.0, "popularity": 0.5}  # tuned on validation
+ALPHA = 0.0  # tuned on 60 validation users: NDCG@10 falls as alpha rises
+SEARCH_ALPHA = 0.5  # the alpha tuning has no query, so it says nothing about search
+CALL_TIMEOUT_S = 12.0
+STREAM_BUDGET_S = {"s1": 30.0, "search": 30.0, "s2": 40.0, "s3": 30.0}
+WEB_SEARCH_TIMEOUT_S = 25.0
+MAX_REVISIONS = 1
+MIN_NEW_CANDIDATES = 3
+QUERY_MAX_CHARS = 500
+WEB_TOP = 5
+WEB_RECENT_MONTHS = 24
+PROFILE_REFRESH_AFTER = 3
+DEMO_USERS = (2043, 1029, 496, 34590, 12874)  # last two: fewest and most ratings, lowest id on ties
