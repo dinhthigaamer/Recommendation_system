@@ -1,302 +1,423 @@
-// Data is precomputed by pipeline/prep.py into data/demo-data.js (a script, so the page also works from file://).
-const D = window.DEMO_DATA;
-const B = D.books, LOCAL = new Set(D.local);
+// Home page reads the real API (backend/bookrec/api.py); books come from each stream's payload.books.
 const nf = new Intl.NumberFormat('vi-VN');
-const view = document.getElementById('view'), drawer = document.getElementById('drawer');
-const state = { user: null, page: 'login', algo: 'ucf', more: {}, q: '', genre: '', sort: 'n' };
-const U = () => D.users[state.user];
+const view = document.getElementById('view');
+// flags: the ablation switches sent with the stream-1 rerun; critic and revision are not built yet, so they stay false.
+const state = { user: null, page: 'login', home: null, runs: {}, gen: 0, error: '', rerun: null, nfm: null, fbBusy: false,
+  flags: { use_profiler: true, use_planner: true, use_verifier: true, use_critic: false, use_revision: false } };
+let rerunGen = 0;
 
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-const short = t => t.replace(/\s*\([^)]*\)\s*$/, '');
-const series = t => (t.match(/\(([^)]*)\)\s*$/) || [])[1] || '';
-const hash = s => { let h = 7; for (const ch of s) h = (h * 31 + ch.codePointAt(0)) | 0; return Math.abs(h); };
-const pct = (v, max) => Math.max(2, Math.round(v / max * 100));
-const first = a => a.split(',')[0].trim();
+const short = t => String(t ?? '').replace(/\s*\([^)]*\)\s*$/, '');
+const hash = s => { let h = 7; for (const ch of String(s)) h = (h * 31 + ch.codePointAt(0)) | 0; return Math.abs(h); };
+const names = a => Array.isArray(a) ? a.join(', ') : String(a ?? '');
+const first = a => names(a).split(',')[0].trim();
 const stars = n => '★'.repeat(n);
-const safeUrl = u => /^https:\/\/[^\s"'<>]+$/.test(u) ? u : '';
+// Web content is untrusted (spec:266): only absolute https links become hrefs.
+const safeUrl = u => { try { const x = new URL(String(u)); return x.protocol === 'https:' ? x.href : ''; } catch { return ''; } };
+const json = v => esc(JSON.stringify(v, null, 2));
+
+async function api(path, body) {
+  let r;
+  try {
+    r = await fetch(path, body === undefined ? undefined : { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
+  } catch { throw new Error('Không kết nối được máy chủ.'); }
+  if (r.status >= 400) {
+    const d = await r.json().catch(() => ({}));
+    throw new Error(`Lỗi ${r.status}: ${typeof d.detail === 'string' ? d.detail : 'yêu cầu không thực hiện được.'}`);
+  }
+  return r.json();
+}
 
 function cover(title, author, size) {
   const who = first(author).split(' ').pop();
   return `<div class="cover c${hash(title) % 8}${size ? ' ' + size : ''}" aria-hidden="true"><span class="cv-t" lang="en">${esc(short(title))}</span><span class="cv-a">${esc(who)}</span></div>`;
 }
-const bookCover = (id, size) => cover(B[id].t, B[id].a, size);
-const coverBtn = (id, size) => `<button class="cover-btn" data-go="book-${id}" aria-label="Mở ${esc(B[id].t)}">${bookCover(id, size)}</button>`;
-const titleBtn = id => `<button class="title-btn" data-go="book-${id}">${esc(short(B[id].t))}</button>`;
-const row = (id, body) => `<div class="row">${coverBtn(id, 'sm')}<div class="row-body">${titleBtn(id)}<span class="author">${esc(B[id].a)}${B[id].y ? ` · ${B[id].y}` : ''}</span>${body}</div></div>`;
-const tile = (id, extra) => `<div class="tile">${coverBtn(id)}<span class="t">${esc(short(B[id].t))}</span><span class="m">${extra || `<span class="star">★</span> <span class="num">${B[id].r.toFixed(2)}</span> · ${esc(first(B[id].a))}`}</span></div>`;
-const step = (n, title, tags, body) => `<li class="step"><span class="dot">${n}</span><div class="step-body"><div class="step-title"><b>${title}</b>${tags}</div>${body}</div></li>`;
-const moreBtn = (key, total) => total > 5 ? `<button class="more" data-more="${key}">${state.more[key] ? 'Thu gọn' : `Xem cả ${total} cuốn`}</button>` : '';
-const take = (list, key) => state.more[key] ? list : list.slice(0, 5);
-const AVATAR = ['var(--c4)', 'var(--c1)', 'var(--c0)'];
+const row = (card, body, open) => `<div class="row">${cover(card.title, card.authors, 'sm')}<div class="row-body"><button class="title-btn" ${open}>${esc(short(card.title))}</button><span class="author">${esc(names(card.authors))}</span>${body}</div></div>`;
+const tile = (h, extra) => `<div class="tile">${cover(h.title, h.authors)}<span class="t">${esc(short(h.title))}</span><span class="m">${extra}</span></div>`;
+const step = (n, title, tags, body) => `<li class="step"><span class="dot">${esc(n)}</span><div class="step-body"><div class="step-title"><b>${title}</b>${tags}</div>${body}</div></li>`;
+const chips = (list, cls = '') => list.length ? `<div class="chips">${list.map(x => `<span class="chip ${cls}">${esc(x)}</span>`).join('')}</div>` : '';
+const wfUrl = run => `workflow/?user=${state.user}${run ? `&run=${encodeURIComponent(run)}` : ''}`;
 
 /* ---------- login ---------- */
-function renderLogin() {
+function renderLogin(users) {
   view.innerHTML = `<div class="login">
     <div class="head"><div><span class="eyebrow">Bản demo · dữ liệu Goodbooks-10k + mô tả đã crawl</span><h1>Đăng nhập</h1>
-      <p>Chọn một tài khoản demo. Mỗi tài khoản là một độc giả thật trong <span class="num">ratings.csv</span>; lịch sử chấm điểm của họ là đầu vào cho cả 3 luồng gợi ý.</p></div></div>
-    <div class="accounts">${D.users.map((u, i) => `<button class="account" data-login="${i}">
-      <span class="avatar" style="background:${AVATAR[i]}">#${String(u.id).slice(-2)}</span>
-      <span><b>${esc(u.pref.profile.domain_vi)}</b><span class="num note">Độc giả #${u.id} · ${u.n} lượt chấm · TB ${u.mean.toFixed(2)}★</span></span>
-      <span class="go">Đăng nhập</span></button>`).join('')}</div>
-    <section><span class="eyebrow">Sau khi đăng nhập</span>
-      <div class="flow"><span class="pill">Lịch sử chấm điểm</span><span class="arrow">→</span>
-        <span class="pill p1">1 · Theo sở thích</span><span class="pill p2">2 · Từ web</span><span class="pill p3">3 · Thuật toán ML</span>
-        <span class="arrow">→</span><span class="pill">Trang chủ: 3 cột gợi ý</span><span class="arrow">→</span><span class="pill">Tab Tìm kiếm</span></div>
-      <p class="note">Ba luồng chạy độc lập. Kết quả trong bản demo được tính sẵn ngày 11/11/2026: luồng 1 và 2 do LLM agent chạy thật, luồng 3 chạy thuật toán trên toàn bộ ${nf.format(D.meta.n_ratings)} lượt chấm.</p>
-    </section></div>`;
+      <p>Chọn một tài khoản demo. Mỗi tài khoản là một độc giả thật trong <span class="num">ratings.csv</span>; lịch sử chấm điểm của họ là đầu vào cho các luồng gợi ý.</p></div></div>
+    ${state.error ? `<p class="note" role="alert">${esc(state.error)}</p>` : ''}
+    <div class="accounts">${users.map((u, i) => `<button class="account" data-login="${u.id}">
+      <span class="avatar" style="background:var(--c${[4, 1, 0][i % 3]})">#${String(u.id).slice(-2)}</span>
+      <span><b>Độc giả #${u.id}</b><span class="num note">${u.n} lượt chấm · TB ${Number(u.mean).toFixed(2)}★</span></span>
+      <span class="go">Đăng nhập</span></button>`).join('')}</div></div>`;
 }
 
-/* ---------- lane 1: preferences ---------- */
-function lanePref(u) {
-  const p = u.pref.profile, maxW = Math.max(...p.genres.map(g => g.weight));
-  const recs = take(u.pref.recs, 'pref').map(x => {
-    const chips = [...x.genres.slice(0, 3).map(g => `<span class="chip">${esc(g)}</span>`),
-      ...x.authors.map(a => `<span class="chip">Tác giả: ${esc(a)}</span>`),
-      ...x.themes.map(t => `<span class="chip k">#${esc(t)}</span>`),
-      ...x.avoid.map(a => `<span class="chip x">${esc(a)}</span>`)].join('');
-    return row(x.b, `<div class="score"><span class="num">điểm ${x.score.toFixed(3)}</span></div><div class="chips">${chips}</div>`);
+/* ---------- lanes ---------- */
+const STATUS_VI = { ok: 'xong', fallback: 'dự phòng', skipped: 'bỏ qua', error: 'lỗi', running: 'đang chạy' };
+const KIND = { llm: 'LLM', tool: 'tool' };
+const FIT_VI = { strong: 'rất hợp', ok: 'hợp', weak: 'yếu' };
+
+function stepRow(s) {
+  const tags = `<span class="tag">${KIND[s.kind] || 'code'}</span>${s.agent ? `<span class="tag plain">${esc(s.agent)}</span>` : ''}`
+    + `<span class="tag st st-${esc(s.status)}">${esc(STATUS_VI[s.status] || s.status)}</span><span class="tag plain">${s.ms ?? 0} ms</span>`
+    + (s.tokens_in || s.tokens_out ? `<span class="tag plain">${nf.format(s.tokens_in)} → ${nf.format(s.tokens_out)} token</span>` : '');
+  const io = [['Đầu vào', s.input], ['Đầu ra', s.output]].filter(([, v]) => v != null).map(([k, v]) => `<div class="eyebrow">${k}</div><pre class="code io-json">${json(v)}</pre>`).join('');
+  return step(s.step, esc(s.step), tags, `${s.error ? `<p class="note">${esc(s.error)}</p>` : ''}<details><summary>Đầu vào và đầu ra</summary>${io}</details>`);
+}
+
+const ranksOf = x => Object.entries(x.ranks || {}).map(([m, r]) => `${m} #${r}`);
+
+function lane(no, cls, title, kind, s, body) {
+  const d = state.runs[no], run = d?.run?.run_id || s.payload?.run_id;
+  const labels = [...new Set([...(s.payload?.labels || []), ...(s.saved ? ['kết quả lưu sẵn'] : [])])];
+  const live = s.running ? '<span class="note" role="status">Đang chạy…</span>' : '';
+  return `<article class="lane ${cls}" aria-labelledby="lane${no}">
+    <div class="lane-head"><span class="lane-no">${no}</span><div><h2 id="lane${no}">${title}</h2><span class="kind">${kind}</span>
+      ${run ? ` <a class="note" href="${esc(wfUrl(run))}" target="_blank" rel="noopener">Xem sơ đồ</a>` : ''}</div></div>
+    ${labels.length || live ? `<div class="chips">${labels.map(l => `<span class="chip k">${esc(l)}</span>`).join('')}${live}</div>` : ''}${body}</article>`;
+}
+
+function blocks(input, steps, out) {
+  return `<div class="block"><span class="eyebrow">Đầu vào</span><div class="io">${input}</div></div>
+    <div class="block"><span class="eyebrow">Các bước</span>${steps.length ? `<ol class="steps">${steps.map(stepRow).join('')}</ol>` : '<span class="note">Chưa có bước nào.</span>'}</div>
+    <div class="block"><span class="eyebrow">Đầu ra</span>${out}</div>`;
+}
+
+const stepOut = (d, name) => d?.steps.find(x => x.step === name)?.output;
+
+const REASONS = [['off_taste', 'Không đúng gu'], ['violates_request', 'Không đúng yêu cầu'], ['duplicate_feel', 'Giống cuốn khác'], ['already_known', 'Đã biết rồi']];
+
+function fbBtn(no, id) {
+  const k = `${no}:${id}`, on = state.nfm === k, off = fbLocked() ? 'disabled' : '';
+  return `<div class="fb"><button class="btn sm" data-nfm="${k}" aria-expanded="${on}" ${off}>Không hợp với tôi</button>`
+    + (on ? `<div class="reasons" role="group" aria-label="Lý do">${REASONS.map(([r, t]) => `<button class="btn sm" data-reason="${r}" data-bk="${+id}" ${off}>${t}</button>`).join('')}</div>` : '') + '</div>';
+}
+
+function outRows(p, extra, no) {
+  if (!p) return '<span class="note">Chưa có kết quả.</span>';
+  return `<div class="rows">${p.items.map(x => p.books[x.b] ? row(p.books[x.b], extra(x) + (no ? fbBtn(no, x.b) : ''), `data-book="${+x.b}"`) : '').join('')}</div>`;
+}
+
+const FLAGS = [['use_profiler', 'Profiler'], ['use_planner', 'Planner', 'Chỉ áp dụng cho tìm kiếm'], ['use_verifier', 'Verifier'],
+  ['use_critic', 'Critic', 'sau mốc cắt'], ['use_revision', 'Vòng sửa', 'sau mốc cắt']];
+const busy1 = () => !!(state.rerun?.busy || state.home.streams.s1.running);
+// Feedback reruns stream 3 on the server, so it waits for any s1 or s3 run.
+const fbLocked = () => state.fbBusy || !state.home || busy1() || !!state.home.streams.s3.running;
+const rerunBtn = (no, busy) => `<button class="btn" data-rerun="${no}" ${busy ? 'disabled' : ''}>Chạy lại</button>`;
+
+function flagPanel() {
+  const boxes = FLAGS.map(([k, t, why]) => `<label class="flag${why ? ' off' : ''}"${why ? ` title="${esc(why)}"` : ''}><input type="checkbox" data-flag="${k}" ${state.flags[k] ? 'checked' : ''} ${why ? 'disabled' : ''}> ${t}${why === 'sau mốc cắt' ? ` <span class="note">(${why})</span>` : ''}</label>`).join('');
+  return `<fieldset class="flags"><legend class="eyebrow">Bật hoặc tắt agent</legend>${boxes}
+    <div class="chips">${rerunBtn(1, busy1())}${state.rerun ? '<button class="btn" data-rerun="reset">Về kết quả mặc định</button>' : ''}</div></fieldset>`;
+}
+
+function lane1(s0) {
+  const rr = state.rerun, d = rr ? rr.d : state.runs[1];
+  // A flag run never overwrites the snapshot, so its result comes from the run detail.
+  const p = rr ? (!rr.busy && d?.output?.items ? { ...d.output, labels: [...(d.output.labels || []), 'chạy lại với cờ đã chọn'] } : null) : s0.payload;
+  const s = rr ? { ...s0, payload: p, saved: false, running: rr.busy || s0.running } : s0;
+  const n = stepOut(d, 'S0')?.ratings ?? state.home.history.length, pr = p?.profile;
+  const input = `<span><b class="num">${n}</b> lượt chấm của độc giả #${state.user}</span>`
+    + (pr ? `<p class="summary">${esc(pr.summary)} <span class="note">(hồ sơ: ${p.profile_kind === 'llm' ? 'LLM' : 'mã'})</span></p>`
+      + chips(pr.facets.filter(f => f.polarity === 'like').map(f => f.label)) + chips(pr.facets.filter(f => f.polarity === 'avoid').map(f => f.label), 'x') : '');
+  const out = outRows(p, x => `<div class="score"><span class="badge">${esc(FIT_VI[x.fit] || x.fit)}</span><span class="num">điểm ${Number(x.final).toFixed(3)}</span></div>
+    <p class="why">${esc(x.reason)}</p>${chips(x.matched_facets || [])}${chips(ranksOf(x), 'k')}`, 1);
+  return lane(1, 'l1', 'Theo sở thích', 'LLM agent trích sở thích → lọc kho theo domain', s, flagPanel() + blocks(input, d?.steps || [], out));
+}
+
+function lane2(s) {
+  const p = s.payload, d = state.runs[2], w1 = d?.steps.find(x => x.step === 'W1')?.input;
+  const facets = w1?.facets || [];
+  const input = `<span class="note">Ngày chạy: <b class="num">${esc(w1?.today || '—')}</b></span>`
+    + (facets.length ? `<span class="note">${facets.length} sở thích dùng để tìm:</span>${chips(facets.map(f => f.label))}` : '<span class="note">Chưa có sở thích nào.</span>');
+  const items = p?.items || [];
+  const rows = items.map((x, i) => {
+    const f = x.find, href = safeUrl(f.url);
+    return row({ title: f.title, authors: f.author }, `<div class="score">${x.fit ? `<span class="badge">${esc(FIT_VI[x.fit] || x.fit)}</span>` : ''}<span class="num">${f.year ? esc(f.year) : ''}</span></div>
+      <p class="why">${esc(x.reason)}</p><blockquote>${esc(f.snippet)}</blockquote>${chips(f.matched_facet ? [f.matched_facet] : [])}
+      ${href ? `<a class="note" href="${esc(href)}" target="_blank" rel="noopener noreferrer">${esc(new URL(href).hostname)}</a>` : '<span class="note">Không có liên kết hợp lệ</span>'}`, `data-web="${i}"`);
   }).join('');
-  return `<article class="lane l1" aria-labelledby="lane1">
-    <div class="lane-head"><span class="lane-no">1</span><div><h2 id="lane1">Theo sở thích</h2><span class="kind">LLM agent trích sở thích → lọc kho theo domain</span></div></div>
-    <div class="block"><span class="eyebrow">Đầu vào</span><div class="io"><span><b class="num">${u.n}</b> lượt chấm của độc giả #${u.id}</span><span class="note">Danh mục ${nf.format(D.meta.n_books)} sách, mỗi sách có thể loại, tag, tác giả.</span></div></div>
-    <div class="block"><span class="eyebrow">Các bước</span><ol class="steps">
-      ${step(1, 'Agent trích sở thích', '<span class="tag">LLM</span>', `
-        <p class="summary"><b>${esc(p.domain_vi)}.</b> ${esc(p.summary_vi)}</p>
-        <div class="wrows">${p.genres.map(g => `<div class="wrow" title="Bằng chứng: ${esc(g.evidence.join('; '))}"><span>${esc(g.name)}</span><span class="track"><i style="width:${pct(g.weight, maxW)}%"></i></span><span class="num">${g.weight.toFixed(2)}</span></div>`).join('')}</div>
-        <div class="chips">${p.authors.map(a => `<span class="chip" title="${esc(a.evidence.join('; '))}">${esc(a.name)}</span>`).join('')}${p.themes.map(t => `<span class="chip k">#${esc(t)}</span>`).join('')}</div>
-        ${p.avoid.length ? `<div class="chips"><span class="note">Tránh:</span>${p.avoid.map(a => `<span class="chip x" title="${esc(a.evidence.join('; '))}">${esc(a.name)}</span>`).join('')}</div>` : ''}
-        <details><summary>Bằng chứng agent trích dẫn</summary><ul>${p.genres.map(g => `<li><b>${esc(g.name)}</b>: ${esc(g.evidence.join('; '))}</li>`).join('')}</ul></details>`)}
-      ${step(2, 'Lọc kho theo domain', `<span class="tag">code</span><span class="tag plain">${u.timing.pref} ms</span>`, `
-        <p><b class="num">${nf.format(u.pref.match)}</b> / ${nf.format(D.meta.n_books)} sách chưa đọc khớp ít nhất 1 thể loại; <b class="num">${nf.format(u.pref.pool)}</b> cuốn còn điểm dương sau khi trừ thể loại tránh.</p>
-        <div class="code">điểm = (Σ trọng số thể loại + 0.3·#chủ đề + 1·tác giả − 1·thể loại tránh) × chất lượng; tối đa 2 cuốn/tác giả</div>`)}
-    </ol></div>
-    <div class="block"><span class="eyebrow">Đầu ra · top ${u.pref.recs.length}</span><div class="rows">${recs}</div>${moreBtn('pref', u.pref.recs.length)}</div>
-  </article>`;
+  const qs = (p?.queries || []).map(q => `<li><span class="num">${esc(q.query)}</span> <span class="note">· ${esc(q.results_used)} nguồn tìm được</span></li>`).join('');
+  const out = (qs ? `<ul class="note">${qs}</ul>` : '') + (items.length ? `<div class="rows">${rows}</div>` : '<span class="note">Chưa có kết quả web</span>')
+    + (p?.dropped?.length ? `<details><summary>${p.dropped.length} kết quả bị loại</summary><ul class="note">${p.dropped.map(x => `<li>${esc(x)}</li>`).join('')}</ul></details>` : '');
+  return lane(2, 'l2', 'Từ web', 'LLM agent tìm trên web → code lọc → LLM kiểm tra độ hợp', s, `<div class="chips">${rerunBtn(2, s.running)}</div>` + blocks(input, d?.steps || [], out));
 }
 
-/* ---------- lane 2: web search ---------- */
-function laneWeb(u) {
-  const w = u.web;
-  const recs = take(w.books.map((x, i) => [x, i]), 'web').map(([x, i]) => {
-    const href = safeUrl(x.source_url);
-    const go = `web-${state.user}-${i}`;
-    const head = x.b ? `${coverBtn(x.b, 'sm')}` : `<button class="cover-btn" data-go="${go}" aria-label="Mở ${esc(x.title)}">${cover(x.title, x.author, 'sm')}</button>`;
-    return `<div class="row">${head}<div class="row-body">
-      <button class="title-btn" data-go="${x.b ? 'book-' + x.b : go}">${esc(x.title)}</button>
-      <span class="author">${esc(x.author)} · ${x.year}</span>
-      <div class="score">${x.b ? '<span class="badge">Có trong kho</span>' : '<span class="badge">Ngoài kho</span>'}<span class="note">nguồn: ${href ? `<a href="${esc(href)}" target="_blank" rel="noopener noreferrer">${esc(x.source_name)}</a>` : esc(x.source_name)} · truy vấn ${x.query_index + 1}</span></div>
-      <p class="why">${esc(x.why_vi)}</p></div></div>`;
-  }).join('');
-  return `<article class="lane l2" aria-labelledby="lane2">
-    <div class="lane-head"><span class="lane-no">2</span><div><h2 id="lane2">Từ web</h2><span class="kind">LLM agent gọi tool web_search</span></div></div>
-    <div class="block"><span class="eyebrow">Đầu vào</span><div class="io"><span>Lịch sử chấm + gu đọc của độc giả #${u.id}</span><span class="note">Ngày chạy 11/11/2026. Tìm sách xuất bản 2024–2026, phần kho Goodbooks-10k không có.</span>${u.missing ? `<span class="note">Lúc chạy, ${u.missing} dòng lịch sử thiếu tên sách vì dữ liệu crawl không có.</span>` : ''}</div></div>
-    <div class="block"><span class="eyebrow">Các bước · ${w.queries.length} lần gọi tool</span><ol class="steps">
-      ${w.queries.map((q, i) => step(i + 1, 'web_search', `<span class="tag">tool</span><span class="tag plain">dùng ${q.results_used} kết quả</span>`,
-        `<div class="call"><div class="code">"${esc(q.query)}"</div><span class="note">${esc(q.purpose_vi)}</span></div>`)).join('')}
-      ${step(w.queries.length + 1, 'Agent chọn và kiểm chứng', '<span class="tag">LLM</span>', `
-        <p>Giữ <b>${w.books.length}</b> cuốn có nguồn cụ thể, loại <b>${w.dropped.length}</b> ứng viên.</p>
-        <details><summary>Ứng viên bị loại và lý do</summary><ul>${w.dropped.map(d => `<li>${esc(d)}</li>`).join('')}</ul></details>`)}
-      ${step(w.queries.length + 2, 'Khớp với kho', '<span class="tag">code</span>', `<p><b>${w.books.filter(x => x.b).length}</b> / ${w.books.length} cuốn có trong Goodbooks-10k (kho chỉ có sách tới 2017).</p>`)}
-    </ol></div>
-    <div class="block"><span class="eyebrow">Đầu ra · ${w.books.length} cuốn</span><div class="rows">${recs}</div>${moreBtn('web', w.books.length)}</div>
-  </article>`;
-}
-
-/* ---------- lane 3: classic ML ---------- */
-const ALGO = {
-  ucf: { name: 'UCF', full: 'Lọc cộng tác theo người dùng', method: 'ucf.py · UserBasedCollaborativeFiltering · sim = cosine lệch trung bình trên sách cùng chấm (≥ 8 cuốn) × min(m, 30)/30 · 25 láng giềng · r̂ = r̄ᵤ + Σ sim·(r − r̄ᵥ) / Σ|sim| · cần ≥ 3 láng giềng đã chấm' },
-  icf: { name: 'Item-CF', full: 'Lọc cộng tác theo sách', method: 'ucf.py · ItemBasedCollaborativeFiltering · adjusted cosine giữa các cột sách · r̂ = r̄ᵤ + Σ sim·(r − r̄ᵤ) / Σ|sim| trên 25 sách đã chấm giống nhất · bỏ sách có Σsim < 0.5' },
-  mf: { name: 'MF', full: 'Phân rã ma trận', method: '' },
-  cbf: { name: 'CBF', full: 'Lọc theo nội dung', method: 'content_filtering.py · TF-IDF trên thể loại + tác giả + tag + mô tả · hồ sơ = trọng tâm có trọng số (r − r̄ᵤ) · xếp theo cosine · giải thích = đặc trưng chung đóng góp nhiều nhất' },
-};
-ALGO.mf.method = `SVD 50 yếu tố trên ma trận đã trừ trung bình, giữ ${Math.round(D.meta.svd_var * 100)}% phương sai (thay cho MatrixEmbedding dùng SGD trong ucf.py) · điểm = pᵤ · qᵢ · giải thích = yếu tố f có pᵤ[f]·qᵢ[f] lớn nhất`;
-
-function mlBody(a, x) {
-  if (a === 'ucf') return `<div class="score"><span class="star">★</span><span class="num">${x.score.toFixed(2)}</span><span class="note">dự đoán · ${x.cnt} láng giềng đã chấm</span></div>
-    <div class="why">${x.nb.slice(0, 2).map(n => `Độc giả <b class="num">#${n.u}</b> <span class="num">(sim ${n.sim.toFixed(2)})</span> chấm <span class="star">${stars(n.r)}</span>`).join('<br>')}</div>`;
-  if (a === 'icf') return `<div class="score"><span class="star">★</span><span class="num">${x.score.toFixed(2)}</span><span class="note">dự đoán · Σsim ${x.support.toFixed(2)}</span></div>
-    <div class="why">${x.via.map(v => `Giống <b>${esc(short(B[v.b].t))}</b> <span class="num">(${v.sim.toFixed(2)})</span> bạn chấm <span class="star">${stars(v.r)}</span>`).join('<br>')}</div>`;
-  if (a === 'mf') return `<div class="score"><span class="num">pᵤ·qᵢ = ${x.score.toFixed(3)}</span><span class="note">yếu tố #${x.f} đóng góp ${x.term >= 0 ? '+' : ''}${x.term.toFixed(3)}, lớn nhất</span></div>
-    <div class="why">Yếu tố #${x.f} gần với: ${x.reps.map(r => `<b>${esc(short(B[r].t))}</b>`).join(', ')}</div>`;
-  return `<div class="score"><span class="num">cos ${x.score.toFixed(3)}</span></div>
-    <div class="why">Gần <b>${esc(short(B[x.anchor].t))}</b> bạn chấm cao</div><div class="chips">${x.why.map(w => `<span class="chip">${esc(w)}</span>`).join('')}</div>`;
-}
-
-function laneML(u) {
-  const a = state.algo, list = u.ml[a];
-  const extra = a === 'ucf' ? `<div class="wrows">${u.nb.map(n => `<div class="wrow"><span class="num">#${n.u}</span><span class="track"><i style="width:${pct(n.sim, u.nb[0].sim)}%"></i></span><span class="num">${n.sim.toFixed(2)}</span></div>`).join('')}</div>
-    <span class="note">5 láng giềng gần nhất trong ${nf.format(u.n_users)} người có ≥ 8 sách chung.</span>` : '';
-  return `<article class="lane l3" aria-labelledby="lane3">
-    <div class="lane-head"><span class="lane-no">3</span><div><h2 id="lane3">Thuật toán ML</h2><span class="kind">Thuật toán truyền thống, không dùng LLM</span></div></div>
-    <div class="block"><span class="eyebrow">Đầu vào</span><div class="io"><span>Ma trận <b class="num">${nf.format(D.meta.n_users)} × ${nf.format(D.meta.n_books)}</b>, ${nf.format(D.meta.n_ratings)} lượt chấm</span><span class="note">Lịch sử của độc giả #${u.id} là một hàng trong ma trận.</span></div></div>
-    <div class="block"><span class="eyebrow">Thuật toán</span>
-      <div class="tabs" role="tablist">${Object.entries(ALGO).map(([k, x]) => `<button role="tab" data-algo="${k}" aria-selected="${k === a}" title="${x.full}">${x.name}</button>`).join('')}</div>
-      <ol class="steps">${step(1, esc(ALGO[a].full), `<span class="tag">code</span><span class="tag plain">${u.timing[a]} ms${a === 'mf' ? ` + huấn luyện ${D.meta.svd_ms} ms` : ''}</span>`, `<div class="code">${ALGO[a].method}</div>${extra}`)}</ol></div>
-    <div class="block"><span class="eyebrow">Đầu ra · top ${list.length}</span><div class="rows">${take(list, 'ml').map(x => row(x.b, mlBody(a, x))).join('')}</div>${moreBtn('ml', list.length)}</div>
-  </article>`;
+function lane3(s) {
+  const p = s.payload, d = state.runs[3], n = stepOut(d, 'C0')?.ratings ?? state.home.history.length;
+  const models = Object.keys(stepOut(d, 'C1')?.tools || {});
+  const input = `<span><b class="num">${n}</b> lượt chấm của độc giả #${state.user}</span><span class="note">${models.length} mô hình tham gia:</span>${chips(models)}`;
+  const out = outRows(p, x => `<div class="score"><span class="num">RRF ${Number(x.rrf_norm).toFixed(3)}</span></div>
+    ${chips(ranksOf(x), 'k')}<p class="why">${esc(x.reason)}</p>`, 3);
+  return lane(3, 'l3', 'Thuật toán ML', 'Năm mô hình cổ điển, hợp nhất bằng RRF, không dùng LLM', s, blocks(input, d?.steps || [], out));
 }
 
 /* ---------- home ---------- */
+function overlap(h) {
+  const [a, b] = [1, 3].map(n => h.streams['s' + n].payload), ids = new Set((b?.items || []).map(x => x.b));
+  const shared = (a?.items || []).filter(x => ids.has(x.b) && a.books[x.b]);
+  return `<section class="panel"><span class="eyebrow">Giao nhau giữa các luồng</span>${shared.length
+    ? `<div class="chips">${shared.map(x => `<button class="title-btn" data-book="${+x.b}">${esc(short(a.books[x.b].title))}</button><span class="chip k">luồng 1 và 3</span>`).join('')}</div>`
+    : '<p class="muted">Không cuốn nào xuất hiện ở cả luồng 1 và luồng 3.</p>'}</section>`;
+}
+
 function renderHome() {
-  const u = U();
-  const sets = { 1: new Set(u.pref.recs.map(x => x.b)), 2: new Set(u.web.books.filter(x => x.b).map(x => x.b)), 3: new Set(Object.values(u.ml).flat().map(x => x.b)) };
-  const all = [...new Set([...sets[1], ...sets[2], ...sets[3]])];
-  const shared = all.map(b => [b, [1, 2, 3].filter(k => sets[k].has(b))]).filter(([, ks]) => ks.length > 1);
-  const maxD = Math.max(...u.dist);
+  if (state.page !== 'home') return;
+  const h = state.home;
   view.innerHTML = `
-  <section><div class="head"><div><span class="eyebrow">Độc giả #${u.id} · ${esc(u.pref.profile.domain_vi)}</span><h1>Gợi ý cho bạn</h1>
-    <p>Ba luồng chạy độc lập từ cùng một lịch sử chấm điểm. Mỗi cột hiện đầu vào, các bước đã chạy và sách mà luồng đó trả về.</p></div></div></section>
-  <div class="lanes">${lanePref(u)}${laneWeb(u)}${laneML(u)}</div>
-  <section class="panel"><span class="eyebrow">Giao nhau giữa các luồng</span>
-    ${shared.length ? `<div class="overlap">${shared.map(([b, ks]) => `<div class="ov">${ks.map(k => `<span class="pill p${k}">${k}</span>`).join('')}<button class="title-btn" data-go="book-${b}">${esc(short(B[b].t))}</button></div>`).join('')}</div>`
-      : '<p class="muted">Không cuốn nào xuất hiện ở hai luồng trở lên.</p>'}
-    <span class="note">Luồng 3 tính gộp top 10 của cả 4 thuật toán (${sets[3].size} cuốn khác nhau). Luồng 2 chỉ tính sách có trong kho.</span></section>
-  <section><div class="head"><h2>Dữ liệu đầu vào: lịch sử chấm</h2><span class="muted">12 / ${u.n} cuốn chấm cao nhất</span></div>
-    <div class="profile">
-      <div class="panel"><div class="stat"><div><span class="num">${u.n}</span><span class="muted">sách đã chấm</span></div><div><span class="num">${u.mean.toFixed(2)}</span><span class="muted">điểm trung bình</span></div></div></div>
-      <div class="panel"><div class="dist">${[5, 4, 3, 2, 1].map(k => `<div class="dist-row"><span class="num">${k}★</span><span class="track"><i style="width:${pct(u.dist[k - 1], maxD)}%"></i></span><span class="num">${u.dist[k - 1]}</span></div>`).join('')}</div></div>
-    </div>
-    <div class="shelf">${u.history.map(h => tile(h.b, `<span class="star">${stars(h.r)}</span>`)).join('')}</div></section>`;
+  <section><div class="head"><div><span class="eyebrow">Độc giả #${state.user}</span><h1>Gợi ý cho bạn</h1>
+    <p>Mỗi cột hiện đầu vào, các bước đã chạy và sách mà luồng đó trả về.</p></div></div>
+    ${state.error ? `<p class="note" role="alert">${esc(state.error)}</p>` : ''}</section>
+  <div class="lanes">${lane1(h.streams.s1)}${lane2(h.streams.s2)}${lane3(h.streams.s3)}</div>
+  ${overlap(h)}
+  <section><div class="head"><h2>Dữ liệu đầu vào: lịch sử chấm</h2><span class="muted">${h.history.length} cuốn</span></div>
+    <div class="shelf">${h.history.map(x => tile(x, `<span class="star">${stars(x.rating)}</span>`)).join('')}</div></section>`;
+}
+
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+const BUSY = new Set(['running', 'queued']);
+
+// Poll one run each second until it ends, then reload the home screen.
+async function poll(gen, no, runId) {
+  try {
+    for (;;) {
+      const d = await api(`/api/runs/${runId}`);
+      if (gen !== state.gen) return;
+      if (d.steps.length) state.runs[no] = d;
+      if (!BUSY.has(d.run.status)) return loadHome();
+      renderHome();
+      await sleep(1000);
+      if (gen !== state.gen) return;
+    }
+  } catch (e) { if (gen === state.gen) { state.error = e.message; renderHome(); } }
+}
+
+async function rerun1() {
+  if (busy1()) return;
+  const id = ++rerunGen;
+  state.rerun = { d: null, busy: true }; state.error = '';
+  renderHome();
+  try {
+    const { run_id } = await api('/api/runs', { user_id: state.user, stream: 's1', flags: state.flags });
+    for (;;) {
+      const d = await api(`/api/runs/${run_id}`);
+      if (id !== rerunGen) return;
+      if (d.steps.length) state.rerun.d = d;
+      if (!BUSY.has(d.run.status)) {
+        state.rerun.busy = false;
+        if (d.run.status === 'failed') state.error = 'Lần chạy lại thất bại.';
+        return renderHome();
+      }
+      renderHome();
+      await sleep(1000);
+      if (id !== rerunGen) return;
+    }
+  } catch (e) { if (id === rerunGen) { state.rerun = null; state.error = e.message; renderHome(); } }
+}
+
+async function rerun2() {
+  if (state.home.streams.s2.running) return;
+  try { await api('/api/runs', { user_id: state.user, stream: 's2' }); } catch (e) { state.error = e.message; return renderHome(); }
+  loadHome(); // the default-flag run shows up as streams.s2.running and loadHome polls it
+}
+
+// Redraw lanes 1 and 3 from the feedback result; s3_rerun_failed means the feedback was kept but lane 3 is stale.
+async function sendFeedback(body) {
+  if (fbLocked()) return false;
+  state.fbBusy = true; state.nfm = null; state.error = '';
+  if (state.page === 'home' && state.home) renderHome();
+  try {
+    const r = await api('/api/feedback', { user_id: state.user, ...body });
+    rerunGen++; state.rerun = null;
+    const h = state.home;
+    if (h) {
+      if (r.s1) { h.streams.s1.payload = r.s1; h.streams.s1.saved = false; }
+      if (r.s3) { h.streams.s3.payload = r.s3; h.streams.s3.saved = false; state.runs[3] = await api(`/api/runs/${r.s3.run_id}`).catch(() => undefined); }
+    }
+    if (r.s3_rerun_failed) state.error = 'Đã ghi nhận phản hồi, nhưng luồng 3 chạy lại thất bại nên cột 3 chưa cập nhật.';
+  } catch (e) { state.error = e.message; }
+  const ok = !state.error || state.error.startsWith('Đã ghi nhận');
+  state.fbBusy = false;
+  if (state.page === 'home' && state.home) renderHome();
+  return ok;
+}
+
+async function loadHome() {
+  const gen = ++state.gen;
+  state.error = '';
+  try {
+    const h = await api(`/api/home/${state.user}`);
+    if (gen !== state.gen) return;
+    const runs = {};
+    await Promise.all([1, 2, 3].map(async no => {
+      const s = h.streams['s' + no], id = s.running || s.payload?.run_id;
+      if (id) runs[no] = await api(`/api/runs/${id}`).catch(() => undefined); // column shows without steps
+    }));
+    if (gen !== state.gen) return;
+    state.home = h; state.runs = runs;
+    renderHome();
+    [1, 2, 3].forEach(no => { const id = h.streams['s' + no].running; if (id) poll(gen, no, id); });
+  } catch (e) { if (gen === state.gen) { state.error = e.message; state.home ? renderHome() : state.page === 'home' && (view.innerHTML = `<p class="note" role="alert">${esc(e.message)}</p>`); } }
 }
 
 /* ---------- search ---------- */
-const ALL = Object.keys(B).map(Number);
-const GENRES = (() => {
-  const c = {};
-  ALL.forEach(id => B[id].g.forEach(x => { if (x !== 'Fiction' && x !== 'Audiobook') c[x] = (c[x] || 0) + 1; }));
-  return Object.entries(c).sort((a, b) => b[1] - a[1]).slice(0, 24).map(e => e[0]);
-})();
+const search = { q: '', err: '', run: null, gen: 0, busy: false };
+const resetSearch = () => { search.gen++; Object.assign(search, { q: '', err: '', run: null, busy: false }); };
+const PLAN_GROUPS = [['Phải có', 'must', ''], ['Nên có', 'should', ''], ['Tránh', 'avoid', 'x']];
+
+function planView(pl, labels) {
+  return `<section class="panel plan"><span class="eyebrow">Hệ thống hiểu yêu cầu như sau</span>
+    ${labels.length ? `<div class="chips">${labels.map(l => `<span class="chip k">${esc(l)}</span>`).join('')}</div>` : ''}
+    ${PLAN_GROUPS.map(([t, k, c]) => `<div><span class="note">${t}</span>${chips(pl[k] || [], c) || '<span class="note"> không có</span>'}</div>`).join('')}
+    ${pl.assumptions?.length ? `<div><span class="note">Giả định</span><ul class="note">${pl.assumptions.map(a => `<li>${esc(a)}</li>`).join('')}</ul></div>` : ''}</section>`;
+}
+
+function drawSearch() {
+  const el = document.getElementById('search-out');
+  if (!el) return;
+  document.getElementById('search-err').textContent = search.err;
+  document.getElementById('search-go').disabled = search.busy;
+  const d = search.run, pl = stepOut(d, 'Q1'), p = stepOut(d, 'Q7');
+  const labels = p?.labels || (d?.steps.find(x => x.step === 'Q1')?.status === 'fallback' ? ['không phân tích được yêu cầu'] : []);
+  el.innerHTML = (search.busy ? '<p class="note" role="status">Đang chạy…</p>' : '') + (pl ? planView(pl, labels) : '')
+    + (d ? `<div class="block"><span class="eyebrow">Các bước</span><ol class="steps">${d.steps.map(stepRow).join('')}</ol></div>` : '')
+    + (p ? `<div class="block"><span class="eyebrow">Sách tìm được</span>${outRows(p, x => `<div class="score"><span class="badge">${esc(FIT_VI[x.fit] || x.fit || '')}</span><span class="num">điểm ${Number(x.final).toFixed(3)}</span></div>
+      <p class="why">${esc(x.reason)}</p>${chips(x.matched_facets || [])}${chips(ranksOf(x), 'k')}`)}</div>` : '');
+}
 
 function renderSearch() {
-  view.innerHTML = `<section>
-    <div class="head"><div><span class="eyebrow">Tìm trong ${nf.format(ALL.length)} sách của bản demo</span><h1>Tìm kiếm</h1>
-      <p>Khi 3 luồng chưa đủ, độc giả tự tìm ở đây. Mở một cuốn để xem sách tương tự theo nội dung.</p></div></div>
-    <div class="controls">
-      <input id="q" type="search" placeholder="Tên sách hoặc tác giả" value="${esc(state.q)}" aria-label="Tìm sách">
-      <select id="genre" aria-label="Thể loại"><option value="">Mọi thể loại</option>${GENRES.map(g => `<option${g === state.genre ? ' selected' : ''}>${esc(g)}</option>`).join('')}</select>
-      <select id="sort" aria-label="Sắp xếp">${[['n', 'Nhiều lượt chấm'], ['r', 'Điểm cao'], ['y', 'Mới xuất bản']].map(([v, l]) => `<option value="${v}"${v === state.sort ? ' selected' : ''}>${l}</option>`).join('')}</select>
-    </div>
-    <p class="note" id="count"></p>
-    <div class="grid" id="grid"></div></section>`;
-  drawGrid();
+  view.innerHTML = `<section><div class="head"><div><span class="eyebrow">Độc giả #${state.user}</span><h1>Tìm sách</h1>
+    <p>Mô tả cuốn sách bạn muốn. Hệ thống hiện cách hiểu yêu cầu trước, rồi mới đến sách.</p></div></div>
+    <form class="controls" id="search-form"><input name="q" type="search" maxlength="500" aria-label="Yêu cầu tìm sách" placeholder="Ví dụ: tiểu thuyết giả tưởng có rồng, không lãng mạn" value="${esc(search.q)}">
+      <button class="btn" id="search-go" type="submit">Tìm</button></form>
+    <p class="note" id="search-err" role="alert"></p></section><div id="search-out"></div>`;
+  drawSearch();
 }
 
-function drawGrid() {
-  const q = state.q.trim().toLowerCase();
-  const key = { n: b => -b.n, r: b => -b.r, y: b => -(b.y ?? -9999) }[state.sort];
-  const ids = ALL.filter(id => {
-    const b = B[id];
-    return (!q || b.t.toLowerCase().includes(q) || b.a.toLowerCase().includes(q)) && (!state.genre || b.g.includes(state.genre));
-  }).sort((a, b) => key(B[a]) - key(B[b]));
-  document.getElementById('count').textContent = `${nf.format(ids.length)} kết quả${ids.length > 120 ? ', hiện 120 cuốn đầu' : ''}`;
-  document.getElementById('grid').innerHTML = ids.length ? ids.slice(0, 120).map(id => tile(id)).join('')
-    : `<div class="empty">Không có sách khớp “${esc(state.q)}”${state.genre ? ` trong ${esc(state.genre)}` : ''}. Thử bỏ bớt bộ lọc.</div>`;
+async function runSearch(q) {
+  const gen = ++search.gen;
+  Object.assign(search, { q, err: '', run: null, busy: true });
+  drawSearch();
+  try {
+    const { run_id } = await api('/api/runs', { user_id: state.user, stream: 'search', query: q });
+    for (;;) {
+      const d = await api(`/api/runs/${run_id}`);
+      if (gen !== search.gen) return;
+      if (d.steps.length) search.run = d;
+      if (!BUSY.has(d.run.status)) {
+        search.busy = false;
+        if (d.run.status === 'failed') search.err = 'Lần tìm kiếm thất bại. Hãy thử lại.';
+        return drawSearch();
+      }
+      drawSearch();
+      await sleep(1000);
+      if (gen !== search.gen) return;
+    }
+  } catch (e) { if (gen === search.gen) { search.busy = false; search.err = e.message; drawSearch(); } }
 }
 
-/* ---------- drawers ---------- */
+function go(page) {
+  if (state.user === null) return;
+  closeDrawer();
+  state.page = page; renderTop();
+  if (page === 'search') renderSearch();
+  else if (state.home) renderHome();
+  else { view.innerHTML = '<p class="note" role="status">Đang tải…</p>'; loadHome(); }
+}
+
+/* ---------- drawer ---------- */
+const drawer = document.getElementById('drawer');
 let opener = null;
 function showDrawer(html) {
   if (drawer.hidden) opener = document.activeElement;
   drawer.innerHTML = `<button class="backdrop" data-close aria-label="Đóng"></button><div class="sheet" role="dialog" aria-modal="true" aria-labelledby="bk-title"><button class="btn close" data-close>Đóng</button>${html}</div>`;
   drawer.hidden = false;
-  drawer.querySelector('.sheet').scrollTop = 0;
   drawer.querySelector('.close').focus();
   document.body.style.overflow = 'hidden';
 }
-
-function openBook(id) {
-  const b = B[id], sims = D.similar[id] || [];
-  const maxS = Math.max(...sims.map(s => s.s), 0.001);
-  showDrawer(`<div class="book-head">${bookCover(id, 'lg')}<div style="display:grid;gap:10px;align-content:start;min-width:0">
-      <h2 id="bk-title">${esc(short(b.t))}</h2>${series(b.t) ? `<span class="muted">${esc(series(b.t))}</span>` : ''}
-      <dl class="meta"><dt>Tác giả</dt><dd>${esc(b.a)}</dd>${b.y ? `<dt>Xuất bản</dt><dd class="num">${b.y}</dd>` : ''}${b.p ? `<dt>Số trang</dt><dd class="num">${b.p}</dd>` : ''}
-        <dt>Điểm TB</dt><dd><span class="star">★</span> <span class="num">${b.r.toFixed(2)}</span></dd><dt>Lượt chấm</dt><dd class="num">${nf.format(b.n)}</dd></dl></div></div>
-    <div class="chips">${b.g.map(g => `<span class="chip">${esc(g)}</span>`).join('')}${b.tags.map(t => `<span class="chip k">#${esc(t)}</span>`).join('')}</div>
-    ${b.d ? `<p class="desc">${esc(b.d)}${b.d.length >= 700 ? '…' : ''}</p>` : ''}
-    <section><h3>Sách tương tự theo nội dung</h3>
-      ${LOCAL.has(+id) ? `<span class="note">Bản demo chỉ chứa ${nf.format(ALL.length)} sách; danh sách này xếp hạng trong số đó.</span>` : ''}
-      <div class="sims">${sims.map(s => `<div class="sim">${coverBtn(s.b, 'sm')}<div class="row-body">${titleBtn(s.b)}<span class="author">${esc(B[s.b].a)}</span>
-        <div class="score"><span class="num">cos ${s.s.toFixed(3)}</span><span class="track" style="flex:1;max-width:120px"><i style="width:${pct(s.s, maxS)}%"></i></span></div>
-        <div class="chips">${s.why.map(w => `<span class="chip">${esc(w)}</span>`).join('')}</div></div></div>`).join('')}</div></section>`);
-}
-
-function openWeb(ui, i) {
-  const x = D.users[ui].web.books[i], q = D.users[ui].web.queries[x.query_index], href = safeUrl(x.source_url);
-  showDrawer(`<div class="book-head">${cover(x.title, x.author, 'lg')}<div style="display:grid;gap:10px;align-content:start;min-width:0">
-      <h2 id="bk-title">${esc(x.title)}</h2>
-      <dl class="meta"><dt>Tác giả</dt><dd>${esc(x.author)}</dd><dt>Năm</dt><dd class="num">${x.year}</dd>
-        <dt>Nguồn</dt><dd>${href ? `<a href="${esc(href)}" target="_blank" rel="noopener noreferrer">${esc(x.source_name)}</a>` : esc(x.source_name)}</dd>
-        <dt>Trong kho</dt><dd>Không. Goodbooks-10k chỉ có sách tới 2017 nên chưa có điểm cộng đồng.</dd></dl></div></div>
-    <section><span class="eyebrow">Trích từ kết quả tìm kiếm</span><blockquote>${esc(x.snippet)}</blockquote>
-      ${href ? `<span class="note num" style="overflow-wrap:anywhere">${esc(href)}</span>` : ''}
-      ${x.fix_note ? `<p class="note"><b>Đã sửa sau kiểm chứng nguồn:</b> ${esc(x.fix_note)}</p>` : ''}</section>
-    <section><span class="eyebrow">Vì sao agent chọn</span><p>${esc(x.why_vi)}</p>
-      ${x.related_history.length ? `<p class="note">Liên quan tới sách độc giả đã chấm: ${x.related_history.map(t => `<b>${esc(t)}</b>`).join('; ')}</p>` : ''}</section>
-    ${q ? `<section><span class="eyebrow">Tool call</span><div class="code">web_search("${esc(q.query)}")</div><span class="note">${esc(q.purpose_vi)}</span></section>` : ''}`);
-}
-
 function closeDrawer() {
   if (drawer.hidden) return;
-  drawer.hidden = true; drawer.innerHTML = '';
-  document.body.style.overflow = '';
-  if (opener && opener.isConnected) opener.focus();
-  opener = null;
+  drawer.hidden = true; drawer.innerHTML = ''; document.body.style.overflow = '';
+  opener?.focus?.();
 }
-// Replace the drawer's history entry so Back does not reopen a closed book.
-const leaveDrawer = () => { location.replace('#' + state.page); route(); };
+
+function openBook(id) {
+  const b = [...[1, 3].map(n => state.home?.streams['s' + n].payload?.books?.[id]), stepOut(search.run, 'Q7')?.books?.[id]].find(Boolean);
+  if (!b) return;
+  showDrawer(`<div class="book-head">${cover(b.title, b.authors, 'lg')}<div style="display:grid;gap:10px;align-content:start;min-width:0">
+      <h2 id="bk-title">${esc(short(b.title))}</h2><dl class="meta"><dt>Tác giả</dt><dd>${esc(names(b.authors))}</dd></dl></div></div>
+    ${chips(b.genres || [])}${b.description ? `<p class="desc">${esc(b.description)}</p>` : ''}
+    <section><span class="eyebrow">Chấm điểm cuốn này</span><div class="rate" role="group" aria-label="Chấm điểm">${[1, 2, 3, 4, 5].map(n => `<button class="btn star-btn" data-rate="${n}" data-bk="${+id}" aria-label="${n} sao" ${fbLocked() ? 'disabled' : ''}>★</button>`).join('')}</div>
+      <p class="note" id="rate-msg" role="status"></p></section>`);
+}
+
+async function rate(id, n) {
+  const msg = document.getElementById('rate-msg');
+  const stars = drawer.querySelectorAll('[data-rate]');
+  stars.forEach(b => { b.disabled = true; });
+  const sent = await sendFeedback({ book_id: id, kind: 'rating', rating: n });
+  stars.forEach(b => { b.disabled = fbLocked(); b.classList.toggle('on', sent && +b.dataset.rate <= n); });
+  if (msg) msg.textContent = sent ? `Đã ghi nhận ${n} sao.` : (state.error || 'Chưa gửi được: đang có luồng chạy, hãy thử lại sau.');
+}
+
+function openWeb(i) {
+  const x = state.home.streams.s2.payload?.items?.[i];
+  if (!x) return;
+  const f = x.find, href = safeUrl(f.url);
+  showDrawer(`<div class="book-head">${cover(f.title, f.author, 'lg')}<div style="display:grid;gap:10px;align-content:start;min-width:0">
+      <h2 id="bk-title">${esc(f.title)}</h2>
+      <dl class="meta"><dt>Tác giả</dt><dd>${esc(f.author)}</dd>${f.year ? `<dt>Năm</dt><dd class="num">${esc(f.year)}</dd>` : ''}
+        <dt>Nguồn</dt><dd>${href ? `<a href="${esc(href)}" target="_blank" rel="noopener noreferrer">${esc(new URL(href).hostname)}</a>` : 'Không có liên kết hợp lệ'}</dd>
+        <dt>Trong kho</dt><dd>Không. Đây là sách tìm thấy trên web.</dd></dl></div></div>
+    <section><span class="eyebrow">Trích từ kết quả tìm kiếm</span><blockquote>${esc(f.snippet)}</blockquote></section>
+    <section><span class="eyebrow">Vì sao hợp${x.fit ? `: ${esc(FIT_VI[x.fit] || x.fit)}` : ''}</span><p>${esc(x.reason)}</p>${chips(f.matched_facet ? [f.matched_facet] : [])}</section>`);
+}
 
 /* ---------- routing ---------- */
 function renderTop() {
-  const u = state.user === null ? null : U();
-  document.getElementById('nav').hidden = !u;
-  document.getElementById('who').innerHTML = u ? `<span class="num note">#${u.id}</span><button class="btn" data-logout>Đăng xuất</button>` : '';
-  document.querySelectorAll('[data-nav]').forEach(a => a.setAttribute('aria-current', a.dataset.nav === state.page ? 'page' : 'false'));
+  const on = state.user !== null;
+  document.getElementById('nav').hidden = !on;
+  document.getElementById('who').innerHTML = on ? `<span class="num note">#${state.user}</span><button class="btn" data-logout>Đăng xuất</button>` : '';
+  document.querySelectorAll('[data-nav]').forEach(a => (a.dataset.nav === state.page ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current')));
+  document.getElementById('wf-link').href = on ? `workflow/?user=${state.user}` : 'workflow/';
 }
 
-function renderPage() {
-  ({ login: renderLogin, home: renderHome, search: renderSearch })[state.page]();
-  renderTop();
+async function showLogin() {
+  state.gen++; rerunGen++; state.rerun = null; state.nfm = null; resetSearch(); state.page = 'login'; renderTop();
+  try { renderLogin(await api('/api/users')); } catch (e) { view.innerHTML = `<p class="note" role="alert">${esc(e.message)}</p>`; }
 }
 
-let last = null;
-function route() {
-  const h = location.hash.slice(1);
-  let m;
-  const book = (m = h.match(/^book-(\d+)$/)) && B[m[1]] ? m[1] : null;
-  const web = (m = h.match(/^web-(\d+)-(\d+)$/)) && D.users[m[1]]?.web.books[m[2]] ? [+m[1], +m[2]] : null;
-  if (book || web) {
-    if (!last) { last = state.page; renderPage(); }
-    return book ? openBook(book) : openWeb(...web);
-  }
-  closeDrawer();
-  let page = h === 'search' ? 'search' : 'home';
-  if (state.user === null) page = 'login';
-  if (page !== last) { state.page = last = page; renderPage(); window.scrollTo(0, 0); }
+async function login(id) {
+  try {
+    await api('/api/login', { user_id: id });
+    state.user = id; state.page = 'home'; state.error = ''; state.home = null;
+    renderTop();
+    view.innerHTML = '<p class="note" role="status">Đang tải…</p>';
+    loadHome();
+  } catch (e) { state.error = e.message; showLogin(); }
 }
 
 document.addEventListener('click', e => {
-  const t = e.target.closest('[data-go],[data-login],[data-logout],[data-algo],[data-more],[data-close]');
+  const t = e.target.closest('[data-login],[data-logout],[data-book],[data-web],[data-close],[data-nav],[data-nfm],[data-reason],[data-rate],[data-rerun]');
   if (!t) return;
-  const d = t.dataset;
-  if (d.go) {
-    // Inside an open drawer, replace the entry so the drawer owns at most one history entry.
-    if (drawer.hidden) location.hash = d.go; else { location.replace('#' + d.go); route(); }
+  if (t.dataset.nav !== undefined) { e.preventDefault(); go(t.dataset.nav); }
+  else if (t.dataset.login !== undefined) login(+t.dataset.login);
+  else if (t.dataset.book !== undefined) openBook(t.dataset.book);
+  else if (t.dataset.web !== undefined) openWeb(+t.dataset.web);
+  else if (t.dataset.nfm !== undefined) { state.nfm = state.nfm === t.dataset.nfm ? null : t.dataset.nfm; renderHome(); }
+  else if (t.dataset.reason !== undefined) sendFeedback({ book_id: +t.dataset.bk, kind: 'not_for_me', reason: t.dataset.reason });
+  else if (t.dataset.rate !== undefined) rate(+t.dataset.bk, +t.dataset.rate);
+  else if (t.dataset.rerun !== undefined) {
+    if (t.dataset.rerun === '2') rerun2();
+    else if (t.dataset.rerun === 'reset') { rerunGen++; state.rerun = null; renderHome(); }
+    else rerun1();
   }
-  else if (d.login !== undefined) {
-    state.user = +d.login; state.more = {}; state.algo = 'ucf';
-    // A logged-out visit to #home shows login without changing the hash, so no hashchange would fire.
-    if (location.hash === '#home') route(); else location.hash = 'home';
-  }
-  else if (d.logout !== undefined) { state.user = null; location.hash = 'login'; route(); }
-  else if (d.algo) { state.algo = d.algo; renderHome(); view.querySelector(`[data-algo="${d.algo}"]`)?.focus(); }
-  else if (d.more) { state.more[d.more] = !state.more[d.more]; renderHome(); view.querySelector(`[data-more="${d.more}"]`)?.focus(); }
-  else leaveDrawer();
+  else if (t.dataset.close !== undefined) closeDrawer();
+  else { closeDrawer(); state.user = null; showLogin(); }
 });
-document.addEventListener('input', e => { if (e.target.id === 'q') { state.q = e.target.value; drawGrid(); } });
-document.addEventListener('change', e => {
-  if (e.target.id === 'genre') { state.genre = e.target.value; drawGrid(); }
-  if (e.target.id === 'sort') { state.sort = e.target.value; drawGrid(); }
+document.addEventListener('submit', e => {
+  if (e.target.id !== 'search-form') return;
+  e.preventDefault();
+  if (!search.busy) runSearch(new FormData(e.target).get('q'));
 });
-document.addEventListener('keydown', e => { if (e.key === 'Escape' && !drawer.hidden) leaveDrawer(); });
-window.addEventListener('hashchange', route);
-route();
+document.addEventListener('change', e => { if (e.target.dataset.flag) state.flags[e.target.dataset.flag] = e.target.checked; });
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeDrawer(); });
+showLogin();

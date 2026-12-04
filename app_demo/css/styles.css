@@ -169,6 +169,7 @@ details ul { margin: 6px 0 0; padding-left: 18px; display: grid; gap: 4px; color
 .controls { display: flex; gap: 10px; flex-wrap: wrap; }
 .controls input, .controls select { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 8px 12px; min-width: 0; }
 .controls input { flex: 1 1 240px; }
+.plan > div { display: grid; gap: 4px; }
 .empty { grid-column: 1 / -1; padding: 32px; text-align: center; color: var(--muted); border: 1px dashed var(--line); border-radius: 10px; }
 
 /* drawer */
@@ -189,3 +190,24 @@ blockquote { margin: 0; padding: 10px 14px; border-left: 3px solid var(--l2); ba
 .sims { display: grid; gap: 8px; }
 
 @media (prefers-reduced-motion: reduce) { .cover { transition: none; } .cover-btn:hover .cover { transform: none; } }
+
+/* step status */
+.tag.st-fallback { background: #FBEFD5; color: #8A5A00; }
+.tag.st-skipped { background: var(--bg); color: var(--muted); font-style: italic; }
+.tag.st-error { background: #F9DEDC; color: #A12622; }
+.io-json { max-height: 220px; overflow: auto; white-space: pre-wrap; margin: 4px 0 0; }
+
+/* web lane rows */
+.row blockquote { font-size: 12px; padding: 6px 10px; overflow-wrap: anywhere; }
+
+/* feedback + flags */
+.btn.sm { padding: 2px 8px; font-size: 12px; }
+.btn:disabled { opacity: .5; cursor: not-allowed; }
+.fb { display: grid; gap: 4px; justify-items: start; }
+.reasons { display: flex; flex-wrap: wrap; gap: 4px; }
+.flags { border: 1px solid var(--line); border-radius: 8px; padding: 10px 12px; margin: 0; display: grid; gap: 6px; min-width: 0; }
+.flag { display: flex; align-items: center; gap: 6px; font-size: 13px; }
+.flag.off { opacity: .55; cursor: not-allowed; }
+.rate { display: flex; gap: 4px; }
+.star-btn { color: var(--muted); padding: 2px 8px; }
+.star-btn.on { color: var(--star); border-color: var(--star); }
