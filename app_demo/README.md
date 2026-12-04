@@ -1,23 +1,44 @@
 # Tủ Sách Gợi Ý: demo giao diện
 
-Bản demo tĩnh của app gợi ý sách, giúp cả nhóm hình dung app sẽ chạy thế nào. Sau khi đăng nhập, trang chủ hiện 3 luồng gợi ý đặt cạnh nhau. Mỗi luồng cho thấy đầu vào, các bước đã chạy và sách trả về.
+Bản demo của app gợi ý sách, giúp cả nhóm hình dung app sẽ chạy thế nào. Sau khi đăng nhập, trang chủ hiện 3 luồng gợi ý đặt cạnh nhau. Mỗi luồng cho thấy đầu vào, các bước đã chạy và sách trả về.
 
-Demo không có backend. Mọi kết quả được tính sẵn ngày 11/11/2026 từ dữ liệu Goodbooks-10k và mô tả sách đã crawl ở thư mục gốc của repo này (`books_mapped.jsonl`, `data/*.csv`).
+Trang giờ cần backend. Backend chạy các luồng, lưu kết quả và phục vụ cả trang này. Mở file `index.html` trực tiếp bằng trình duyệt không còn dùng được, và GitHub Pages cũng không chạy được trang này vì không có backend. Dữ liệu sách lấy từ Goodbooks-10k và mô tả sách đã crawl ở thư mục gốc của repo (`books_mapped.jsonl`, `data/*.csv`).
 
 ![Trang chủ sau khi đăng nhập: 3 cột gợi ý](docs/home.png)
 
 ## Mở demo
 
-- Cách nhanh nhất: mở file `app_demo/index.html` bằng trình duyệt. Trang chạy được mà không cần server, chỉ cần mạng để tải font.
-- Hoặc chạy server tĩnh trong thư mục `app_demo/`:
+Chạy từ thư mục `backend/` của repo. Cách dựng `bookrec.db` và các biến môi trường nằm ở [`backend/README.md`](../backend/README.md).
 
-  ```bash
-  cd app_demo
-  python3 -m http.server 8000
-  ```
+```bash
+cd backend
+pip install -r requirements.txt
+python -m bookrec build-db
+python -m bookrec import-demo
+python -m bookrec serve
+```
 
-  rồi mở http://localhost:8000.
-- Muốn chia sẻ bằng link, chủ repo bật GitHub Pages (Settings, Pages, Deploy from a branch, chọn nhánh `app_demo` và thư mục gốc). Demo khi đó nằm ở https://dinhthigaamer.github.io/Recommendation_system/app_demo/ và không cần bước build nào.
+Rồi mở http://127.0.0.1:8000 cho trang chủ và http://127.0.0.1:8000/workflow/ cho màn Agent Workflow. Hai trang này đã được build sẵn trong `app_demo/`, nên bước nào ở trên cũng không cần `npm`.
+
+- Có `OPENAI_API_KEY` thì các luồng gọi LLM thật.
+- Không có khoá thì các luồng chạy bằng bước dự phòng của code, và vẫn trả đủ sách.
+- Đặt `DEMO_REPLAY=1` trước lệnh `serve` để phát lại các lần chạy đã lưu bằng `import-demo`. Chế độ này không gọi mạng, và sơ đồ dựng dần theo thời gian gốc của lần chạy.
+- Trang tải font từ mạng, nên cần mạng nếu muốn đúng font.
+
+## Màn Agent Workflow
+
+Màn này ở `/workflow/` và vẽ sơ đồ của một lần chạy từ các sự kiện mà backend ghi lại. Mã nguồn là một app React nằm ở `workflow-ui/` trong thư mục gốc của repo, và bản build được commit vào `app_demo/workflow/`.
+
+Chỉ cần build lại khi sửa mã trong `workflow-ui/`. Bản build hiện tại tạo bằng Node 25.9.0. Phiên bản thư viện được ghim trong `workflow-ui/package.json`.
+
+```bash
+cd workflow-ui
+npm install
+npm test
+npm run build
+```
+
+`npm run build` ghi đè `app_demo/workflow/`. Sau đó commit thư mục này cùng thay đổi mã nguồn.
 
 ## App làm gì
 
@@ -36,7 +57,7 @@ flowchart LR
 
 | màn hình | nội dung |
 |---|---|
-| Đăng nhập | Chọn 1 trong 3 tài khoản demo. Mỗi tài khoản là một độc giả thật trong `ratings.csv`. |
+| Đăng nhập | Chọn 1 trong 5 tài khoản demo. Mỗi tài khoản là một độc giả thật trong `ratings.csv`. |
 | Trang chủ | 3 cột luồng gợi ý, phần sách trùng giữa các luồng, lịch sử chấm điểm của độc giả. |
 | Tìm kiếm | Tìm theo tên sách hoặc tác giả trong các sách của bản demo, lọc theo thể loại, sắp xếp. |
 | Chi tiết sách | Thông tin sách, mô tả đã crawl, 6 sách tương tự theo nội dung kèm điểm cosine. |
@@ -133,8 +154,7 @@ Muốn chạy lại agent:
 
 ## Giới hạn của bản demo
 
-- Đăng nhập chỉ là chọn tài khoản demo, không có xác thực.
-- Bấm đăng nhập không gọi agent hay tìm web. Kết quả của cả 3 luồng đã được tính từ trước.
-- Kết quả tìm web phản ánh ngày 11/11/2026. Link nguồn có thể đổi hoặc hỏng về sau.
-- Thuật toán ở luồng 3 là bản rút gọn; tham số và cách tính khác với repo được ghi ở bảng trên và trên trang.
+- Đăng nhập chỉ là chọn một trong 5 tài khoản demo, không có xác thực. Backend chỉ nghe ở `127.0.0.1`.
+- Kết quả tìm web phản ánh ngày 11/11/2026 khi dùng dữ liệu đã lưu. Link nguồn có thể đổi hoặc hỏng về sau.
+- Kho Goodbooks-10k chỉ có sách tới 2017, nên sách mới từ web hiện nhãn "Ngoài kho".
 - Khi agent tìm web chạy, lịch sử của mỗi độc giả thiếu tên 5 đến 12 cuốn do dữ liệu crawl không có. Trang có ghi rõ số này.
