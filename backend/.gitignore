@@ -1,6 +1,7 @@
 *.db
 *.db-wal
 *.db-shm
+*.db.tmp*
 *.tmp
 .env
 __pycache__/

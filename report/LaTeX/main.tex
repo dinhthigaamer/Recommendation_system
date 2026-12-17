@@ -1,0 +1,730 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[a4paper,top=2.5cm,bottom=2.5cm,left=2.6cm,right=2.4cm]{geometry}
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[utf8]{vietnam}
+  \usepackage{mathptmx}
+\else
+  \usepackage{fontspec}
+  \IfFontExistsTF{Times New Roman}{\setmainfont{Times New Roman}}{\setmainfont{TeX Gyre Termes}}
+  \IfFontExistsTF{Consolas}{\setmonofont[Scale=0.86]{Consolas}}{\setmonofont[Scale=0.86]{Courier New}}
+\fi
+
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{tabularx}
+\usepackage{enumitem}
+\usepackage{caption}
+\usepackage{float}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning}
+\usepackage[hidelinks]{hyperref}
+
+\linespread{1.15}
+\setlength{\parindent}{1.5em}
+\setlength{\parskip}{0.3em}
+\setlength{\emergencystretch}{2em}
+\setlist[itemize]{nosep,leftmargin=1.8em}
+\setlist[enumerate]{nosep,leftmargin=1.8em}
+
+\renewcommand{\contentsname}{Mục lục}
+\renewcommand{\figurename}{Hình}
+\renewcommand{\tablename}{Bảng}
+\renewcommand{\refname}{Tài liệu tham khảo}
+
+\captionsetup{font=small,labelfont=bf}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+
+\definecolor{accent}{HTML}{075E60}
+\definecolor{ink}{HTML}{15334C}
+\newcommand{\lead}[1]{\par\noindent\textcolor{accent}{\textbf{#1}}\enspace}
+\newcommand{\source}[1]{\par\noindent{\footnotesize\emph{#1}}\par}
+\newcommand{\code}[1]{\texttt{\detokenize{#1}}}
+\renewcommand{\arraystretch}{1.16}
+\raggedbottom
+\begin{document}
+
+% =============================================================================
+% TRANG BÌA
+% =============================================================================
+\begin{titlepage}
+\begin{center}
+  {\large\bfseries ĐẠI HỌC BÁCH KHOA HÀ NỘI}\\[0.25em]
+  {\large\bfseries TRƯỜNG CÔNG NGHỆ THÔNG TIN VÀ TRUYỀN THÔNG}\\[1.4em]
+  \includegraphics[height=4.0cm]{figures/hust_logo.png}\\[1.6em]
+  {\LARGE\bfseries BÁO CÁO BÀI TẬP LỚN}\\[1.0em]
+{\Large\bfseries Tủ Sách Gợi Ý\\Gợi ý sách cá nhân hóa bằng WeightedHybrid}\\[0.35em]
+{\large\itshape Personalized Book Recommendation with Weighted Hybrid Filtering}\\[2.0em]
+
+  \begin{tabular}{@{}l@{\quad:\quad}l@{}}
+    \textbf{Lớp} & \textbf{172918} \\
+    \textbf{Học phần} & \textbf{Hệ gợi ý} \\
+    \textbf{Mã học phần} & \textbf{IT4613} \\
+    \textbf{Giảng viên hướng dẫn} & \textbf{PGS.TS. Nguyễn Thị Kim Anh} \\
+  \end{tabular}
+\end{center}
+
+\vspace{1.4em}
+\noindent\textbf{Nhóm 8 -- Danh sách thành viên}
+
+\vspace{0.5em}
+\noindent
+\begin{tabular}{|>{\centering\arraybackslash}p{0.60\textwidth}|>{\centering\arraybackslash}p{0.34\textwidth}|}
+  \hline
+  \textbf{Họ và tên} & \textbf{MSSV} \\
+  \hline
+  Phạm Đình Thi & 20230068 \\
+  \hline
+  Nguyễn Xuân Duy Thắng & 20235219 \\
+  \hline
+  Ngô Đình Phong & 20235186 \\
+  \hline
+\end{tabular}
+
+\vfill
+\begin{center}
+  {\bfseries Hà Nội, tháng 12 năm 2026}
+\end{center}
+\end{titlepage}
+
+% =============================================================================
+% TÓM TẮT & MỤC LỤC
+% =============================================================================
+\pagenumbering{arabic}
+\setcounter{page}{1}
+
+\section*{Tóm tắt}
+\addcontentsline{toc}{section}{Tóm tắt}
+
+Độc giả \#2043 đã chấm cao cho nhiều tập \emph{Percy Jackson}. Khi người này mở ứng dụng, nên dành vị trí đầu cho phần tiếp theo của bộ truyện hay cho một cuốn được những độc giả có thị hiếu tương tự yêu thích? Nhóm nghiên cứu lựa chọn đó qua bài toán xếp hạng mười sách chưa được chấm.
+
+Phương pháp chính là \textbf{WeightedHybrid}. Nhóm kết hợp dự đoán từ User-CF, Item-CF, BiasedMF và lọc nội dung (CBF) bằng một bộ trọng số học trên tập thẩm định. Dữ liệu Goodbooks-10k có 5.976.479 lượt đánh giá của 53.424 độc giả trên 10.000 sách. Mỗi lần thử, nhóm lấy mẫu 2.000 độc giả, giữ nguyên danh mục và dùng chung phép chia lịch sử cho các mô hình.
+
+Trong ba lần lấy mẫu, WeightedHybrid đạt NDCG@10 trung bình 0,0856. Chia đều trọng số cho bốn nguồn cho kết quả 0,0629. Bỏ CBF làm điểm giảm còn 0,0534. Ngược lại, bỏ BiasedMF làm điểm tăng lên 0,0881 nhưng tăng cả sai số dự đoán. Chênh lệch với StackingHybrid còn nhỏ và chưa đủ để khẳng định ưu thế trên tập người dùng mới.
+
+Ứng dụng tách riêng trang dành cho độc giả và khu vực thực nghiệm có xác thực cục bộ cho nhóm trình bày. Người mới chọn thể loại, nhận gợi ý kèm lý do ngắn gọn bằng tiếng Việt từ dữ liệu thật, sau đó có thể chấm sao hoặc ẩn sách. Khu vực thực nghiệm dùng chung bộ xếp hạng nhưng không ghi đè hồ sơ hay thay đổi danh sách mặc định của độc giả. Thí nghiệm riêng với 200 độc giả ngoài tập huấn luyện cho thấy độ phổ biến vẫn là đối chứng mạnh khi người dùng mới chỉ chấm vài cuốn.
+
+\bigskip
+\noindent\textbf{Từ khóa}\quad Gợi ý sách, WeightedHybrid, lọc cộng tác, TF-IDF, Top-10, khởi đầu lạnh.
+\clearpage
+\begingroup
+\setlength{\parskip}{0.1em}
+\linespread{1.02}\selectfont
+\small
+\tableofcontents
+\endgroup
+\newpage
+
+\section{Giới thiệu và mô tả bài toán}
+\subsection{Bối cảnh thực tế}
+Độc giả \#2043 trong Goodbooks-10k đã chấm điểm cao cho nhiều tập \emph{Percy Jackson}. Nếu chỉ dựa vào độ phổ biến, hệ thống có thể liên tục đưa ra những tựa sách quen thuộc với phần đông người đọc. Nếu chỉ dựa vào từ khóa, danh sách lại dễ tập trung vào một tác giả hoặc một loạt truyện. Bài toán đặt ra là tận dụng đồng thời nội dung của sách và hành vi của những độc giả có sở thích gần nhau.
+
+Ba đặc điểm của dữ liệu ảnh hưởng trực tiếp đến lựa chọn phương pháp.
+\begin{itemize}
+\item \textbf{Ít quan sát trên mỗi cặp người dùng và sách.} Chỉ 1,12\% ô trong ma trận có điểm. Một ô trống có thể tương ứng với sách chưa từng được biết đến, sách đã đọc nhưng chưa chấm, hoặc sách người dùng không muốn đọc.
+\item \textbf{Thông tin nội dung phân tán.} Bảng sách gốc có nhan đề và tác giả nhưng thiếu trường mô tả và thể loại riêng. Nhãn do cộng đồng tạo có nhiều biến thể của cùng một khái niệm.
+\item \textbf{Hai tiêu chí thành công.} Sai số trung bình phản ánh khả năng dự đoán trên những cuốn đã được chấm. Chất lượng Top-10 còn phụ thuộc vào thứ tự của các cuốn đó khi cạnh tranh với hàng nghìn ứng viên khác.
+\end{itemize}
+
+\subsection{Đầu vào, đầu ra và mục tiêu}
+\lead{Đầu vào.} Mỗi lượt đánh giá là bộ ba $(u,i,r_{ui})$, với $u$ là độc giả, $i$ là đầu sách và $r_{ui}\in\{1,2,3,4,5\}$. Mỗi sách có siêu dữ liệu như tác giả, nhan đề, năm xuất bản, nhãn cộng đồng và thông tin bổ sung nếu thu thập được.
+
+\lead{Đầu ra.} Với mô hình dự đoán điểm, hệ thống ước lượng $\hat r_{ui}\in[1,5]$. Với tác vụ xếp hạng, hệ thống trả về tối đa mười sách chưa có trong lịch sử đầu vào, kèm thông tin giải thích. Thứ hạng phổ biến và điểm gộp hạng được diễn giải riêng vì chúng không phải số sao dự đoán.
+
+\subsection{Mục tiêu và câu hỏi thực nghiệm}
+Nhóm chọn WeightedHybrid vì có thể kiểm tra trực tiếp số điểm từng nguồn đóng góp cho mỗi cuốn. Cùng với quy trình ghép và làm sạch dữ liệu, nhóm xây dựng các mô hình đối chứng và đưa bộ xếp hạng vào ứng dụng. Ba câu hỏi định hướng việc đánh giá là
+\begin{enumerate}
+\item Kết hợp bốn nguồn có cải thiện thứ hạng so với CBF, độ phổ biến và các phương pháp lai khác không?
+\item Thành phần nào ảnh hưởng nhiều nhất đến Top-10? Đổi trọng số tác động tới sai số và độ lặp trong danh sách ra sao?
+\item Khi chưa đủ lịch sử, cách chuyển dần từ nội dung sang lọc lai có giúp tìm lại sách phù hợp không?
+\end{enumerate}
+\clearpage
+\section{Chi tiết phương pháp}
+\subsection{Kiến trúc hệ thống}
+Thực nghiệm và ứng dụng dùng chung các tham số của sách. Khi đánh giá, mỗi mô hình chỉ được học từ phần lịch sử đã phân cho nó. Khi chạy ứng dụng, hệ thống đọc toàn bộ đánh giá hiện có của hồ sơ đang mở.
+
+\begin{figure}[H]\centering
+\begin{tikzpicture}[font=\small,box/.style={draw=accent,rounded corners=3pt,minimum height=1.08cm,align=center,fill=accent!4,text width=6.35cm},arr/.style={-{Stealth[length=2mm]},draw=ink,thick}]
+\node[box,text width=13.9cm] (d) at (0,0) {\textbf{Goodbooks-10k và dữ liệu bổ sung}\\Đánh giá, thông tin sách và nhãn cộng đồng};
+\node[box] (a) at (-3.75,-1.85) {\textbf{Thực nghiệm ML}\\Lấy mẫu, chia tập và tạo đặc trưng};
+\node[box] (b) at (3.75,-1.85) {\textbf{Ứng dụng}\\Nạp danh mục và lịch sử vào SQLite};
+\node[box] (m) at (-3.75,-3.55) {\textbf{Huấn luyện và chọn cấu hình}\\Bốn nguồn điểm và trọng số lai};
+\node[box] (r) at (3.75,-3.55) {\textbf{Cập nhật hồ sơ người đọc}\\Chọn cấu hình, tính điểm danh mục};
+\node[box] (e) at (-3.75,-5.25) {\textbf{Kiểm thử trên cùng mẫu}\\Sai số, Top-10, đối chứng Popularity};
+\node[box] (u) at (3.75,-5.25) {\textbf{Top-10 cá nhân}\\Lọc yêu cầu, hiển thị và nhận phản hồi};
+\draw[arr] (d.south) -- ++(0,-.32) -| (a.north);
+\draw[arr] (d.south) -- ++(0,-.32) -| (b.north);
+\draw[arr,dashed] (m.east)--(r.west);
+\draw[arr] (a)--(m);\draw[arr] (m)--(e);\draw[arr] (b)--(r);\draw[arr] (r)--(u);
+\end{tikzpicture}
+\caption{Mũi tên đứt chỉ bước xuất ma trận và trọng số từ seed 42. Mỗi lượt chấm thay đổi hồ sơ đang dùng. Các tham số của sách được giữ nguyên.}
+\end{figure}
+
+\lead{Xếp hạng ngoại tuyến.} Lớp \code{BaseRecommender} quy định các thao tác huấn luyện, dự đoán cho một loạt cặp người dùng và sách, tính điểm danh mục và chọn Top-$K$. Khi đã có điểm cho $N$ sách, nhóm lọc lịch sử, dùng \code{argpartition} để chọn $K$ ứng viên rồi sắp xếp $K$ điểm cao nhất. Chi phí chọn và sắp xếp trung bình là $O(N+K\log K)$, chưa gồm chi phí tính điểm.
+
+\lead{Phục vụ gợi ý và tách hai màn hình.} FastAPI đọc lịch sử trong SQLite. Tệp \code{live_v3.npz} chứa ma trận nội dung, các đánh giá đã định tâm và mặt nạ tương tác, tương đồng sách, nhân tố ẩn, thiên lệch sách và trọng số lai. Ứng dụng dùng chung các hàm \code{Catalog.recommend()} và \code{Ranker.score()} để chấm lại 10.000 sách theo hồ sơ hiện tại. Khi bằng điểm, ứng dụng ưu tiên sách phổ biến hơn rồi đến mã nhỏ hơn. Phép sắp xếp toàn bộ có chi phí $O(N\log N)$. Trang độc giả (\code{/}) gọi \code{POST /api/live} với lược đồ chặt cấm gửi trọng số tùy chỉnh và chỉ nhận thông tin sách, lý do tiếng Việt, ghi chú bộ lọc. Khu vực thực nghiệm (\code{/admin/}) gọi \code{POST /api/admin/live} để nhận điểm từng nhánh, trọng số và so sánh song song hai cấu hình trong phiên cục bộ.
+
+\lead{Phạm vi đối chứng và phân quyền cục bộ.} Màn hình phụ \code{/compare.html} (chỉ đọc) giữ ba danh sách ML tính sẵn cho năm độc giả mẫu, nhánh gộp hạng RRF và màn hình \code{/workflow/} theo dõi quy trình tìm kiếm. Toàn bộ khu vực \code{/admin/}, \code{/compare.html}, \code{/workflow/} và các API kỹ thuật được bảo vệ bằng cookie phiên ngẫu nhiên (\code{HttpOnly}, \code{SameSite=Strict}) kiểm tra mật khẩu từ biến môi trường \code{BOOKREC_ADMIN_PASSWORD}. Các chỉ số kiểm thử được tính độc lập với ứng dụng.
+\clearpage
+\subsection{Dữ liệu và chuẩn hóa nội dung}
+Goodbooks-10k~\cite{zajac2017} có 10.000 đầu sách và 53.424 độc giả. Nhóm kiểm tra trực tiếp các khóa trong bảng đánh giá và các trường sau ánh xạ, thay vì suy ra độ đầy đủ từ số dòng của tệp.
+\begin{table}[H]\centering\small
+\caption{Quy mô và độ phủ dữ liệu sau khi đối chiếu theo mã sách.}
+\begin{tabularx}{\textwidth}{@{}l r Y@{}}\toprule
+Thành phần & Số lượng & Cách sử dụng hoặc xử lý phần thiếu\\\midrule
+Đánh giá & 5.976.479 & Không phát hiện cặp $(u,i)$ trùng. Điểm trung bình 3,92.\\
+Bản ghi đã ánh xạ & 10.000 & Ghép theo mã sách, dự phòng bằng tên và tác giả từ bảng gốc.\\
+Có mô tả và thể loại & 9.583 & Đạt 95,83\%. Với sách thiếu, hệ thống vẫn dùng nhan đề, tác giả và tag.\\
+Trường trang dạng số & 9.568 & XGBoost điền 300 khi thiếu. Bộ lọc trên web loại thêm 48 bản âm thanh, còn 9.520 giá trị. \\
+Nhãn cộng đồng & 34.252 & Có 2.669 nhãn phân biệt trong các danh sách tag cuối cùng.\\\bottomrule
+\end{tabularx}\end{table}
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_data_dist.png}
+\caption{Phân bố bộ dữ liệu thực nghiệm Goodbooks-10k đã làm giàu. Trái: phân bố 5,98 triệu lượt đánh giá (trung bình 3,92 sao). Giữa: phân bố số lượt chấm của 53.424 độc giả (trung vị 111 lượt). Phải: Top 8 thể loại phổ biến nhất trong 10.000 sách sau khi loại bỏ nhãn định dạng \texttt{Audiobook}.}
+\label{fig:datadist}
+\end{figure}
+
+\lead{Thu thập và ánh xạ.} Crawler dùng Scrapy và Playwright để đọc dữ liệu Goodreads. Nhóm nối bảng nhãn qua \code{goodreads_book_id}, còn điểm đánh giá dùng \code{book_id}. Việc giữ riêng hai khóa tránh gắn thông tin của một đầu sách vào lịch sử của đầu sách khác. Văn bản được giải mã thực thể HTML hai lần để xử lý các ký tự mã hóa lồng nhau.
+
+\lead{Lọc và hợp nhất nhãn.} Nhóm bỏ 43 nhãn trong danh sách loại trừ, các nhãn năm đọc và nhãn định dạng như \emph{Audiobook} xuất hiện trong thể loại của 2.678 sách. Với thẻ cộng đồng, nhóm cộng số lượt gắn theo nhãn chuẩn trước khi lấy tám nhãn có số lượt cao nhất. Sau đó, các nhãn ghép được tách, bỏ trùng và giới hạn ở tám phần tử. Ví dụ, \emph{sci-fi} và \emph{science-fiction} cùng ánh xạ về \code{science_fiction}, có mặt trong danh sách tag của 1.450 sách. Mỗi sách giữ tối đa sáu thể loại để hiển thị và tạo đặc trưng.
+\clearpage
+\subsection{Ba nguồn điểm từ láng giềng và nội dung}
+
+Trong \texttt{ml\_module/classic\_models.py}, ba mô hình nền tảng từ \texttt{ucf.py} và \texttt{content\_filtering.py} được viết lại hoàn toàn bằng ma trận thưa \texttt{scipy.sparse.csr\_matrix} (\texttt{float32}), quy tâm rating theo từng người dùng $\tilde{r}_{u,i} = r_{u,i} - \bar{r}_u$ để khử thiên lệch chấm điểm cá nhân:
+\begin{itemize}
+  \item \textbf{\texttt{SparseUserCF}:} Chuẩn hóa L2 từng hàng trên $\tilde{R}$ và tính độ tương đồng Cosine \emph{theo yêu cầu (lazy)} thay vì cấp phát toàn bộ ma trận $53.424 \times 53.424$ ($>11$~GB RAM), kết hợp bộ nhớ đệm \texttt{\_score\_cache}. Áp dụng hiệu chỉnh độ tin cậy (\emph{shrinkage}) $\gamma = 30{,}0$ và ngưỡng tối thiểu $c_{u,v} \ge 3$ sách đọc chung trước khi lấy Top-$K = 25$ láng giềng:
+  \begin{equation}
+    \text{sim}'(u, v) = \text{sim}(u, v) \cdot \frac{\min(c_{u,v}, 30)}{30}, \qquad
+    \hat{r}_{u,i} = \bar{r}_u + \frac{\sum_{v \in N_K(u)\cap U_i} \text{sim}'(u, v)\,(r_{v,i} - \bar{r}_v)}{\sum_{v \in N_K(u)\cap U_i} \text{sim}'(u, v)}.
+  \end{equation}
+  Trong đó $U_i$ là tập độc giả đã chấm sách $i$ ở train, còn $N_K(u)$ gồm tối đa 25 láng giềng có độ tương đồng dương sau hiệu chỉnh.
+  \item \textbf{\texttt{SparseItemCF} (Adjusted Cosine):} Tính độ tương đồng giữa các cột sách của $\tilde{R}$ theo từng khối \texttt{chunk\_size=500}, chỉ giữ Top-25 sách tương đồng dương nhất mỗi đầu sách vào ma trận thưa \texttt{S\_topk} ($\sim$3~MB RAM). Khi tổng độ tương đồng hỗ trợ nhỏ hơn \texttt{min\_support = 0,5}, dự đoán quay về $\bar{r}_u$ để tránh nhiễu ngoại suy.
+  \item \textbf{\texttt{ContentBasedModel}:} Ghép nội dung sách thành \emph{Weighted Content Soup}:
+  \begin{equation}
+    \text{Soup} = (\text{Title}\times 2) + (\text{Authors}\times 2) + (\text{Genres}\times 3) + (\text{Tags}\times 2) + (\text{Description}\times 1),
+  \end{equation}
+  vector hóa bằng \texttt{TfidfVectorizer} (tối đa 12.000 đặc trưng, \texttt{sublinear\_tf=True}, \texttt{ngram\_range=(1, 2)}, loại bỏ từ dừng tiếng Anh). Hồ sơ người dùng $\mathbf{P}_{\text{user}}$ là trọng tâm chuẩn hóa $L_2$ của tích ma trận $W_{\text{sparse}} X_{\text{TF-IDF}}$ với $w_{u,i} = r_{u,i} - \bar{r}_u$ (nếu người dùng chấm đồng loạt một mức điểm thì gán trọng số $1{,}0$ để tránh triệt tiêu vector). Độ tương đồng Cosine được quy đổi sang thang $[1{,}0;\; 5{,}0]$ qua $\hat{r}_{u,i} = \text{clip}(\bar{r}_u + 2\sigma_u \cdot \mathbf{p}_u^\top \mathbf{x}_i,\; 1{,}0,\; 5{,}0)$ với $\sigma_u = \max(\text{std}_u, 0{,}5)$. Do có thể xây dựng vector nội dung cho sách chưa có điểm, phương pháp này hỗ trợ tính điểm cho sách mới khi có đủ thông tin mô tả.
+\end{itemize}
+
+\lead{Khi nào các phương pháp cho kết quả khác nhau?} Giả sử một độc giả thích truyện thần thoại và đã chấm cao nhiều tập cùng tác giả. CBF có thể đưa một tập tiếp theo lên đầu nhờ các từ và nhãn chung, ngay cả khi rất ít người chấm. Item-CF cần đủ bằng chứng từ các độc giả đã đọc cả hai cuốn. User-CF cần tìm được người có lịch sử giao nhau và xu hướng đánh giá tương tự.
+
+\lead{Xử lý trường hợp thiếu bằng chứng.} Với User-CF, chỉ các láng giềng có độ tương đồng dương và đã chấm sách $i$ đóng góp vào phép tính cho sách đó. Nếu mẫu số gần bằng 0, hệ thống trở về trung bình của người dùng. Khi nhiều ứng viên cùng nhận giá trị này, các mô hình có thể có sai số chấp nhận được nhưng ít khả năng phân biệt thứ hạng. Trường hợp này đặc biệt đáng chú ý ở danh sách Top-10.
+\clearpage
+\subsection{Nhân tố ẩn và hai mô hình học máy đối chứng}
+
+BiasedMF cung cấp nguồn điểm thứ tư. Nhóm huấn luyện thêm XGBoost và NCF để đối chiếu với cách kết hợp tuyến tính.
+
+\begin{enumerate}
+  \item \textbf{\texttt{BiasedMFModel}:} Biểu diễn mỗi người dùng và mỗi sách trong không gian ẩn $K = 50$ chiều:
+  \begin{equation}
+    \hat{r}_{u,i} = \text{clip}\!\left(\mu + b_u + b_i + \mathbf{p}_u^\top \mathbf{q}_i,\; 1{,}0,\; 5{,}0\right).
+  \end{equation}
+  Huấn luyện qua 4 bảng \texttt{nn.Embedding} bằng PyTorch \texttt{AdamW} (\texttt{lr=0,01}, \texttt{weight\_decay=1e-4}, \texttt{batch\_size=8192}, 12 epochs) trên hàm mất mát bình phương trung bình \texttt{MSELoss}, rồi trích xuất trọng số NumPy để lưu khi cần ở dạng nén \texttt{.npz}.
+
+  \item \textbf{\texttt{XGBoostRecommender}:} Kết hợp tín hiệu hành vi, thống kê cộng đồng và nội dung vào một bộ cây tăng cường gradient (\texttt{XGBRegressor}, \texttt{tree\_method="hist"}, tối đa 220 cây, độ sâu tối đa 6, tốc độ học $0{,}08$, \texttt{subsample} và \texttt{colsample\_bytree} $= 0{,}8$, điều chuẩn $L_2 = 2{,}0$, dừng sau 20 vòng không cải thiện trên tập thẩm định, xuất checkpoint \texttt{.pkl}). Toàn bộ \textbf{13 đặc trưng} được trích xuất từ \texttt{train\_df} và \texttt{books\_df} (Bảng~\ref{tab:xgb_feat}).
+
+  \item \textbf{\texttt{NCFRecommender} (\texttt{\_NeuMFNet}):} Cài đặt kiến trúc Neural Matrix Factorization~\cite{he2017} kết hợp nhánh tuyến tính \textbf{GMF} ($\mathbf{e}^{\text{GMF}}_u \odot \mathbf{e}^{\text{GMF}}_i$, 32 chiều) và nhánh phi tuyến \textbf{MLP} (\texttt{Linear(64$\rightarrow$64) $\rightarrow$ ReLU $\rightarrow$ Dropout(0,2) $\rightarrow$ Linear(64$\rightarrow$32) $\rightarrow$ ReLU $\rightarrow$ Dropout(0,2)}), nối đầu ra cộng thêm bias tường minh:
+  \begin{equation}
+    \hat{r}_{u,i} = \mu + b_u + b_i + \mathbf{w}^\top [\mathbf{h}_{\text{GMF}} \,\|\, \mathbf{h}_{\text{MLP}}].
+  \end{equation}
+
+Huấn luyện trên CPU trong 6 epoch bằng \texttt{AdamW} với tốc độ học $0{,}002$ và hệ số suy giảm trọng số $10^{-4}$.
+\end{enumerate}
+\begin{table}[H]
+\centering
+\caption{Danh sách 13 đặc trưng của mô hình \texttt{XGBoostRecommender} và tỉ lệ đóng góp Gain thu được từ lần chạy chính.}
+\label{tab:xgb_feat}
+\footnotesize\renewcommand{\arraystretch}{1.05}
+\begin{tabularx}{\textwidth}{@{}l l Y r@{}}
+\toprule
+\textbf{Nhóm đặc trưng} & \textbf{Tên đặc trưng} & \textbf{Cách tính \& Ý nghĩa} & \textbf{Gain (\%)} \\
+\midrule
+Tương tác nội dung & \texttt{cbf\_cosine} & Tích vô hướng giữa hồ sơ TF-IDF $\mathbf{p}_u$ và vector sách $\mathbf{x}_i$ & \textbf{46,91} \\
+Tương tác thể loại & \texttt{genre\_affinity} & Trung bình làm mượt Bayesian: $\frac{\sum r_{u,g} + 2\bar{r}_u}{n_{u,g} + 2}$ lấy trung bình theo thể loại của sách $i$ & \textbf{17,40} \\
+Phân rã ma trận & \texttt{svd\_score} & Điểm SVD cộng trung bình cá nhân, kẹp trong $[1,5]$ từ \texttt{TruncatedSVD(n\_components=20)} trên $\tilde{R}_{\text{train}}$ & \textbf{11,09} \\
+Thống kê người dùng & \texttt{user\_mean} & Điểm đánh giá trung bình $\bar{r}_u$ trên \texttt{train\_df} & 5,98 \\
+Thống kê sách & \texttt{book\_mean} & Điểm trung bình làm mượt Bayesian: $\frac{\sum r_i + 5\mu}{n_i + 5}$ & 5,17 \\
+Tương tác tác giả & \texttt{author\_match\_count} & Số sách cùng tác giả chính mà người dùng đã đọc trong \texttt{train\_df} & 4,22 \\
+Thống kê người dùng & \texttt{user\_std} & Độ lệch chuẩn chấm điểm $\sigma_u$ của người dùng & 3,67 \\
+Thống kê sách & \texttt{book\_std} & Độ lệch chuẩn điểm của sách $i$ trên \texttt{train\_df} & 2,49 \\
+Độ phổ biến (train) & \texttt{book\_count} & Số lượt chấm sách $i$ trong \texttt{train\_df} & 0,83 \\
+Độ phổ biến (tĩnh) & \texttt{log\_ratings\_count} & $\ln(1 + \text{ratings\_count})$ từ metadata sách & 0,72 \\
+Hoạt động người dùng & \texttt{user\_count} & Số sách người dùng đã chấm trong \texttt{train\_df} & 0,67 \\
+Metadata sách & \texttt{num\_pages} & Số trang sách (điền thiếu bằng 300) & 0,51 \\
+Metadata sách & \texttt{pub\_year} & Năm xuất bản gốc (điền thiếu bằng 2000) & 0,34 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\clearpage
+\subsection{WeightedHybrid là phương pháp chính}
+Với một sách chưa được chấm, User-CF khai thác những người đọc gần nhau, Item-CF khai thác những cuốn thường được đánh giá tương tự, BiasedMF biểu diễn sở thích ẩn, còn CBF dùng nội dung. Nhóm đưa bốn dự đoán về cùng thang 1--5. Đặt $\mathbf s_{ui}$ là bốn điểm theo thứ tự trên. Mô hình lai theo trọng số~\cite{burke2002} tính
+\[
+  \hat r_{ui}=\sum_{j=1}^4 w_j s_{ui,j},\qquad w_j\ge0,\quad \sum_{j=1}^4 w_j=1 .
+\]
+Tổ hợp lồi bảo toàn thang điểm. Nếu một nhánh thiếu bằng chứng và trả về trung bình của độc giả cho nhiều sách, nhánh đó ít phân biệt thứ hạng giữa các cuốn ấy.
+
+\lead{Chọn trọng số.} Nhóm huấn luyện bốn mô hình một lần trên train. Với mỗi cặp trong validation, nhóm lưu bốn dự đoán thành một hàng của ma trận $S$. Đặt $w_j=k_j/10$ với $k_j$ nguyên không âm. Điều kiện $\sum_j k_j=10$ cho $\binom{13}{3}=286$ bộ. Nhóm chọn
+\[
+ \mathbf w^*=\arg\min_{\mathbf w}\sqrt{\frac{1}{|V|}\sum_{(u,i)\in V}
+   (r_{ui}-\mathbf s_{ui}^{\mathsf T}\mathbf w)^2}.
+\]
+Việc dùng lại $S$ giúp thử 286 cấu hình mà không cần huấn luyện lại. RMSE tận dụng mọi đánh giá trên tập thẩm định. Tiêu chí này không đảm bảo tối ưu vị trí của mười sách đầu tiên. Nhóm giữ nguyên trọng số khi chấm test để quan sát sự khác biệt đó.
+
+\begin{table}[H]\small\centering
+\caption{Trọng số trên validation ở lần chạy chính, seed 42.}
+\begin{tabular}{@{}lrrrrr@{}}\toprule
+Mô hình & User-CF & Item-CF & BiasedMF & CBF & Hệ số chặn\\\midrule
+WeightedHybrid & 0,1000 & 0,3000 & 0,1000 & 0,5000 & 0\\
+StackingHybrid & 0,1501 & 0,2797 & 0,1139 & 0,5311 & $-0{,}3136$\\\bottomrule
+\end{tabular}\end{table}
+
+\lead{Ví dụ từ ứng dụng.} Với 92 đánh giá của độc giả \#2043, bốn nhánh cho \emph{The Last Olympian} lần lượt 4,7845, 5,0000, 3,8225 và 4,4947 điểm. Với trọng số của WeightedHybrid, điểm tổng hợp là
+\[
+ 0{,}1(4{,}7845)+0{,}3(5)+0{,}1(3{,}8225)+0{,}5(4{,}4947)
+ \simeq 4{,}6081 .
+\]
+CBF đóng góp 2,2474 điểm. Nếu giữ ba nguồn còn lại cố định, giảm một điểm CBF sẽ làm tổng giảm 0,5 điểm. Điều này giải thích mức nhạy của điểm số. Muốn biết CBF có giúp đưa sách phù hợp lên cao hay không, cần bỏ nhánh này và xếp hạng lại.
+
+\source{Ví dụ dùng hồ sơ đầy đủ trên ứng dụng. Dự đoán khi kiểm thử chỉ dùng lịch sử train.}
+\clearpage
+\subsection{Cách cập nhật gợi ý khi người dùng chấm sách}
+\lead{Hồ sơ chưa có lượt chấm.} Gọi $G_u$ là 3--5 thể loại độc giả chọn, $G_i$ là các nhãn của sách. Đặt $a_i=|G_u\cap G_i|/|G_u|$ và $p_i=\log(1+c_i)/\max_j\log(1+c_j)$, trong đó $c_i$ đếm lượt chấm của sách trong train. Điểm khởi đầu là $h_i=1+4(0{,}65a_i+0{,}35p_i)$. Thành phần phổ biến giúp phân biệt những cuốn trùng cùng số thể loại.
+
+\begin{table}[H]\centering\small
+\caption{Quy tắc mặc định của ứng dụng theo số sách đã chấm.}
+\begin{tabularx}{\textwidth}{@{}lY@{}}\toprule
+Lịch sử & Điểm trước khi xử lý phản hồi ẩn sách\\\midrule
+0 & Điểm khởi đầu $h_i$.\\
+1--4 & $0{,}9s_{\mathrm{CBF}}+0{,}1h_i$.\\
+5--19 & $0{,}05s_{\mathrm{User}}+0{,}15s_{\mathrm{Item}}+0{,}10s_{\mathrm{MF}}+0{,}70s_{\mathrm{CBF}}$.\\
+Từ 20 & WeightedHybrid với bộ trọng số seed 42.\\\bottomrule
+\end{tabularx}\end{table}
+Các ngưỡng 5 và 20 cùng trọng số giai đoạn đầu là lựa chọn thiết kế. Với một đánh giá, trừ trung bình của chính người dùng sẽ cho tín hiệu bằng 0. Khi có dưới 5 lượt hoặc mọi mức sao đều bằng nhau, nhóm dùng $r_{ui}-3$ làm trọng số của véc-tơ nội dung và lấy 3 làm điểm gốc. Khi đó 1 và 5 sao đẩy hồ sơ theo hai hướng ngược nhau. Nếu mọi đánh giá đều là 3, độ phổ biến giúp xử lý đồng điểm.
+
+\lead{Cập nhật bốn nhánh.} Nhóm tính lại trung bình và độ lệch của hồ sơ, tìm tối đa 25 láng giềng dương và loại chính người đang dùng. Nhánh Item-CF đọc các cột tương ứng trong ma trận tương đồng. CBF dựng lại tâm nội dung từ các sách đã chấm. Đối với BiasedMF, nhóm cố định nhân tố sách $q_i$ và thiên lệch $b_i$. Trên các sách đã chấm, đặt $A_i=[1,q_i^\top]$, $y_i=r_{ui}-\mu-b_i$. Nghiệm Ridge cho người dùng hiện tại thỏa
+\[
+   (A^\top A+I_{51})\theta=A^\top y,\qquad
+   s_{\mathrm{MF}}(u,j)=\operatorname{clip}_{[1,5]}(\mu+b_j+A_j\theta).
+\]
+Phép cập nhật này ước lượng lại 50 nhân tố và một hệ số chặn. Khi đánh giá mô hình ngoại tuyến, BiasedMF học đồng thời véc-tơ người và sách bằng AdamW. Vì vậy, chỉ số của bảng ngoại tuyến không đại diện trực tiếp cho chất lượng sau phản hồi.
+
+\lead{Phản hồi ẩn sách.} Ứng dụng loại các sách đã chấm hoặc đã ẩn. Với tối đa mười sách ẩn gần nhất, nhóm chuẩn hóa tổng véc-tơ TF-IDF của chúng thành $z$, trừ $0{,}35\cos(x_i,z)$ khỏi điểm và giới hạn kết quả về $[1,5]$. Thao tác ẩn không được tính là một lượt chấm. Mức phạt 0,35 cần được kiểm chứng thêm với người đọc.
+
+\lead{Sinh lý do gợi ý từ bằng chứng thật.} Với tối đa mười sách trả về cho độc giả, backend tạo lý do ngắn bằng tiếng Việt hoàn toàn bằng quy tắc xác định (không gọi mô hình ngôn ngữ, không suy diễn số liệu ngoài dữ liệu thật). Nếu người dùng có sách đã chấm từ 4 sao (và không nằm trong danh sách bị ẩn), hệ thống tìm cuốn gần nhất trong lịch sử theo độ tương đồng cosine trên ma trận TF-IDF sẵn có; nếu có giao nhau thực sự về tác giả chính hoặc thể loại, lý do nêu chính xác tên sách neo, số sao đã chấm và điểm chung đó. Nếu chưa có sách neo phù hợp, hệ thống kiểm tra giao nhau với 3--5 thể loại người đọc tự chọn lúc tạo hồ sơ (\code{overlap}), hoặc dùng câu giải thích trung tính khi thiếu bằng chứng. Ghi chú điều kiện tìm kiếm (\code{filter\_note}) được tách riêng khỏi sở thích dài hạn.
+\clearpage
+\subsection{Các phương pháp đối chứng}
+\lead{Ba cách lai khác.} Nhóm giữ cùng nguồn dữ liệu và dùng ba cách kết hợp để kiểm tra vai trò của ràng buộc trọng số, quyết định chuyển nhánh và bước rút gọn danh mục.
+\begin{itemize}
+\item \textbf{StackingHybrid.} Ridge với hệ số điều chuẩn 10 học bốn hệ số không âm cùng hệ số chặn từ dự đoán trên validation~\cite{wolpert1992}. Tổng hệ số không bị ràng buộc bằng 1.
+\item \textbf{SwitchingHybrid.} Với dưới 5 lượt train, mô hình dùng CBF. Với 5--19 lượt, CBF và MF mỗi nhánh chiếm một nửa. Từ 20 lượt, MF chiếm 60\% và Item-CF chiếm 40\%. Đây là đối chứng ngoại tuyến riêng, khác quy tắc phục vụ người đọc ở mục trước.
+\item \textbf{CascadeHybrid.} BiasedMF lấy 100 sách chưa chấm. CBF chấm lại các ứng viên và tầng cuối kết hợp $0{,}7s_{\mathrm{MF}}+0{,}3s_{\mathrm{CBF}}$. Giới hạn 100 chỉ áp dụng khi xếp hạng. RMSE và MAE được tính trên các cặp kiểm thử bằng hàm dự đoán điểm.
+\end{itemize}
+
+\lead{Gộp hạng trong màn hình đối chứng.} Các danh sách trong backend có thang điểm khác nhau. Nhóm dùng Reciprocal Rank Fusion có trọng số~\cite{cormack2009}, với điểm
+\[
+  f(i)=\sum_{t:i\in L_t}\frac{w_t}{60+\operatorname{rank}_t(i)} .
+\]
+User-CF, Item-CF, SVD, TF-IDF và độ phổ biến có trọng số lần lượt $1,\ 2,\ 1,\ 1,\ 0{,}5$. Cấu hình B5t giới hạn tối đa hai sách cùng tác giả chính. Điểm gộp chỉ thể hiện thứ hạng.
+
+\lead{Giới hạn đối chiếu.} Trên bản sao SQLite, nhóm giữ lại khoảng 20\% lịch sử. Với 300 người thuộc tập validation chia đều theo lịch sử ngắn, vừa và dài, NDCG@10 của B5t lần lượt đạt 0,2249, 0,2245 và 0,2344. Tập này được dùng để lựa chọn cấu hình nên đây là điểm thẩm định. Tỉ lệ giữ lại, tập huấn luyện và người được đánh giá đều khác thí nghiệm chính. Không thể suy ra B5t tốt hơn WeightedHybrid từ hai bảng điểm.
+\source{Cấu hình và kết quả B5t được lưu trong \code{backend/rrf_validation.json}.}
+\clearpage
+
+\subsection{Thiết kế thực nghiệm và độ đo}
+\lead{Lấy mẫu.} Mỗi lần chạy ở chế độ \code{quick}, nhóm chọn 2.000 độc giả, trong đó giữ cố định ba tài khoản 2043, 1029 và 496 để minh họa. Các tài khoản còn lại được lấy ngẫu nhiên không hoàn lại. Với từng người có $n$ đánh giá, nhóm xáo trộn và lấy $\lfloor 0{,}1n\rfloor$ lượt cho mỗi tập validation và test. Các lượt còn lại thuộc train. Do làm tròn xuống, tỉ lệ thực tế chênh nhẹ so với 80/10/10.
+
+\begin{table}[H]\centering\small
+\caption{Ba lần lấy mẫu. Cột đủ điều kiện đếm người có sách test đạt từ 4 sao.}
+\begin{tabular}{@{}lrrrrr@{}}\toprule
+Seed & Train & Validation & Test & Đủ điều kiện & Chấm Top-10\\\midrule
+42 & 179.823 & 21.345 & 21.345 & 1.988 & 150 \\
+43 & 180.467 & 21.403 & 21.403 & 1.989 & 150 \\
+44 & 180.595 & 21.427 & 21.427 & 1.987 & 150 \\
+\bottomrule\end{tabular}\end{table}
+
+\lead{Dự đoán điểm.} Cho $T$ là các cặp đánh giá trong test và $e_{ui}=r_{ui}-\hat r_{ui}$. Nhóm đo
+\[
+\operatorname{RMSE}=\sqrt{\frac{1}{|T|}\sum_{(u,i)\in T}e_{ui}^2},\qquad
+\operatorname{MAE}=\frac{1}{|T|}\sum_{(u,i)\in T}|e_{ui}|.
+\]
+Hai đại lượng càng nhỏ càng tốt. RMSE nhạy hơn với những lần dự đoán sai nhiều sao.
+
+\lead{Xếp hạng.} Mỗi lần lấy 150 người đủ điều kiện để chấm trên cùng tập người cho mọi mô hình. Nhóm xét danh mục 10.000 sách, loại sách thuộc train của từng người. Gọi $R_u$ là tập sách test có điểm từ 4 sao, $L_u$ là danh sách mười gợi ý, $h_u=|R_u\cap L_u|$. Nhóm tính từng chỉ số theo người rồi lấy trung bình.
+\[
+P@10=\frac{h_u}{10},\quad R@10=\frac{h_u}{|R_u|},\quad
+HR@10=\mathbf{1}[h_u>0].
+\]
+\[
+\operatorname{NDCG}@10 =
+\frac{\sum_{j=1}^{10}\mathbf{1}[L_{u,j}\in R_u]/\log_2(j+1)}
+     {\sum_{j=1}^{\min(10,|R_u|)}1/\log_2(j+1)}.
+\]
+HitRate đếm người có ít nhất một lần trúng. NDCG~\cite{jarvelin2002} ưu tiên sách trúng ở vị trí cao. Một sách không có trong tập phù hợp nhận 0 điểm khi chấm, dù người dùng có thể chưa từng biết tới cuốn đó.
+
+\lead{Đối chứng.} Popularity xếp sách theo số lượt chấm trong train, ưu tiên mã nhỏ hơn nếu bằng nhau. Mốc này dùng cùng lịch sử loại trừ và cùng người đánh giá. Vì Popularity không dự đoán sao nên hai cột sai số được để trống.
+\clearpage
+
+\subsection{Kết quả thực nghiệm}
+\lead{Lần chạy chính.} Nhóm giữ seed 42 làm cấu hình tham chiếu để đối chiếu với các lần thử bổ sung. Các mô hình dùng cùng tập đánh giá ở mỗi lần chạy.
+\begin{table}[H]\centering\small
+\caption{Kết quả ở seed 42. P, R và HR lần lượt viết tắt Precision, Recall và HitRate.}\label{tab:main_results}
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{@{}lrrrrrr@{}}\toprule
+Mô hình & RMSE & MAE & P@10 & R@10 & NDCG@10 & HR@10\\\midrule
+Popularity & --- & --- & 0,0420 & 0,0621 & 0,0608 & 0,3000 \\
+\midrule
+UCF & 0,9437 & 0,7198 & 0,0047 & 0,0059 & 0,0049 & 0,0467 \\
+Item-CF & 0,8667 & 0,6496 & 0,0213 & 0,0317 & 0,0248 & 0,1800 \\
+CBF & 0,8539 & 0,6568 & 0,0527 & 0,0716 & 0,0806 & 0,3800 \\
+\midrule
+BiasedMF & 1,0215 & 0,7847 & 0,0080 & 0,0098 & 0,0128 & 0,0800 \\
+XGBoost & \textbf{0,8376} & \textbf{0,6370} & 0,0347 & 0,0509 & 0,0500 & 0,3000 \\
+NCF & 0,8738 & 0,6916 & 0,0027 & 0,0033 & 0,0049 & 0,0267 \\
+\midrule
+WeightedHybrid & 0,8447 & 0,6498 & \textbf{0,0613} & \textbf{0,0844} & \textbf{0,0933} & 0,3867 \\
+SwitchingHybrid & 0,9065 & 0,7004 & 0,0387 & 0,0507 & 0,0556 & 0,2733 \\
+CascadeHybrid & 0,9284 & 0,7211 & 0,0167 & 0,0192 & 0,0268 & 0,1467 \\
+StackingHybrid & 0,8434 & 0,6473 & 0,0580 & 0,0814 & 0,0885 & \textbf{0,3933} \\
+\bottomrule\end{tabular}\end{table}
+\lead{Sai số và thứ hạng.} XGBoost đạt MAE 0,6370 sao, thấp nhất bảng. Trong khi đó, WeightedHybrid có 92 lượt trúng trong 1.500 vị trí gợi ý, tương ứng Precision@10 bằng 0,0613. StackingHybrid có 87 lượt trúng nhưng tiếp cận được 59 người có ít nhất một lượt trúng, so với 58 của WeightedHybrid.
+
+\begin{figure}[H]\centering
+\includegraphics[width=0.89\textwidth]{figures/quick_rank.pdf}
+\caption{Chất lượng xếp hạng và số đầu sách khác nhau xuất hiện trong 1.500 vị trí gợi ý ở seed 42. Đếm mỗi mã sách một lần trên toàn bộ 150 danh sách.}
+\end{figure}
+
+\lead{Độ phủ danh mục.} Popularity chỉ giới thiệu 32 đầu sách khác nhau, dù đạt cùng HitRate với XGBoost. WeightedHybrid giới thiệu 1.078 đầu sách, tương ứng 10,78\% danh mục. Item-CF có độ phủ cao hơn nhưng chỉ trúng ở 27 người. Chỉ số độ phủ cho biết hệ thống có đang lặp lại một nhóm sách nhỏ hay không, chưa cho biết mỗi cá nhân có nhận được danh sách đa dạng hay không.
+\source{Kết quả nằm trong \code{ml_module/results/quick_42.json}. Các lần chạy bổ sung có cùng cấu trúc tệp.}
+\clearpage
+\subsection{Độ ổn định và thí nghiệm tách thành phần}
+\lead{Thay đổi mẫu.} Nhóm lặp lại quy trình với seed 43 và 44. Mỗi lần thay đổi cả mẫu độc giả, phép chia lịch sử, tập người được chấm Top-10 và khởi tạo ngẫu nhiên của mô hình. Bảng sau tính trung bình và độ lệch chuẩn mẫu từ các chỉ số từng lần đã làm tròn bốn chữ số.
+\begin{table}[H]\centering\small
+\caption{NDCG@10 qua ba lần chạy và sai số trung bình.}\label{tab:seeds}
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{@{}lrrrcc@{}}\toprule
+ & \multicolumn{3}{c}{NDCG@10 theo seed} & NDCG@10 & RMSE\\
+Mô hình & 42 & 43 & 44 & TB $\pm$ ĐLC & TB $\pm$ ĐLC\\\midrule
+Popularity & 0,0608 & 0,0610 & 0,0549 & 0,0589 $\pm$ 0,0034 & --- \\
+UCF & 0,0049 & 0,0050 & 0,0040 & 0,0046 $\pm$ 0,0006 & 0,9427 $\pm$ 0,0026 \\
+Item-CF & 0,0248 & 0,0248 & 0,0337 & 0,0278 $\pm$ 0,0051 & 0,8618 $\pm$ 0,0043 \\
+CBF & 0,0806 & 0,0685 & 0,0748 & 0,0746 $\pm$ 0,0061 & 0,8504 $\pm$ 0,0032 \\
+BiasedMF & 0,0128 & 0,0108 & 0,0116 & 0,0117 $\pm$ 0,0010 & 1,0095 $\pm$ 0,0104 \\
+XGBoost & 0,0500 & 0,0473 & 0,0284 & 0,0419 $\pm$ 0,0118 & 0,8317 $\pm$ 0,0056 \\
+NCF & 0,0049 & 0,0014 & 0,0014 & 0,0026 $\pm$ 0,0020 & 0,8698 $\pm$ 0,0036 \\
+WeightedHybrid & 0,0933 & 0,0830 & 0,0805 & 0,0856 $\pm$ 0,0068 & 0,8406 $\pm$ 0,0036 \\
+SwitchingHybrid & 0,0556 & 0,0455 & 0,0524 & 0,0512 $\pm$ 0,0052 & 0,8983 $\pm$ 0,0071 \\
+CascadeHybrid & 0,0268 & 0,0317 & 0,0192 & 0,0259 $\pm$ 0,0063 & 0,9193 $\pm$ 0,0079 \\
+StackingHybrid & 0,0885 & 0,0821 & 0,0798 & 0,0835 $\pm$ 0,0045 & 0,8393 $\pm$ 0,0036 \\
+\bottomrule\end{tabular}\end{table}
+
+\lead{Thử tắt ánh xạ nhãn.} Ở seed 42, nhóm giữ nguyên lọc nhãn nhiễu, dữ liệu mô tả, cách chia tập và siêu tham số. Trong cấu hình đối chứng, nhóm tắt đồng thời việc gộp nhãn đồng nghĩa và tách nhãn ghép, sau đó xây lại TF-IDF và huấn luyện lại CBF cùng XGBoost. Phép thử này đo tác động chung của hai bước ánh xạ.
+
+\begin{table}[H]\centering\small
+\caption{Đối chứng chuẩn hóa nhãn, cùng 150 độc giả và cùng phép chia.}
+\begin{tabular}{@{}llrrrr@{}}\toprule
+Mô hình & Ánh xạ & RMSE & MAE & NDCG@10 & HR@10\\\midrule
+CBF & Tắt & 0,8543 & 0,6569 & 0,0831 & 0,3733 \\
+CBF & Bật & 0,8539 & 0,6568 & 0,0806 & 0,3800 \\
+XGBoost & Tắt & 0,8382 & 0,6374 & 0,0511 & 0,2933 \\
+XGBoost & Bật & 0,8376 & 0,6370 & 0,0500 & 0,3000 \\
+\bottomrule\end{tabular}\end{table}
+Cả hai mô hình giảm nhẹ RMSE khi bật ánh xạ, nhưng NDCG@10 cũng giảm. Với XGBoost, HitRate tăng từ 44 lên 45 người, còn số lượt trúng giảm từ 55 xuống 52. Tìm thêm được ít nhất một cuốn cho một người có thể đi cùng việc mất những lượt trúng khác. Kết quả cho thấy cần theo dõi riêng từng thước đo khi thay đổi cách biểu diễn nội dung.
+\clearpage
+\subsection{Bỏ từng nguồn điểm trong WeightedHybrid}
+\lead{Cách kiểm tra.} Nhóm giữ nguyên mô hình cơ sở, lịch sử và 150 người đánh giá của từng seed. Nếu bỏ nguồn $j$, nhóm đặt $w'_j=0$ và $w'_k=w_k/(1-w_j)$ với $k\ne j$. Nhóm không chọn lại trọng số trên validation. Một đối chứng khác đặt mỗi trọng số bằng 0,25. Khi chạy lại cấu hình đầy đủ, cả 450 danh sách đều trùng thứ tự với kết quả đã lưu.
+
+\begin{table}[H]\centering\small
+\caption{NDCG@10 từng lần và các chỉ số trung bình qua ba seed.}
+\begin{tabular}{@{}lrrrrrr@{}}\toprule
+Cấu hình & 42 & 43 & 44 & NDCG & HR@10 & RMSE\\\midrule
+\textbf{Đầy đủ} & 0,0933 & 0,0830 & 0,0805 & 0,0856 & 0,3689 & \textbf{0,8406}\\
+Chia đều & 0,0746 & 0,0525 & 0,0616 & 0,0629 & 0,2644 & 0,8493\\
+Bỏ User-CF & 0,0942 & 0,0782 & 0,0833 & 0,0852 & 0,3844 & 0,8429\\
+Bỏ Item-CF & 0,0861 & 0,0729 & 0,0552 & 0,0714 & 0,3111 & 0,8432\\
+Bỏ BiasedMF & 0,0916 & 0,0844 & 0,0883 & \textbf{0,0881} & \textbf{0,3889} & 0,8429\\
+Bỏ CBF & 0,0583 & 0,0465 & 0,0555 & 0,0534 & 0,2800 & 0,8538\\\bottomrule
+\end{tabular}\end{table}
+
+\lead{Nguồn nào tạo khác biệt?} Bỏ CBF gây giảm NDCG nhiều nhất ở cả ba lần thử. Với seed 42, khoảng bootstrap ghép cặp 95\% cho chênh lệch giữa cấu hình đủ và bỏ CBF là $[0{,}0233;0{,}0481]$. Khi so với chia đều, khoảng này là $[0{,}0073;0{,}0307]$. Item-CF cũng có ích ở cả ba seed nhưng mức thay đổi phụ thuộc mạnh vào mẫu.
+
+\lead{Có cần giữ BiasedMF?} Bỏ BiasedMF làm NDCG trung bình tăng khoảng 0,0025, chủ yếu nhờ seed 44. Ở seed 42, khoảng ghép cặp cho hiệu giữa cấu hình đủ và bỏ BiasedMF là $[-0{,}0076;0{,}0107]$. Cấu hình đủ có RMSE thấp hơn ở cả ba seed. Nhóm giữ cấu hình đã chọn trên validation để tránh chọn lại theo test. Nếu ưu tiên thứ hạng, bước tiếp theo là so sánh hai cấu hình trên tập thẩm định riêng theo NDCG.
+
+\begin{table}[H]\centering\small
+\caption{Độ lặp trung bình bên trong một danh sách mười sách.}
+\begin{tabular}{@{}lrrr@{}}\toprule
+Cấu hình & Tác giả chính khác nhau & Nhãn thể loại khác nhau & Tập lặp bộ\\\midrule
+Đầy đủ & 7,31 & 23,01 & 1,86\\
+Chia đều & 8,50 & 27,19 & 1,09\\
+Bỏ BiasedMF & 6,95 & 21,85 & 2,06\\
+Bỏ CBF & 8,58 & 29,07 & 1,04\\\bottomrule
+\end{tabular}\end{table}
+Mỗi sách có thể mang nhiều nhãn. Nhóm lấy tác giả đầu tiên và nhận diện bộ truyện theo mẫu tên kèm số tập trong ngoặc. Ba tập cùng bộ tính hai lượt lặp. Quy tắc này bỏ sót sách có nhan đề khác mẫu. Cấu hình bỏ BiasedMF tìm lại được nhiều sách hơn nhưng cũng tập trung hơn vào cùng tác giả và bộ truyện.
+\source{Kết quả từng danh sách và khoảng bootstrap nằm trong \code{ml_module/results/ablation_v3.json}.}
+\clearpage
+\subsection{Khi người đọc mới chỉ chấm vài cuốn}
+\lead{Tách người dùng.} Với seed lấy mẫu 4613, nhóm chọn 200 độc giả có ít nhất 30 đánh giá, nằm ngoài 2.000 người dùng đã huấn luyện ma trận seed 42. Nhóm xáo trộn lịch sử mỗi người, giữ riêng mười cuốn làm test và yêu cầu có ít nhất một cuốn từ 4 sao. Trong 20 cuốn còn lại của mẫu, nhóm lần lượt cho hệ thống thấy 0, 1, 3, 5, 10 và 20 cuốn đầu. Các mức dùng chung mười cuốn test của mỗi người.
+
+\lead{Điều kiện kiểm soát.} Đối chứng dùng cùng tập ứng viên, chỉ loại các sách đã lộ ở mức đang xét. Nhóm không suy diễn thể loại yêu thích từ phần lịch sử bị che. Ở mức 0, điểm khởi đầu vì thế cho thứ tự giống độ phổ biến. Phép thử đo khả năng thích nghi theo số đánh giá. Lợi ích riêng của bước tự chọn thể loại vẫn cần đo với độc giả thực.
+
+\begin{table}[H]\centering\small
+\caption{NDCG@10 trên 200 người mới. Cột cuối là HitRate@10 của chế độ tự động.}
+\begin{tabular}{@{}rrrrrr@{}}\toprule
+Số sách & Phổ biến & CBF & Trọng số cố định & Tự động & HR tự động\\\midrule
+0 & 0,0352 & -- & -- & 0,0352 & 0,225\\
+1 & 0,0352 & 0,0263 & 0,0240 & 0,0342 & 0,220\\
+3 & 0,0355 & 0,0319 & 0,0289 & 0,0324 & 0,180\\
+5 & 0,0356 & 0,0337 & 0,0302 & 0,0339 & 0,195\\
+10 & 0,0360 & 0,0342 & 0,0297 & 0,0358 & 0,195\\
+20 & 0,0382 & 0,0421 & 0,0410 & 0,0410 & 0,220\\\bottomrule
+\end{tabular}\end{table}
+
+\lead{Một đánh giá giúp được gì?} Khi chỉ biết một cuốn, chế độ tự động đạt 0,0342. Nếu dùng bộ trọng số đầy đủ ngay, NDCG còn khoảng 0,0240. Một lượt chấm chưa đủ điều kiện ba cuốn chung cho User-CF. Với Item-CF, độ lệch của cuốn duy nhất so với trung bình của người dùng bằng 0. Ở thời điểm này nội dung và mức phổ biến có nhiều khả năng phân biệt ứng viên hơn.
+
+\lead{Kết quả không tăng đều.} Ở các mốc 1, 3, 5 và 10, phương án tự động đều cao hơn trọng số cố định nhưng thấp hơn độ phổ biến. Với 20 lượt, CBF đạt 0,0421 còn phương án lai đạt 0,0410. Mốc chuyển nhánh hiện tại giúp hệ thống xử lý hồ sơ ít dữ liệu, song chưa có căn cứ coi 5 và 20 là các ngưỡng tối ưu.
+
+\lead{Giới hạn.} Đây là tình huống mô phỏng bằng cách che lịch sử của người đã chấm nhiều sách. Trình tự bộc lộ ngẫu nhiên có thể khác hành vi của người mới chủ động chọn những cuốn mình nhớ nhất. Tập test cố định mười sách mỗi người cũng khác cách chia ở thí nghiệm chính.
+\source{Mã \code{ml_module/cold_v3.py} dùng bộ xếp hạng web. Kết quả ở \code{ml_module/results/cold_v3.json}.}
+\clearpage
+\section{Chức năng hệ thống và cách sử dụng}
+\subsection{Cài đặt và khởi chạy}
+Sau khi giải nén mã nguồn, mở PowerShell tại \code{Recommendation_system}. Nếu đã có Python và muốn chạy bằng môi trường riêng, dùng các lệnh sau (đặt biến \code{BOOKREC_ADMIN_PASSWORD} nếu muốn mở khu vực thực nghiệm \code{/admin/}; khi bỏ trống biến này, khu vực thực nghiệm bị khóa còn trang độc giả vẫn hoạt động bình thường).
+\begin{verbatim}
+python -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r backend\requirements.txt
+cd backend
+..\.venv\Scripts\python.exe -m bookrec build-db
+..\.venv\Scripts\python.exe -m bookrec import-demo
+$env:DEMO_REPLAY = "1"
+$env:BOOKREC_ADMIN_PASSWORD = "mat-khau-nhom-trinh-bay"
+..\.venv\Scripts\python.exe -m bookrec serve --port 8001
+\end{verbatim}
+Chỉ dựng cơ sở dữ liệu và nhập mẫu ở lần đầu. Các lần sau có thể chạy \code{run_demo.cmd 8001} tại thư mục gốc. Chờ máy chủ khởi động rồi mở \url{http://127.0.0.1:8001/}. Chế độ phát lại dùng được khi không có khóa API. Gói đã kèm tham số xếp hạng, dữ liệu và giao diện. Hồ sơ đọc hiện lưu cục bộ dùng chung máy chủ (chưa tách tài khoản đăng nhập cho từng độc giả), chỉ phù hợp cho minh họa cục bộ.
+
+\subsection{Tạo hồ sơ và nhận gợi ý đầu tiên}
+Chọn một trong năm độc giả mẫu để xem gợi ý ngay. Để thử từ đầu, bấm \emph{Tạo hồ sơ mới}, nhập tên và chọn 3--5 thể loại. Màn hình gợi ý xuất hiện ngay sau khi tạo hồ sơ mà không bắt buộc nhập truy vấn. Người dùng có thể mở một cuốn từng đọc để chấm sao hoặc gõ từ khóa để tìm.
+\begin{figure}[H]\centering
+\includegraphics[width=.98\textwidth]{figures/onboarding_v4.png}
+\caption{Tạo hồ sơ với ba thể loại. Các hồ sơ chia sẻ cùng máy chủ cục bộ và không hiển thị thông số thuật toán cho độc giả.}
+\end{figure}
+Trình duyệt nhớ mã hồ sơ đang mở qua khóa \code{reader-v3}. Tên, thể loại và các lượt chấm được lưu trong SQLite. Dùng nút đổi hồ sơ ở góc phải để chuyển người đọc. Mở mục \emph{Đã đánh giá} để xem và sửa số sao của sách từng chấm.
+\clearpage
+\subsection{Giao diện độc giả, tìm kiếm và lý do gợi ý}
+\begin{figure}[H]\centering
+\includegraphics[width=.99\textwidth]{figures/reader_home_v4.png}
+\caption{Độc giả \#2043 mở trang chủ với danh sách gợi ý cá nhân hóa. Giao diện độc giả loại bỏ hoàn toàn thanh trượt trọng số, tên mô hình và điểm dự đoán.}
+\end{figure}
+Trang độc giả chỉ hiển thị bìa minh họa, nhan đề, tác giả và thể loại chính của sách. Khi hồ sơ còn ít lượt chấm, thông điệp hướng dẫn người đọc chấm thêm vài cuốn từng đọc thay vì hiển thị ngưỡng 5 hay 20 lượt.
+
+\lead{Tìm kiếm cá nhân hóa.} Nhập \emph{trinh thám dưới 300 trang không lãng mạn}. Ứng dụng giữ sách có nhãn Mystery, có số trang xác định nhỏ hơn 300 và không gắn nhãn Romance. Các cuốn đạt điều kiện vẫn được xếp theo hồ sơ. Tìm kiếm tại chỗ dùng từ điển và quy tắc cho nhãn, tên sách, tác giả và số trang; câu ngoài phạm vi có thể trả về danh sách rỗng và nút \emph{Xóa bộ lọc} đưa về toàn bộ danh mục.
+
+\lead{Lý do bằng chứng thật.} Khi mở chi tiết một cuốn sách, độc giả xem phần \emph{Vì sao gợi ý cuốn này?} được sinh từ lịch sử đánh giá hoặc thể loại đã chọn, tách biệt với ghi chú điều kiện lọc khi tìm kiếm. Trên Hình~\ref{fig:reader_reason}, với độc giả \#2043, cuốn \emph{The Last Olympian} (\#175) dẫn chứng trực tiếp cuốn \emph{The Titan's Curse} mà độc giả đã chấm 5 sao và có cùng tác giả Rick Riordan.
+\begin{figure}[H]\centering
+\includegraphics[width=.68\textwidth]{figures/reader_reason_v4.png}
+\caption{Cửa sổ chi tiết trên trang độc giả chỉ hiển thị lý do tiếng Việt có căn cứ, đánh giá sao và nút \emph{Không hợp gu}.}\label{fig:reader_reason}
+\end{figure}
+\clearpage
+\subsection{Khu vực thực nghiệm và so sánh trọng số}
+Khi bảo vệ hoặc kiểm thử kỹ thuật, nhóm trình bày truy cập \code{/admin/login} và đăng nhập bằng mật khẩu cấu hình trong \code{BOOKREC_ADMIN_PASSWORD}. Khu vực \code{/admin/} chọn hồ sơ để quan sát độc lập (không ghi đè khóa \code{reader-v3} của tab độc giả) và hiển thị mã hồ sơ, số cuốn đã chấm, chế độ tự động, truy vấn và phiên bản phản hồi.
+
+\begin{figure}[H]\centering
+\includegraphics[width=.99\textwidth]{figures/admin_workbench_v4.png}
+\caption{Bảng điều khiển tại \code{/admin/} cho hồ sơ \#2043 (92 lượt chấm) với bốn thanh trượt User-CF, Item-CF, BiasedMF và CBF cùng các nút thử nhanh.}
+\end{figure}
+
+\lead{So sánh Mặc định và Thử nghiệm.} Hai cột song song cố định cùng hồ sơ, lịch sử, truy vấn và bộ lọc. Khi bấm \emph{Bỏ CBF} hoặc \emph{Chia đều}, hệ thống chuẩn hóa trọng số mới chỉ trong yêu cầu hiện tại (cấm tổng bằng 0 và khóa thanh trượt khi hồ sơ có 0 lượt chấm; với 1--4 lượt chấm, cấu hình thủ công thay luôn 10\% điểm ưu tiên khởi đầu). Giao diện liệt kê số sách chung, mã sách mới vào, mã sách rời danh sách và biến động thứ hạng từng cuốn, đồng thời phân biệt rõ biến động thứ hạng trực tiếp với chỉ số chất lượng NDCG@10 đo trên tập test.
+
+\begin{figure}[H]\centering
+\includegraphics[width=.99\textwidth]{figures/admin_compare_v4.png}
+\caption{So sánh song song cấu hình mặc định và cấu hình bỏ CBF cho hồ sơ \#2043: giữ lại 5/10 sách chung, cuốn \#175 tụt 5 bậc.}
+\end{figure}
+
+\lead{Phân rã điểm và kiểm tra tác động của phản hồi.} Bấm vào một cuốn trong \code{/admin/} để mở bảng chi tiết tính từ giá trị chưa làm tròn (chỉ làm tròn bốn chữ số khi hiển thị): bốn điểm thành phần, trọng số, tích đóng góp từng cặp, phần ưu tiên khởi đầu (nếu có), điểm trước phạt, mức phạt ẩn sách và điểm sau giới hạn $[1,5]$.
+\begin{figure}[H]\centering
+\includegraphics[width=.68\textwidth]{figures/admin_score_v4.png}
+\caption{Bảng phân rã điểm của \emph{The Last Olympian} (\#175) trong \code{/admin/} trên hồ sơ \#2043 (92 lượt chấm), đạt 4,6081 điểm.}
+\end{figure}
+
+\lead{Chấm một sao hay năm sao và so sánh hai thời điểm.} Khu vực thực nghiệm không ghi đánh giá hoặc ẩn sách. Để trình diễn trước và sau phản hồi, nhóm bấm \emph{Chụp mốc hiện tại} tại \code{/admin/}, chấm sao tại tab độc giả (\code{/}) rồi bấm \emph{Tải lại và so sánh} tại \code{/admin/} (chỉ đối chiếu khi cùng hồ sơ, truy vấn và chế độ). Với độc giả \#2043, thay đổi duy nhất số sao cho cuốn \#175 vẫn giữ chế độ tự động: chấm 1 sao đưa \emph{Cardcaptor Sakura: Master of the Clow, Vol. 1} (\#7314) lên đầu; sửa thành 5 sao đưa \emph{The Son of Neptune} (\#294) lên đầu. Hai danh sách chỉ có bốn mã chung là 7314, 5780, 2460 và 2851.
+\begin{table}[H]\small\centering
+\caption{Ba vị trí đầu sau khi thay đổi mức chấm cho cùng một sách trên hồ sơ \#2043.}
+\begin{tabularx}{\textwidth}{@{}lYrr@{}}\toprule
+Trạng thái & Hạng 1 & Mã hạng 2 & Mã hạng 3\\\midrule
+Ban đầu & \emph{The Last Olympian} (\#175) & 294 & 163\\
+Chấm 1 sao & \emph{Cardcaptor Sakura: Master of the Clow, Vol. 1} (\#7314) & 5780 & 2460\\
+Chấm 5 sao & \emph{The Son of Neptune} (\#294) & 428 & 1359\\\bottomrule
+\end{tabularx}\end{table}
+\lead{Ẩn sách.} Chọn \emph{Không hợp gu} tại trang độc giả nếu không muốn nhận lại cuốn đó. Số lượt chấm giữ nguyên, các sách tương tự bị trừ tối đa $0{,}35\cos$ trên không gian TF-IDF (xem được mức trừ trong \code{/admin/}), và cuốn bị ẩn không bao giờ được dùng làm neo giải thích.
+\source{Mã kiểm tra \code{backend/check_live.py} lưu các danh sách và điểm từng nguồn trong \code{backend/live_results.json}.}
+\clearpage
+\subsection{Thời gian phản hồi và các chức năng đối chứng}
+\lead{Đo thời gian trên bản v4.} Nhóm tạo bản sao cơ sở dữ liệu trong thư mục tạm, khởi động ứng dụng qua FastAPI \code{TestClient} kèm xác thực quản trị tạm thời và đo trên hồ sơ \#2043: 100 yêu cầu \code{POST /api/live} (trang độc giả, có sinh lý do tiếng Việt), 100 yêu cầu \code{POST /api/admin/live} (trang thực nghiệm mặc định) và 10 lượt đổi điểm cuốn \#175 luân phiên 1 và 5 sao qua \code{POST /api/feedback} rồi gọi lại \code{POST /api/live}.
+\begin{table}[H]\centering\small
+\caption{Thời gian phản hồi v4 qua FastAPI TestClient trên cùng máy, đơn vị mili giây.}
+\begin{tabular}{@{}lrrrr@{}}\toprule
+Thao tác & Số lần & Trung bình & Trung vị & Lớn nhất\\\midrule
+Trang độc giả (\code{POST /api/live}) & 100 & 32,54 & 29,13 & 65,58\\
+Trang thực nghiệm (\code{POST /api/admin/live}) & 100 & 33,84 & 30,26 & 77,11\\
+Ghi phản hồi rồi lấy Top-10 (\code{feedback} + \code{live}) & 10 & 626,13 & 577,56 & 919,21\\\bottomrule
+\end{tabular}\end{table}
+Đường ghi phản hồi còn cập nhật nhật ký, snapshot \code{s1} và chạy lại RRF cho \code{s3}; con số 626,13 ms bao gồm các công việc đó. Phép đo không tính thời gian khởi động dịch vụ, truyền qua mạng hay thời gian trình duyệt vẽ giao diện.
+
+\lead{Màn hình đối chứng và Agent Workflow.} Từ \code{/admin/}, có thể mở \code{/compare.html} ở chế độ chỉ đọc (đã bỏ mọi nút chấm sao và từ chối). Ba danh sách WeightedHybrid, StackingHybrid và XGBoost lọc từ Top-30 tính sẵn cho năm độc giả mẫu; nếu truyền mã hồ sơ mới tạo, giao diện giải thích rõ giới hạn này thay vì đặt danh sách mẫu bên cạnh hồ sơ mới. Tab B5t gộp hạng RRF từ năm nguồn. Mục \emph{Agent Workflow} (\code{/workflow/}) cũng nằm sau phiên quản trị để kiểm tra từng bước xử lý.
+\begin{figure}[H]\centering
+\includegraphics[width=.9\textwidth]{figures/workflow.png}
+\caption{Màn hình theo dõi quy trình ở nhánh bổ sung (truy cập sau khi đăng nhập thực nghiệm). Chọn một bước để xem đầu vào và đầu ra đã ghi.}
+\end{figure}
+\lead{Tìm kiếm mở rộng.} Nhánh bổ sung có thể dùng mô hình ngôn ngữ để xử lý yêu cầu và gợi ý sách bên ngoài danh mục. Bản phát lại có kết quả web lưu sẵn cho các tài khoản \#2043, \#1029 và \#496. Nhóm không dùng kết quả ngoài kho khi chấm Top-10.
+\clearpage
+\section{Phương pháp, phần mềm và dữ liệu dùng lại}
+\subsection{Nguồn dữ liệu và phương pháp tham khảo}
+Nhóm dùng các tệp \code{books.csv}, \code{ratings.csv}, \code{tags.csv} và \code{book_tags.csv} từ Goodbooks-10k~\cite{zajac2017}. Nội dung mô tả, thể loại và số trang có nguồn từ các trang sách trên \href{https://www.goodreads.com/}{\textcolor{accent}{Goodreads}}. Nhóm viết chương trình thu thập và ánh xạ, còn nội dung mô tả thuộc nguồn cung cấp. Dữ liệu phát lại phục vụ minh họa được lưu tách khỏi dữ liệu huấn luyện.
+
+\begin{table}[H]\centering\small
+\caption{Phương pháp tham khảo và phạm vi cài đặt.}
+\begin{tabularx}{\textwidth}{@{}p{.42\textwidth} Y@{}}\toprule
+Phương pháp & Thành phần cài đặt\\\midrule
+Lọc cộng tác theo láng giềng~\cite{herlocker1999,sarwar2001} & User-CF, Item-CF trong \code{classic_models.py}.\\
+Lọc nội dung bằng TF-IDF~\cite{salton1988} & Hồ sơ có trọng số theo điểm cá nhân trong \code{ContentBasedModel}.\\
+Phân rã ma trận có thiên lệch~\cite{koren2009} & BiasedMF trong \code{ml_models.py}.\\
+NeuMF~\cite{he2017} và XGBoost~\cite{chen2016} & Điều chỉnh NeuMF cho dự đoán điểm tường minh, xây bộ 13 đặc trưng cho XGBoost.\\
+Các phương pháp lai~\cite{burke2002,wolpert1992} & Kết hợp trọng số, chuyển nhánh, hai tầng và xếp chồng trong \code{hybrid_models.py}.\\
+Gộp hạng nghịch đảo~\cite{cormack2009} & Biến thể có trọng số trong \code{backend/bookrec/rank.py}.\\\bottomrule
+\end{tabularx}\end{table}
+
+\subsection{Phần mềm và công cụ}
+\begin{table}[H]\centering\small
+\caption{Các thành phần và phiên bản của môi trường thực nghiệm.}
+\begin{tabularx}{\textwidth}{@{}p{.29\textwidth} Y@{}}\toprule
+Chức năng & Phần mềm\\\midrule
+Dữ liệu và ma trận thưa & Python 3.14.2, NumPy 2.4.3, pandas 3.0.1, SciPy 1.17.1.\\
+Huấn luyện, dự đoán & scikit-learn 1.8.0, XGBoost 3.2.0, PyTorch 2.12.0.\\
+Dịch vụ ứng dụng & SQLite, FastAPI 0.168.1, uvicorn 0.48.0, Pydantic 2.14.4, HTTPX 0.29.0, OpenAI SDK 3.69.1.\\
+Công cụ bổ trợ & Scrapy và Playwright cho thu thập, React Flow và Vite cho màn hình quy trình, pytest cho kiểm thử, Matplotlib cho biểu đồ.\\\bottomrule
+\end{tabularx}\end{table}
+
+\subsection{Phần nhóm xây dựng}
+Nhóm viết quy trình ghép dữ liệu, chuẩn hóa tag, chia lịch sử, các lớp dự đoán và lai ghép, mã đối chứng và đánh giá theo người dùng. Nhóm cũng xây dựng API, giao diện đọc sách, chức năng phản hồi, lưu kết quả mẫu và theo dõi các bước xử lý. Các thư viện cung cấp phép toán ma trận, tối ưu tham số, bộ học cây và thành phần giao diện.
+\clearpage
+
+\section{Khó khăn và cách xử lý}
+\subsection{Chất lượng dữ liệu và bộ nhớ}
+\lead{Trường số trang.} Có 419 giá trị trống và 13 chuỗi định dạng như \emph{Hardcover}. Khi thử hồ sơ \#2043, nhóm phát hiện bản Audio CD của \emph{The Last Olympian} mang giá trị 11. Ép kiểu số chưa đủ để đảm bảo đây là số trang. Ứng dụng loại số liệu của 48 bản âm thanh khỏi điều kiện độ dài nhưng vẫn giữ sách trong kho. Thí nghiệm XGBoost ban đầu dùng trường dạng số và điền 300 nếu thiếu. Cần kiểm tra lại ảnh hưởng của các bản âm thanh khi huấn luyện lại.
+
+\lead{Ma trận thưa.} Ma trận tương đồng người dùng kích thước $53.424^2$ cần khoảng 11,4 GB nếu lưu số thực 32 bit. Nhóm dùng ma trận CSR, tính từng hàng khi cần, lưu đệm kết quả và chia khối khi tính tương đồng sách. Cách này giảm nhu cầu cấp phát đồng thời toàn bộ ma trận.
+
+\subsection{Tách dữ liệu và kiểm tra tính nhất quán}
+\lead{Nguy cơ tự bao hàm.} Khi huấn luyện XGBoost, hồ sơ nội dung, điểm trung bình và mức yêu thích thể loại của một người được tính từ train. Với một dòng huấn luyện, thống kê này có thể chứa chính điểm cần dự đoán. Nhóm tách riêng validation và test, đồng thời kiểm tra giao của các cặp $(u,i)$ bằng rỗng. Điều này kiểm tra việc chia tập, còn thiên lệch trong nội bộ train vẫn có thể tồn tại. Một hướng xử lý là chia train thành nhiều phần và tạo đặc trưng cho từng phần từ các phần còn lại.
+
+\lead{Lịch sử dùng khi đánh giá.} Mô hình cơ sở học từ train, còn trọng số lai và bước dừng sớm sử dụng validation. Các sách thuộc validation vẫn có thể chiếm chỗ trong Top-10, dù không được tính là trúng khi chấm test. Quy ước này được dùng chung cho các phương pháp. Thử nghiệm kế tiếp có thể cố định tham số, huấn luyện lại với train và validation rồi loại cả hai tập khỏi danh sách ứng viên.
+
+\subsection{Kiểm thử và tái lập}
+\begin{itemize}
+\item \textbf{Kiểm thử tự động.} 184 ca Python đạt khi chạy bộ kiểm thử backend và \code{ml_module/test_study.py}. Nhóm kiểm tra phân tách lược đồ \code{/api/live} (từ chối tham số trọng số với mã 422), kiểm tra quyền truy cập và đăng xuất trên \code{/api/admin/*}, \code{/admin/}, \code{/compare.html}, \code{/workflow/}, lý do dựa trên sách đã chấm không dùng sách bị ẩn, cả hai phía của ngưỡng 5 và 20, dấu của lượt chấm đầu tiên, lưu lại hồ sơ, sửa điểm, trọng số thủ công và lọc số trang.
+\item \textbf{Kiểm tra trên dữ liệu thực.} \code{check_demo.py} và \code{check_live.py} kiểm tra 10 mã hợp lệ không lặp, khớp thứ tự giữa \code{/api/live} và \code{/api/admin/live} mặc định, xác nhận hồ sơ \#2043 chuyển hạng nhất sang \#7314 (1 sao) và \#294 (5 sao).
+\item \textbf{Kiểm tra tích hợp trên trình duyệt.} Qua Microsoft Edge điều khiển tự động ở hai kích thước 390 px và 1300 px, nhóm thử tạo hồ sơ 3 thể loại, tải lại trang, chấm đến 20 cuốn, sửa điểm, ẩn sách, tìm kiếm có ràng buộc và truy vấn rỗng, chặn truy cập chưa đăng nhập vào \code{/admin/}, mở hai tab song song chứng minh chỉnh trọng số ở \code{/admin/} không đổi trang độc giả, chụp mốc so sánh trước/sau phản hồi, đóng hộp thoại bằng phím Escape và vô hiệu hóa phiên khi đăng xuất (không phát sinh lỗi JS hay tràn ngang).
+\end{itemize}
+\source{Chạy \code{python -m pytest -q backend/tests ml_module/test_study.py}, \code{python backend/check_demo.py} và \code{python backend/check_live.py}. Hướng dẫn đầy đủ nằm trong \code{README.md}.}
+\clearpage
+
+\section{Tranh luận, kết luận và hướng phát triển}
+\subsection{Dự đoán đúng số sao có đủ để xếp hạng tốt?}
+Trong cả ba lần chạy, XGBoost có RMSE thấp nhất, trung bình 0,8317. Tuy nhiên, NDCG@10 trung bình của mô hình là 0,0419, thấp hơn cả Popularity (0,0589). Hai phép đo đặt ra những yêu cầu khác nhau. RMSE chấm những cặp đã có đánh giá trong test. Để đạt NDCG cao, mô hình còn phải đưa sách phù hợp vượt lên trước hàng nghìn cuốn chưa có nhãn. Một vài ứng viên có điểm dự đoán quá cao có thể chiếm chỗ trong Top-10 mà không bị phạt trực tiếp trong RMSE.
+
+\lead{Một trường hợp cụ thể.} Độc giả \#20507 ở seed 42 đã chấm 5 sao cho ba tập Harry Potter trong train. Trong chín sách test có bảy cuốn đạt từ 4 sao. Bốn vị trí đầu của WeightedHybrid và XGBoost đều là bốn mã sách Harry Potter, chỉ khác thứ tự. Từ vị trí thứ năm, hai danh sách khác nhau rõ rệt.
+
+\begin{table}[H]\centering\small
+\caption{Vị trí 5--8 của hai danh sách cho độc giả \#20507. Tên các ấn bản ở cột phải được rút gọn.}
+\begin{tabularx}{\textwidth}{@{}c Y c Y@{}}\toprule
+Hạng & WeightedHybrid & Sao test & XGBoost\\\midrule
+5 & Club Dead & 5 & Harry Potter Series Box Set\\
+6 & Definitely Dead & 4 & Harry Potter and the Order of the Phoenix\\
+7 & The Book of Life & 4 & Harry Potter Schoolbooks Box Set\\
+8 & From Dead to Worse & 5 & Harry Potter Collection\\\bottomrule
+\end{tabularx}\end{table}
+
+\begin{table}[H]\centering\small
+\caption{Ảnh hưởng của vị trí trúng tới NDCG@10 đối với cùng độc giả.}
+\begin{tabular}{@{}lcrrr@{}}\toprule
+Mô hình & Vị trí trúng & P@10 & R@10 & NDCG@10\\\midrule
+CBF & 1, 2, 3 & 0,30 & 0,4286 & \textbf{0,5857}\\
+WeightedHybrid & 5, 6, 7, 8 & \textbf{0,40} & \textbf{0,5714} & 0,3826\\
+XGBoost & Không có & 0 & 0 & 0\\\bottomrule
+\end{tabular}\end{table}
+
+CBF đưa ba cuốn phù hợp lên ngay ba vị trí đầu nên được thưởng nhiều hơn bốn lần trúng ở giữa danh sách. XGBoost chọn nhiều ấn bản và tuyển tập cùng bộ truyện. Người đọc có thể vẫn thích những cuốn này, nhưng lịch sử test không ghi nhận chúng. Trường hợp này gợi ý nên kiểm tra trùng lặp ở cấp tác phẩm hoặc bộ truyện bên cạnh việc lọc mã sách.
+\source{Ví dụ được chọn sau khi xem kết quả để minh họa cơ chế tính điểm. Có thể kiểm tra bằng lệnh python -m ml\_module.reader\_case.}
+\clearpage
+
+\subsection{Lợi ích của lai ghép và mức độ chắc chắn}
+\lead{So với lọc nội dung.} Ở seed 42, WeightedHybrid tăng NDCG@10 từ 0,0806 của CBF lên 0,0933, tức khoảng 15,8\% theo số làm tròn. Tuy nhiên, HitRate chỉ tăng từ 57 lên 58 người. Khi đối chiếu từng độc giả, cả hai cùng trúng cho 35 người, chỉ WeightedHybrid trúng cho 23 người và chỉ CBF trúng cho 22 người. Tổ hợp làm thay đổi nhóm người được phục vụ, dù chênh lệch tổng số người chỉ là một.
+
+\lead{So với xếp chồng.} StackingHybrid có RMSE trung bình 0,8393, thấp hơn 0,8406 của WeightedHybrid. NDCG@10 tương ứng là 0,0835 và 0,0856. Riêng seed 44, WeightedHybrid thắng 14 người, thua 19 và hòa 117, trong đó 96 người không trúng ở cả hai mô hình. Hiệu trung bình vẫn dương 0,00074 vì mức tăng ở những người thắng bù cho mức giảm ở những người thua. Chỉ so số trung bình sẽ che mất khác biệt này.
+
+\lead{Độ ổn định của trọng số.} Khi chuyển từ seed 42 sang 43 và 44, WeightedHybrid đặt trọng số cho CBF lần lượt là 0,5, 0,6 và 0,5. Trọng số của BiasedMF giữ ở 0,1 cả ba lần. Phần còn lại được phân bổ lại giữa User-CF và Item-CF. Sự ổn định tương đối của hệ số nội dung phù hợp với việc CBF đứng đầu nhóm cơ sở ở cả ba mẫu.
+
+\lead{Kiểm tra chênh lệch theo người dùng.} Với mỗi cặp mô hình, nhóm tính hiệu NDCG của từng người ở seed 42. Nhóm lấy mẫu lại có hoàn lại 150 hiệu số, lặp 10.000 lần rồi lấy các phân vị 2,5\% và 97,5\% của trung bình từng lần. Cách ghép cặp giữ nguyên việc hai mô hình cùng được chấm trên một người.
+\begin{table}[H]\small\centering
+\caption{Chênh lệch NDCG@10 của WeightedHybrid so với từng đối chứng ở seed 42.}
+\begin{tabular}{@{}lrrr@{}}\toprule
+Đối chứng & Hiệu trung bình & Cận dưới 95\% & Cận trên 95\%\\\midrule
+CBF & 0,0127 & $-0{,}0073$ & 0,0332\\
+StackingHybrid & 0,0048 & $-0{,}0025$ & 0,0132\\
+XGBoost & 0,0433 & 0,0237 & 0,0638\\
+Popularity & 0,0325 & 0,0048 & 0,0601\\\bottomrule
+\end{tabular}\end{table}
+Khoảng ước lượng khi so với XGBoost và Popularity nằm phía trên 0. Hai khoảng khi so với CBF và StackingHybrid chứa 0. Do đó, dù WeightedHybrid đứng đầu về NDCG ở cả ba lần chạy, bằng chứng ở mẫu chính chưa đủ để khẳng định ưu thế rõ ràng so với hai phương pháp gần nhất. Các khoảng trên phản ánh biến thiên theo người dùng với mô hình đã cố định, chưa bao gồm biến thiên do huấn luyện lại.
+
+\lead{Lựa chọn cho ứng dụng.} Nhóm dùng WeightedHybrid khi hồ sơ đủ dài vì đây là mô hình có NDCG trung bình cao nhất trong mười mô hình ban đầu và cho phép giải thích trực tiếp từng nguồn điểm. Cấu hình bỏ BiasedMF là một phương án cần thử lại trên dữ liệu mới.
+\clearpage
+
+\subsection{Vì sao một số mô hình lai chưa đạt kỳ vọng?}
+\lead{CascadeHybrid phụ thuộc vào bước lấy ứng viên.} Ở seed 42, danh sách 100 sách do BiasedMF lấy ra chỉ chứa ít nhất một sách phù hợp cho 43/150 người. Ngay cả khi tầng hai xếp hoàn hảo, HitRate@10 cũng không thể vượt $43/150=0{,}2867$ nếu giữ tập ứng viên này. Trong thực nghiệm, CascadeHybrid đạt 22/150. Ngay từ tầng đầu, 107 người đã không còn cơ hội trúng. Ưu tiên cải tiến là tăng độ bao phủ của tập ứng viên bằng cách bổ sung một nguồn dựa trên nội dung trước khi thay bộ xếp lại.
+
+\lead{SwitchingHybrid ít có cơ hội chuyển nhánh.} Ở seed 42 và 43, toàn bộ người dùng đều có từ 20 lượt train. Ở seed 44 chỉ có hai người thuộc nhóm 5--19 lượt. Không có người dưới 5 lượt trong ba mẫu. Thí nghiệm che lịch sử ở mục 2 đánh giá quy tắc của ứng dụng, chưa kiểm tra riêng các nhánh ít lịch sử của SwitchingHybrid. Tương tự, ở seed 42 có 81 sách không xuất hiện trong train. CBF tính được điểm nếu có nội dung, còn độ chính xác cho nhóm sách này chưa được đo riêng.
+
+\lead{Giới hạn của mô hình nhiều tham số.} Ở seed 42, BiasedMF học khoảng 612 nghìn hệ số ẩn và thiên lệch từ 179.823 lượt chấm. NCF chỉ đưa 117 mã sách khác nhau vào 1.500 vị trí, đồng thời có bốn người nhận được gợi ý trúng. Hai kết quả cho thấy cấu hình hiện tại còn yếu. Để phân biệt học chưa đủ với quá khớp, cần theo dõi cả sai số train và validation qua từng epoch, thay đổi điều chuẩn và đối chiếu công bằng với mô hình đơn giản hơn~\cite{rendle2020}.
+
+\lead{Đọc đúng mức quan trọng của đặc trưng.} Trong mô hình cây, mức Gain chuẩn hóa của tương đồng nội dung là 46,91\% và của mức yêu thích thể loại là 17,40\%. Các tỉ lệ này mô tả mức cải thiện tiêu chí khi cây chia nhánh. Chúng không đo trực tiếp mức tăng NDCG. Khi tắt ánh xạ nhãn, cả hai mô hình vẫn có thông tin nhan đề, tác giả và mô tả. Vì thế, việc điểm xếp hạng chỉ thay đổi nhỏ không đồng nghĩa với việc loại bỏ nội dung sẽ không ảnh hưởng kết quả.
+
+\subsection{Kết luận và hướng phát triển}
+Trong mười mô hình ban đầu, WeightedHybrid dẫn đầu NDCG@10 ở cả ba lần lấy mẫu, trong khi XGBoost có RMSE thấp nhất. Bỏ CBF làm giảm thứ hạng rõ nhất. Bỏ BiasedMF lại tăng NDCG trung bình nhưng giảm số tác giả khác nhau và làm sai số lớn hơn. Vì thế, lựa chọn bốn nguồn cần được xem xét cùng mục tiêu của sản phẩm.
+
+Ưu tiên tiếp theo là chọn trọng số theo NDCG trên validation và kiểm tra lại trên một tập chưa dùng để lựa chọn. Về mặt sản phẩm, phiên bản v4 đã tách trải nghiệm đọc sách thân thiện (chỉ hiện lý do dựa trên bằng chứng thật) khỏi khu vực thực nghiệm có cookie quản trị cục bộ, tuy nhiên các hồ sơ đọc vẫn dùng chung một máy chủ cục bộ; bước mở rộng cho triển khai thực tế cần bổ sung xác thực riêng cho từng độc giả. Với độc giả mới, cần so sánh trực tiếp việc chọn thể loại và chỉ dùng độ phổ biến. Với người đọc truyện dài tập, nên đo riêng gợi ý đúng tập kế tiếp. Phép chia ngẫu nhiên hiện tại chỉ đánh giá khả năng tìm lại sở thích đã quan sát, chưa mô phỏng thứ tự đọc trong tương lai.
+\clearpage
+\section*{Phân công công việc}
+\addcontentsline{toc}{section}{Phân công công việc}
+\begin{tabularx}{\textwidth}{@{}p{.27\textwidth} Y@{}}\toprule
+Thành viên & Phần việc chính\\\midrule
+\textbf{Phạm Đình Thi}\newline 20230068 & Thu thập và ánh xạ dữ liệu Goodreads, xây dựng các thuật toán lọc cộng tác và nội dung ban đầu, mô tả dữ liệu và phương pháp cơ sở.\\
+\textbf{Nguyễn Xuân Duy Thắng}\newline 20235219 & Xây dựng phân hệ học máy và lai ghép, chuẩn hóa nhãn, tối ưu ma trận thưa, thiết kế thực nghiệm và phân tích kết quả dự đoán, xếp hạng.\\
+\textbf{Ngô Đình Phong}\newline 20235186 & Xây dựng backend, SQLite, gộp hạng, giao diện ứng dụng và màn hình quy trình, chức năng tìm kiếm bổ sung, kiểm thử và hướng dẫn sử dụng.\\\bottomrule
+\end{tabularx}
+\bigskip
+\begingroup
+\linespread{1.02}\small
+\setlength{\parskip}{0pt}
+\newcommand{\doilink}[1]{\href{https://doi.org/#1}{\textcolor{accent}{doi:\,\mbox{#1}}}}
+\begin{thebibliography}{12}
+\setlength{\itemsep}{4pt}
+\setlength{\parsep}{0pt}
+\addcontentsline{toc}{section}{Tài liệu tham khảo}
+\bibitem{zajac2017} Z.~Zając. \href{https://www.fastml.com/goodbooks-10k-a-new-dataset-for-book-recommendations/}{\textcolor{accent}{Goodbooks-10k: A New Dataset for Book Recommendations}}. \emph{FastML}, 29/11/2017. \href{https://github.com/zygmuntz/goodbooks-10k}{\textcolor{accent}{Kho dữ liệu trên GitHub}}.
+\bibitem{herlocker1999} J.~L.~Herlocker, J.~A.~Konstan, A.~Borchers, J.~Riedl. An Algorithmic Framework for Performing Collaborative Filtering. \emph{SIGIR}, 1999, tr.~230--237. \doilink{10.1145/312624.312682}
+\bibitem{koren2009} Y.~Koren, R.~Bell, C.~Volinsky. Matrix Factorization Techniques for Recommender Systems. \emph{Computer}, 42(8), 2009, tr.~30--37. \doilink{10.1109/MC.2009.263}
+\bibitem{he2017} X.~He, L.~Liao, H.~Zhang, L.~Nie, X.~Hu, T.-S.~Chua. Neural Collaborative Filtering. \emph{WWW}, 2017, tr.~173--182. \doilink{10.1145/3038912.3052569}
+\bibitem{burke2002} R.~Burke. Hybrid Recommender Systems: Survey and Experiments. \emph{User Modeling and User-Adapted Interaction}, 12(4), 2002, tr.~331--370. \doilink{10.1023/A:1021240730564}
+\bibitem{cormack2009} G.~V.~Cormack, C.~L.~A.~Clarke, S.~Büttcher. Reciprocal Rank Fusion Outperforms Condorcet and Individual Rank Learning Methods. \emph{SIGIR}, 2009, tr.~758--759. \doilink{10.1145/1571941.1572114}
+\bibitem{chen2016} T.~Chen, C.~Guestrin. XGBoost: A Scalable Tree Boosting System. \emph{KDD}, 2016, tr.~785--794. \doilink{10.1145/2939672.2939785}
+\bibitem{rendle2020} S.~Rendle, W.~Krichene, L.~Zhang, J.~Anderson. Neural Collaborative Filtering vs.\ Matrix Factorization Revisited. \emph{RecSys}, 2020, tr.~240--248. \doilink{10.1145/3383313.3412488}
+\bibitem{sarwar2001} B.~Sarwar, G.~Karypis, J.~Konstan, J.~Riedl. Item-Based Collaborative Filtering Recommendation Algorithms. \emph{WWW}, 2001, tr.~285--295. \doilink{10.1145/371920.372071}
+\bibitem{salton1988} G.~Salton, C.~Buckley. Term-Weighting Approaches in Automatic Text Retrieval. \emph{Information Processing \& Management}, 24(5), 1988, tr.~513--523. \doilink{10.1016/0306-4573(88)90021-0}
+\bibitem{jarvelin2002} K.~Järvelin, J.~Kekäläinen. Cumulated Gain-Based Evaluation of IR Techniques. \emph{ACM Transactions on Information Systems}, 20(4), 2002, tr.~422--446. \doilink{10.1145/582415.582418}
+\bibitem{wolpert1992} D.~H.~Wolpert. Stacked Generalization. \emph{Neural Networks}, 5(2), 1992, tr.~241--259. \doilink{10.1016/S0893-6080(05)80023-1}
+\end{thebibliography}
+\endgroup
+\end{document}

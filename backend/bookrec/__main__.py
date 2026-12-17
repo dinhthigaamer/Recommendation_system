@@ -1,4 +1,4 @@
-"""CLI: python -m bookrec build-db | run STREAM USER_ID | show RUN_ID | replay RUN_ID SEQ | serve | seed-demo | export-demo | import-demo | eval-db | eval | tune | eval-llm | tokens | audit"""
+"""CLI: python -m bookrec build-db | build-ml-hybrid | run STREAM USER_ID | show RUN_ID | replay RUN_ID SEQ | serve | seed-demo | export-demo | import-demo | eval-db | eval | tune | eval-llm | tokens | audit"""
 import argparse
 import json
 import os
@@ -16,6 +16,9 @@ def main(argv: list[str] | None = None) -> None:
     sub = p.add_subparsers(dest="cmd", required=True)
     b = sub.add_parser("build-db", help="build the SQLite DB from the Goodbooks files")
     b.add_argument("--repo", type=Path, default=BACKEND.parent)
+    bm = sub.add_parser("build-ml-hybrid", help="fit ml_module models and export ml_hybrid_cache.json for the web UI")
+    bm.add_argument("--repo", type=Path, default=BACKEND.parent)
+    bm.add_argument("--out", type=Path, default=BACKEND / "ml_hybrid_cache.json")
     r = sub.add_parser("run", help="run one stream and print the run as JSON; DEMO_REPLAY=1 prints the saved run")
     r.add_argument("stream", choices=["s1", "s2", "s3", "search"])
     r.add_argument("user_id", type=int)
@@ -64,6 +67,11 @@ def main(argv: list[str] | None = None) -> None:
 
     if a.cmd == "build-db":
         print(db.build(a.repo, a.db))
+        return
+    if a.cmd == "build-ml-hybrid":
+        from bookrec import ml_hybrid
+
+        print(json.dumps(ml_hybrid.build_cache(a.repo, a.out), ensure_ascii=False))
         return
     if a.cmd == "eval-db":
         from bookrec import evalh

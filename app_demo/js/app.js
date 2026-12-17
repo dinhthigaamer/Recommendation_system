@@ -1,10 +1,20 @@
-// Home page reads the real API (backend/bookrec/api.py); books come from each stream's payload.books.
+// Read-only auxiliary comparison screen for the 5 sample readers (backend/bookrec/api.py).
 const nf = new Intl.NumberFormat('vi-VN');
 const view = document.getElementById('view');
-// flags: the ablation switches sent with the stream-1 rerun; critic and revision are not built yet, so they stay false.
-const state = { user: null, page: 'login', home: null, runs: {}, gen: 0, error: '', rerun: null, nfm: null, fbBusy: false,
-  flags: { use_profiler: true, use_planner: true, use_verifier: true, use_critic: false, use_revision: false } };
+const state = {
+  user: null,
+  page: 'login',
+  home: null,
+  mlHybrid: null,
+  mlTab: 'weighted',
+  runs: {},
+  gen: 0,
+  error: '',
+  rerun: null,
+  flags: { use_profiler: true, use_planner: true, use_verifier: true, use_critic: false, use_revision: false },
+};
 let rerunGen = 0;
+const DEMO_USERS = [2043, 1029, 496, 34590, 12874];
 
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const short = t => String(t ?? '').replace(/\s*\([^)]*\)\s*$/, '');
@@ -12,7 +22,6 @@ const hash = s => { let h = 7; for (const ch of String(s)) h = (h * 31 + ch.code
 const names = a => Array.isArray(a) ? a.join(', ') : String(a ?? '');
 const first = a => names(a).split(',')[0].trim();
 const stars = n => '★'.repeat(n);
-// Web content is untrusted (spec:266): only absolute https links become hrefs.
 const safeUrl = u => { try { const x = new URL(String(u)); return x.protocol === 'https:' ? x.href : ''; } catch { return ''; } };
 const json = v => esc(JSON.stringify(v, null, 2));
 
@@ -21,6 +30,10 @@ async function api(path, body) {
   try {
     r = await fetch(path, body === undefined ? undefined : { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
   } catch { throw new Error('Không kết nối được máy chủ.'); }
+  if (r.status === 401 || r.status === 403) {
+    location.replace('/admin/login?next=' + encodeURIComponent(location.pathname + location.search));
+    throw new Error('Cần đăng nhập quản trị.');
+  }
   if (r.status >= 400) {
     const d = await r.json().catch(() => ({}));
     throw new Error(`Lỗi ${r.status}: ${typeof d.detail === 'string' ? d.detail : 'yêu cầu không thực hiện được.'}`);
@@ -39,15 +52,19 @@ const chips = (list, cls = '') => list.length ? `<div class="chips">${list.map(x
 const wfUrl = run => `workflow/?user=${state.user}${run ? `&run=${encodeURIComponent(run)}` : ''}`;
 
 /* ---------- login ---------- */
-function renderLogin(users) {
+function renderLogin(users, customNoticeId = null) {
+  const notice = customNoticeId
+    ? `<div class="panel" role="status" style="margin-bottom:18px"><b>Giới hạn màn hình đối chứng:</b> Hồ sơ <code>#${esc(customNoticeId)}</code> là hồ sơ tạo mới, không thuộc 5 độc giả mẫu nên không có Top-30 tính sẵn trong bộ nhớ đệm ML. Hãy quay lại <a href="/admin/" style="text-decoration:underline">Khu vực thực nghiệm</a> để thử trọng số trực tiếp cho hồ sơ này, hoặc chọn một trong 5 hồ sơ mẫu bên dưới.</div>`
+    : '';
   view.innerHTML = `<div class="login">
-    <div class="head"><div><span class="eyebrow">Bản demo · dữ liệu Goodbooks-10k + mô tả đã crawl</span><h1>Đăng nhập</h1>
-      <p>Chọn một tài khoản demo. Mỗi tài khoản là một độc giả thật trong <span class="num">ratings.csv</span>; lịch sử chấm điểm của họ là đầu vào cho các luồng gợi ý.</p></div></div>
+    <div class="head"><div><span class="eyebrow">Màn hình phụ · chỉ đọc cho 5 độc giả mẫu</span><h1>Chọn độc giả mẫu</h1>
+      <p>Mỗi tài khoản dưới đây có sẵn Top-30 từ WeightedHybrid, StackingHybrid, XGBoost và các lượt chạy đối chứng RRF / Agent Workflow. Không gửi đánh giá hoặc ẩn sách tại màn hình này.</p></div></div>
+    ${notice}
     ${state.error ? `<p class="note" role="alert">${esc(state.error)}</p>` : ''}
     <div class="accounts">${users.map((u, i) => `<button class="account" data-login="${u.id}">
       <span class="avatar" style="background:var(--c${[4, 1, 0][i % 3]})">#${String(u.id).slice(-2)}</span>
       <span><b>Độc giả #${u.id}</b><span class="num note">${u.n} lượt chấm · TB ${Number(u.mean).toFixed(2)}★</span></span>
-      <span class="go">Đăng nhập</span></button>`).join('')}</div></div>`;
+      <span class="go">Xem đối chứng</span></button>`).join('')}</div></div>`;
 }
 
 /* ---------- lanes ---------- */
@@ -83,24 +100,14 @@ function blocks(input, steps, out) {
 
 const stepOut = (d, name) => d?.steps.find(x => x.step === name)?.output;
 
-const REASONS = [['off_taste', 'Không đúng gu'], ['violates_request', 'Không đúng yêu cầu'], ['duplicate_feel', 'Giống cuốn khác'], ['already_known', 'Đã biết rồi']];
-
-function fbBtn(no, id) {
-  const k = `${no}:${id}`, on = state.nfm === k, off = fbLocked() ? 'disabled' : '';
-  return `<div class="fb"><button class="btn sm" data-nfm="${k}" aria-expanded="${on}" ${off}>Không hợp với tôi</button>`
-    + (on ? `<div class="reasons" role="group" aria-label="Lý do">${REASONS.map(([r, t]) => `<button class="btn sm" data-reason="${r}" data-bk="${+id}" ${off}>${t}</button>`).join('')}</div>` : '') + '</div>';
-}
-
-function outRows(p, extra, no) {
+function outRows(p, extra) {
   if (!p) return '<span class="note">Chưa có kết quả.</span>';
-  return `<div class="rows">${p.items.map(x => p.books[x.b] ? row(p.books[x.b], extra(x) + (no ? fbBtn(no, x.b) : ''), `data-book="${+x.b}"`) : '').join('')}</div>`;
+  return `<div class="rows">${p.items.map(x => p.books[x.b] ? row(p.books[x.b], extra(x), `data-book="${+x.b}"`) : '').join('')}</div>`;
 }
 
 const FLAGS = [['use_profiler', 'Profiler'], ['use_planner', 'Planner', 'Chỉ áp dụng cho tìm kiếm'], ['use_verifier', 'Verifier'],
   ['use_critic', 'Critic', 'sau mốc cắt'], ['use_revision', 'Vòng sửa', 'sau mốc cắt']];
 const busy1 = () => !!(state.rerun?.busy || state.home.streams.s1.running);
-// Feedback reruns stream 3 on the server, so it waits for any s1 or s3 run.
-const fbLocked = () => state.fbBusy || !state.home || busy1() || !!state.home.streams.s3.running;
 const rerunBtn = (no, busy) => `<button class="btn" data-rerun="${no}" ${busy ? 'disabled' : ''}>Chạy lại</button>`;
 
 function flagPanel() {
@@ -111,7 +118,6 @@ function flagPanel() {
 
 function lane1(s0) {
   const rr = state.rerun, d = rr ? rr.d : state.runs[1];
-  // A flag run never overwrites the snapshot, so its result comes from the run detail.
   const p = rr ? (!rr.busy && d?.output?.items ? { ...d.output, labels: [...(d.output.labels || []), 'chạy lại với cờ đã chọn'] } : null) : s0.payload;
   const s = rr ? { ...s0, payload: p, saved: false, running: rr.busy || s0.running } : s0;
   const n = stepOut(d, 'S0')?.ratings ?? state.home.history.length, pr = p?.profile;
@@ -119,7 +125,7 @@ function lane1(s0) {
     + (pr ? `<p class="summary">${esc(pr.summary)} <span class="note">(hồ sơ: ${p.profile_kind === 'llm' ? 'LLM' : 'mã'})</span></p>`
       + chips(pr.facets.filter(f => f.polarity === 'like').map(f => f.label)) + chips(pr.facets.filter(f => f.polarity === 'avoid').map(f => f.label), 'x') : '');
   const out = outRows(p, x => `<div class="score"><span class="badge">${esc(FIT_VI[x.fit] || x.fit)}</span><span class="num">điểm ${Number(x.final).toFixed(3)}</span></div>
-    <p class="why">${esc(x.reason)}</p>${chips(x.matched_facets || [])}${chips(ranksOf(x), 'k')}`, 1);
+    <p class="why">${esc(x.reason)}</p>${chips(x.matched_facets || [])}${chips(ranksOf(x), 'k')}`);
   return lane(1, 'l1', 'Theo sở thích', 'LLM agent trích sở thích → lọc kho theo domain', s, flagPanel() + blocks(input, d?.steps || [], out));
 }
 
@@ -142,12 +148,44 @@ function lane2(s) {
 }
 
 function lane3(s) {
-  const p = s.payload, d = state.runs[3], n = stepOut(d, 'C0')?.ratings ?? state.home.history.length;
-  const models = Object.keys(stepOut(d, 'C1')?.tools || {});
-  const input = `<span><b class="num">${n}</b> lượt chấm của độc giả #${state.user}</span><span class="note">${models.length} mô hình tham gia:</span>${chips(models)}`;
-  const out = outRows(p, x => `<div class="score"><span class="num">RRF ${Number(x.rrf_norm).toFixed(3)}</span></div>
-    ${chips(ranksOf(x), 'k')}<p class="why">${esc(x.reason)}</p>`, 3);
-  return lane(3, 'l3', 'Thuật toán ML', 'Năm mô hình cổ điển, hợp nhất bằng RRF, không dùng LLM', s, blocks(input, d?.steps || [], out));
+  const mh = state.mlHybrid;
+  const hasMh = !!(mh && mh.available);
+  const activeTab = hasMh && mh.streams?.[state.mlTab] ? state.mlTab : 'rrf';
+  const tabs = [
+    ...(hasMh ? [['weighted', 'WeightedHybrid'], ['stacking', 'StackingHybrid'], ['xgboost', 'XGBoost']] : []),
+    ['rrf', 'RRF (B5t)'],
+  ];
+  const tabBar = `<div class="tabs" role="tablist" aria-label="Chọn mô hình ML & Hybrid">${tabs.map(([k, lbl]) =>
+    `<button type="button" role="tab" data-mltab="${k}" aria-selected="${activeTab === k}">${lbl}</button>`
+  ).join('')}</div>`;
+
+  let inner = '';
+  let kindText = 'Năm mô hình cổ điển, hợp nhất bằng RRF (cách tính riêng), không dùng LLM';
+  if (hasMh) {
+    kindText = 'Ba tab ML lọc từ Top-30 tính sẵn cho 5 hồ sơ mẫu; RRF (B5t) gộp hạng riêng.';
+  }
+
+  if (activeTab !== 'rrf' && hasMh) {
+    const meta = mh.models?.[activeTab] || {};
+    const items = mh.streams[activeTab] || [];
+    const subPayload = { items, books: mh.books || {} };
+    const input = `<span>Top-30 tính sẵn từ mẫu <b class="num">${nf.format(mh.n_train_users || 2000)}</b> độc giả · Độc giả <b class="num">#${state.user}</b></span>`
+      + (meta.subtitle ? `<span class="note">${esc(meta.subtitle)}</span>` : '')
+      + (meta.metric ? `<div class="chips"><span class="chip">${esc(meta.metric)}</span></div>` : '');
+    const out = outRows(subPayload, x =>
+      `<div class="score"><span class="badge">${esc(meta.label || activeTab)}</span><span class="num">dự đoán ${Number(x.score).toFixed(3).replace('.', ',')} ★</span></div>`
+      + `<p class="why">${esc(x.reason)}</p>`);
+    inner = `${tabBar}<div class="block"><span class="eyebrow">Mô hình đang chọn (Top-30 tính sẵn)</span><div class="io">${input}</div></div>`
+      + `<div class="block"><span class="eyebrow">Đầu ra Top-${items.length}</span>${out}</div>`;
+  } else {
+    const p = s.payload, d = state.runs[3], n = stepOut(d, 'C0')?.ratings ?? state.home.history.length;
+    const models = Object.keys(stepOut(d, 'C1')?.tools || {});
+    const input = `<span><b class="num">${n}</b> lượt chấm của độc giả #${state.user}</span><span class="note">${models.length} mô hình tham gia (RRF tính riêng):</span>${chips(models)}`;
+    const out = outRows(p, x => `<div class="score"><span class="num">RRF ${Number(x.rrf_norm).toFixed(3)}</span></div>
+      ${chips(ranksOf(x), 'k')}<p class="why">${esc(x.reason)}</p>`);
+    inner = tabBar + blocks(input, d?.steps || [], out);
+  }
+  return lane(3, 'l3', 'Thuật toán ML & RRF', kindText, s, inner);
 }
 
 /* ---------- home ---------- */
@@ -163,8 +201,8 @@ function renderHome() {
   if (state.page !== 'home') return;
   const h = state.home;
   view.innerHTML = `
-  <section><div class="head"><div><span class="eyebrow">Độc giả #${state.user}</span><h1>Gợi ý cho bạn</h1>
-    <p>Mỗi cột hiện đầu vào, các bước đã chạy và sách mà luồng đó trả về.</p></div></div>
+  <section><div class="head"><div><span class="eyebrow">Độc giả mẫu #${state.user} · Chế độ chỉ đọc</span><h1>Đối chứng các luồng</h1>
+    <p>Mỗi cột hiện đầu vào, các bước đã chạy và sách trả về. Để thử trọng số WeightedHybrid trực tiếp hoặc chấm phản hồi, dùng khu vực thực nghiệm hoặc trang độc giả.</p></div></div>
     ${state.error ? `<p class="note" role="alert">${esc(state.error)}</p>` : ''}</section>
   <div class="lanes">${lane1(h.streams.s1)}${lane2(h.streams.s2)}${lane3(h.streams.s3)}</div>
   ${overlap(h)}
@@ -175,7 +213,6 @@ function renderHome() {
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 const BUSY = new Set(['running', 'queued']);
 
-// Poll one run each second until it ends, then reload the home screen.
 async function poll(gen, no, runId) {
   try {
     for (;;) {
@@ -216,43 +253,25 @@ async function rerun1() {
 async function rerun2() {
   if (state.home.streams.s2.running) return;
   try { await api('/api/runs', { user_id: state.user, stream: 's2' }); } catch (e) { state.error = e.message; return renderHome(); }
-  loadHome(); // the default-flag run shows up as streams.s2.running and loadHome polls it
-}
-
-// Redraw lanes 1 and 3 from the feedback result; s3_rerun_failed means the feedback was kept but lane 3 is stale.
-async function sendFeedback(body) {
-  if (fbLocked()) return false;
-  state.fbBusy = true; state.nfm = null; state.error = '';
-  if (state.page === 'home' && state.home) renderHome();
-  try {
-    const r = await api('/api/feedback', { user_id: state.user, ...body });
-    rerunGen++; state.rerun = null;
-    const h = state.home;
-    if (h) {
-      if (r.s1) { h.streams.s1.payload = r.s1; h.streams.s1.saved = false; }
-      if (r.s3) { h.streams.s3.payload = r.s3; h.streams.s3.saved = false; state.runs[3] = await api(`/api/runs/${r.s3.run_id}`).catch(() => undefined); }
-    }
-    if (r.s3_rerun_failed) state.error = 'Đã ghi nhận phản hồi, nhưng luồng 3 chạy lại thất bại nên cột 3 chưa cập nhật.';
-  } catch (e) { state.error = e.message; }
-  const ok = !state.error || state.error.startsWith('Đã ghi nhận');
-  state.fbBusy = false;
-  if (state.page === 'home' && state.home) renderHome();
-  return ok;
+  loadHome();
 }
 
 async function loadHome() {
   const gen = ++state.gen;
   state.error = '';
   try {
-    const h = await api(`/api/home/${state.user}`);
+    const [h, mh] = await Promise.all([
+      api(`/api/home/${state.user}`),
+      api(`/api/ml-hybrid/${state.user}`).catch(() => null),
+    ]);
     if (gen !== state.gen) return;
     const runs = {};
     await Promise.all([1, 2, 3].map(async no => {
       const s = h.streams['s' + no], id = s.running || s.payload?.run_id;
-      if (id) runs[no] = await api(`/api/runs/${id}`).catch(() => undefined); // column shows without steps
+      if (id) runs[no] = await api(`/api/runs/${id}`).catch(() => undefined);
     }));
     if (gen !== state.gen) return;
-    state.home = h; state.runs = runs;
+    state.home = h; state.mlHybrid = mh; state.runs = runs;
     renderHome();
     [1, 2, 3].forEach(no => { const id = h.streams['s' + no].running; if (id) poll(gen, no, id); });
   } catch (e) { if (gen === state.gen) { state.error = e.message; state.home ? renderHome() : state.page === 'home' && (view.innerHTML = `<p class="note" role="alert">${esc(e.message)}</p>`); } }
@@ -284,7 +303,7 @@ function drawSearch() {
 }
 
 function renderSearch() {
-  view.innerHTML = `<section><div class="head"><div><span class="eyebrow">Độc giả #${state.user}</span><h1>Tìm sách</h1>
+  view.innerHTML = `<section><div class="head"><div><span class="eyebrow">Độc giả mẫu #${state.user}</span><h1>Tìm sách (Agent Planner)</h1>
     <p>Mô tả cuốn sách bạn muốn. Hệ thống hiện cách hiểu yêu cầu trước, rồi mới đến sách.</p></div></div>
     <form class="controls" id="search-form"><input name="q" type="search" maxlength="500" aria-label="Yêu cầu tìm sách" placeholder="Ví dụ: tiểu thuyết giả tưởng có rồng, không lãng mạn" value="${esc(search.q)}">
       <button class="btn" id="search-go" type="submit">Tìm</button></form>
@@ -323,7 +342,7 @@ function go(page) {
   else { view.innerHTML = '<p class="note" role="status">Đang tải…</p>'; loadHome(); }
 }
 
-/* ---------- drawer ---------- */
+/* ---------- drawer (read-only) ---------- */
 const drawer = document.getElementById('drawer');
 let opener = null;
 function showDrawer(html) {
@@ -340,22 +359,12 @@ function closeDrawer() {
 }
 
 function openBook(id) {
-  const b = [...[1, 3].map(n => state.home?.streams['s' + n].payload?.books?.[id]), stepOut(search.run, 'Q7')?.books?.[id]].find(Boolean);
+  const b = [...[1, 3].map(n => state.home?.streams['s' + n].payload?.books?.[id]), state.mlHybrid?.books?.[id], stepOut(search.run, 'Q7')?.books?.[id]].find(Boolean);
   if (!b) return;
   showDrawer(`<div class="book-head">${cover(b.title, b.authors, 'lg')}<div style="display:grid;gap:10px;align-content:start;min-width:0">
       <h2 id="bk-title">${esc(short(b.title))}</h2><dl class="meta"><dt>Tác giả</dt><dd>${esc(names(b.authors))}</dd></dl></div></div>
     ${chips(b.genres || [])}${b.description ? `<p class="desc">${esc(b.description)}</p>` : ''}
-    <section><span class="eyebrow">Chấm điểm cuốn này</span><div class="rate" role="group" aria-label="Chấm điểm">${[1, 2, 3, 4, 5].map(n => `<button class="btn star-btn" data-rate="${n}" data-bk="${+id}" aria-label="${n} sao" ${fbLocked() ? 'disabled' : ''}>★</button>`).join('')}</div>
-      <p class="note" id="rate-msg" role="status"></p></section>`);
-}
-
-async function rate(id, n) {
-  const msg = document.getElementById('rate-msg');
-  const stars = drawer.querySelectorAll('[data-rate]');
-  stars.forEach(b => { b.disabled = true; });
-  const sent = await sendFeedback({ book_id: id, kind: 'rating', rating: n });
-  stars.forEach(b => { b.disabled = fbLocked(); b.classList.toggle('on', sent && +b.dataset.rate <= n); });
-  if (msg) msg.textContent = sent ? `Đã ghi nhận ${n} sao.` : (state.error || 'Chưa gửi được: đang có luồng chạy, hãy thử lại sau.');
+    <p class="note">Màn hình đối chứng chỉ đọc. Để chấm sao hoặc ẩn sách, hãy dùng trang độc giả.</p>`);
 }
 
 function openWeb(i) {
@@ -375,14 +384,14 @@ function openWeb(i) {
 function renderTop() {
   const on = state.user !== null;
   document.getElementById('nav').hidden = !on;
-  document.getElementById('who').innerHTML = on ? `<span class="num note">#${state.user}</span><button class="btn" data-logout>Đăng xuất</button>` : '';
+  document.getElementById('who').innerHTML = on ? `<span class="num note">#${state.user}</span><button class="btn" data-logout>Đổi mẫu</button>` : '';
   document.querySelectorAll('[data-nav]').forEach(a => (a.dataset.nav === state.page ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current')));
   document.getElementById('wf-link').href = on ? `workflow/?user=${state.user}` : 'workflow/';
 }
 
-async function showLogin() {
-  state.gen++; rerunGen++; state.rerun = null; state.nfm = null; resetSearch(); state.page = 'login'; renderTop();
-  try { renderLogin(await api('/api/users')); } catch (e) { view.innerHTML = `<p class="note" role="alert">${esc(e.message)}</p>`; }
+async function showLogin(customNoticeId = null) {
+  state.gen++; rerunGen++; state.rerun = null; state.mlHybrid = null; resetSearch(); state.page = 'login'; renderTop();
+  try { renderLogin(await api('/api/users'), customNoticeId); } catch (e) { view.innerHTML = `<p class="note" role="alert">${esc(e.message)}</p>`; }
 }
 
 async function login(id) {
@@ -396,15 +405,13 @@ async function login(id) {
 }
 
 document.addEventListener('click', e => {
-  const t = e.target.closest('[data-login],[data-logout],[data-book],[data-web],[data-close],[data-nav],[data-nfm],[data-reason],[data-rate],[data-rerun]');
+  const t = e.target.closest('[data-login],[data-logout],[data-book],[data-web],[data-close],[data-nav],[data-rerun],[data-mltab]');
   if (!t) return;
   if (t.dataset.nav !== undefined) { e.preventDefault(); go(t.dataset.nav); }
+  else if (t.dataset.mltab !== undefined) { state.mlTab = t.dataset.mltab; renderHome(); }
   else if (t.dataset.login !== undefined) login(+t.dataset.login);
   else if (t.dataset.book !== undefined) openBook(t.dataset.book);
   else if (t.dataset.web !== undefined) openWeb(+t.dataset.web);
-  else if (t.dataset.nfm !== undefined) { state.nfm = state.nfm === t.dataset.nfm ? null : t.dataset.nfm; renderHome(); }
-  else if (t.dataset.reason !== undefined) sendFeedback({ book_id: +t.dataset.bk, kind: 'not_for_me', reason: t.dataset.reason });
-  else if (t.dataset.rate !== undefined) rate(+t.dataset.bk, +t.dataset.rate);
   else if (t.dataset.rerun !== undefined) {
     if (t.dataset.rerun === '2') rerun2();
     else if (t.dataset.rerun === 'reset') { rerunGen++; state.rerun = null; renderHome(); }
@@ -420,4 +427,9 @@ document.addEventListener('submit', e => {
 });
 document.addEventListener('change', e => { if (e.target.dataset.flag) state.flags[e.target.dataset.flag] = e.target.checked; });
 document.addEventListener('keydown', e => { if (e.key === 'Escape') closeDrawer(); });
-showLogin();
+
+const sampleParam = new URLSearchParams(location.search).get('user');
+const sample = Number(sampleParam);
+if (DEMO_USERS.includes(sample)) login(sample);
+else if (sampleParam && Number.isInteger(sample) && sample > 0) showLogin(sampleParam);
+else showLogin();

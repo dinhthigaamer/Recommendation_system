@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Đăng nhập khu vực thực nghiệm · Tủ Sách Gợi Ý</title>
+<link rel="stylesheet" href="/admin/css/admin.css">
+<link rel="icon" href="data:,">
+</head>
+<body>
+<header>
+  <div class="wrap bar">
+    <a class="brand" href="/">Tủ Sách Gợi Ý · Thực nghiệm</a>
+    <nav class="nav">
+      <a href="/">← Về trang độc giả</a>
+    </nav>
+  </div>
+</header>
+<main class="wrap">
+  <section class="panel login-shell">
+    <small>KHU VỰC NHÓM TRÌNH BÀY</small>
+    <h1>Đăng nhập thực nghiệm</h1>
+    <p>Khu vực này tách riêng khỏi giao diện độc giả để trình diễn trọng số, đóng góp thành phần, trang đối chứng và Agent Workflow.</p>
+    <div id="locked-msg" class="alert" hidden>
+      Chế độ thực nghiệm đang bị khóa vì biến môi trường <code>BOOKREC_ADMIN_PASSWORD</code> chưa được cấu hình khi khởi chạy máy chủ. Trang độc giả tại <a href="/" style="text-decoration:underline"><code>/</code></a> vẫn hoạt động bình thường.
+    </div>
+    <form id="login-form">
+      <label for="admin-password">Mật khẩu quản trị</label>
+      <input id="admin-password" type="password" required autocomplete="current-password" placeholder="Nhập mật khẩu đã cấu hình ở biến môi trường">
+      <div class="actions">
+        <button id="login-submit" type="submit" class="primary">Mở khu vực thực nghiệm →</button>
+        <a href="/">Quay về trang độc giả</a>
+      </div>
+    </form>
+    <div id="login-error" class="alert" role="alert" hidden></div>
+  </section>
+</main>
+<script>
+'use strict';
+(async function () {
+  const params = new URLSearchParams(location.search);
+  const rawNext = params.get('next') || '/admin/';
+  const nextUrl = (rawNext.startsWith('/') && !rawNext.startsWith('//') && !rawNext.includes('\\')) ? rawNext : '/admin/';
+  const form = document.getElementById('login-form');
+  const pw = document.getElementById('admin-password');
+  const submit = document.getElementById('login-submit');
+  const errBox = document.getElementById('login-error');
+  const lockedBox = document.getElementById('locked-msg');
+
+  try {
+    const s = await fetch('/api/admin/session').then(r => r.json());
+    if (s.authenticated) {
+      location.replace(nextUrl);
+      return;
+    }
+    if (!s.enabled) {
+      lockedBox.hidden = false;
+      pw.disabled = true;
+      submit.disabled = true;
+    }
+  } catch (_) {}
+
+  form.addEventListener('submit', async e => {
+    e.preventDefault();
+    errBox.hidden = true;
+    submit.disabled = true;
+    try {
+      const resp = await fetch('/api/admin/login', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ password: pw.value }),
+      });
+      const data = await resp.json().catch(() => ({}));
+      if (!resp.ok) {
+        errBox.textContent = typeof data.detail === 'string' ? data.detail : 'Đăng nhập không thành công.';
+        errBox.hidden = false;
+        submit.disabled = false;
+        return;
+      }
+      location.replace(nextUrl);
+    } catch (_) {
+      errBox.textContent = 'Không kết nối được máy chủ.';
+      errBox.hidden = false;
+      submit.disabled = false;
+    }
+  });
+})();
+</script>
+</body>
+</html>

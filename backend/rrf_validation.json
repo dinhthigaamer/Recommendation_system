@@ -1,0 +1,348 @@
+{
+  "weights": {
+    "user_cf": 1.0,
+    "item_cf": 2.0,
+    "svd": 1.0,
+    "tfidf_anchor": 1.0,
+    "popularity": 0.5
+  },
+  "weights_source": "config.RRF_WEIGHTS, tuned on validation",
+  "groups": {
+    "long": {
+      "n": 100,
+      "arms": {
+        "B1 popularity": {
+          "ndcg10": 0.1214,
+          "recall10": 0.0583,
+          "hit10": 0.53,
+          "coverage": 0.0033,
+          "novelty": 1.7185,
+          "pop_share": 1.0,
+          "genres": 17.62,
+          "disliked": 0.007,
+          "max_author": 3.93
+        },
+        "B2 user_cf": {
+          "ndcg10": 0.1095,
+          "recall10": 0.0627,
+          "hit10": 0.63,
+          "coverage": 0.0393,
+          "novelty": 3.3058,
+          "pop_share": 0.927,
+          "genres": 23.5,
+          "disliked": 0.001,
+          "max_author": 2.38
+        },
+        "B2 item_cf": {
+          "ndcg10": 0.1804,
+          "recall10": 0.0955,
+          "hit10": 0.77,
+          "coverage": 0.0505,
+          "novelty": 4.4119,
+          "pop_share": 0.685,
+          "genres": 19.64,
+          "disliked": 0.002,
+          "max_author": 3.62
+        },
+        "B3 svd@50": {
+          "ndcg10": 0.1687,
+          "recall10": 0.079,
+          "hit10": 0.65,
+          "coverage": 0.0182,
+          "novelty": 2.837,
+          "pop_share": 0.999,
+          "genres": 22.79,
+          "disliked": 0.003,
+          "max_author": 2.06
+        },
+        "B3 svd@100": {
+          "ndcg10": 0.1883,
+          "recall10": 0.0845,
+          "hit10": 0.79,
+          "coverage": 0.0255,
+          "novelty": 3.2975,
+          "pop_share": 0.993,
+          "genres": 24.4,
+          "disliked": 0.006,
+          "max_author": 2.23
+        },
+        "B3 svd@200": {
+          "ndcg10": 0.1595,
+          "recall10": 0.0714,
+          "hit10": 0.67,
+          "coverage": 0.0327,
+          "novelty": 3.792,
+          "pop_share": 0.985,
+          "genres": 27.24,
+          "disliked": 0.004,
+          "max_author": 2.31
+        },
+        "B4 tfidf": {
+          "ndcg10": 0.1081,
+          "recall10": 0.0552,
+          "hit10": 0.5,
+          "coverage": 0.0679,
+          "novelty": 6.8289,
+          "pop_share": 0.188,
+          "genres": 15.39,
+          "disliked": 0.0,
+          "max_author": 4.54
+        },
+        "B5 rrf": {
+          "ndcg10": 0.2349,
+          "recall10": 0.1125,
+          "hit10": 0.86,
+          "coverage": 0.0283,
+          "novelty": 2.9648,
+          "pop_share": 0.944,
+          "genres": 22.54,
+          "disliked": 0.002,
+          "max_author": 1.87,
+          "pool_recall30": 0.2147
+        },
+        "B5t rrf tuned": {
+          "ndcg10": 0.2344,
+          "recall10": 0.1155,
+          "hit10": 0.84,
+          "coverage": 0.0347,
+          "novelty": 3.4871,
+          "pop_share": 0.875,
+          "genres": 21.99,
+          "disliked": 0.001,
+          "max_author": 1.87,
+          "pool_recall30": 0.2326
+        }
+      },
+      "best_ml": "B3 svd@100",
+      "b5_vs_best": [
+        0.0466,
+        0.0196,
+        0.0744
+      ]
+    },
+    "medium": {
+      "n": 100,
+      "arms": {
+        "B1 popularity": {
+          "ndcg10": 0.0751,
+          "recall10": 0.0442,
+          "hit10": 0.44,
+          "coverage": 0.0026,
+          "novelty": 1.6941,
+          "pop_share": 1.0,
+          "genres": 17.19,
+          "disliked": 0.011,
+          "max_author": 3.94
+        },
+        "B2 user_cf": {
+          "ndcg10": 0.1054,
+          "recall10": 0.061,
+          "hit10": 0.53,
+          "coverage": 0.0459,
+          "novelty": 3.6168,
+          "pop_share": 0.8545,
+          "genres": 21.73,
+          "disliked": 0.002,
+          "max_author": 2.56
+        },
+        "B2 item_cf": {
+          "ndcg10": 0.1485,
+          "recall10": 0.0867,
+          "hit10": 0.68,
+          "coverage": 0.0589,
+          "novelty": 4.8736,
+          "pop_share": 0.5753,
+          "genres": 17.63,
+          "disliked": 0.001,
+          "max_author": 4.23
+        },
+        "B3 svd@50": {
+          "ndcg10": 0.1211,
+          "recall10": 0.0648,
+          "hit10": 0.59,
+          "coverage": 0.0177,
+          "novelty": 2.8027,
+          "pop_share": 1.0,
+          "genres": 21.67,
+          "disliked": 0.003,
+          "max_author": 2.25
+        },
+        "B3 svd@100": {
+          "ndcg10": 0.13,
+          "recall10": 0.0666,
+          "hit10": 0.58,
+          "coverage": 0.025,
+          "novelty": 3.3143,
+          "pop_share": 0.996,
+          "genres": 22.69,
+          "disliked": 0.001,
+          "max_author": 2.44
+        },
+        "B3 svd@200": {
+          "ndcg10": 0.162,
+          "recall10": 0.0812,
+          "hit10": 0.61,
+          "coverage": 0.0348,
+          "novelty": 3.8382,
+          "pop_share": 0.9727,
+          "genres": 25.68,
+          "disliked": 0.001,
+          "max_author": 2.35
+        },
+        "B4 tfidf": {
+          "ndcg10": 0.1167,
+          "recall10": 0.0639,
+          "hit10": 0.5,
+          "coverage": 0.0735,
+          "novelty": 6.9243,
+          "pop_share": 0.169,
+          "genres": 15.17,
+          "disliked": 0.0,
+          "max_author": 4.56
+        },
+        "B5 rrf": {
+          "ndcg10": 0.2157,
+          "recall10": 0.1224,
+          "hit10": 0.81,
+          "coverage": 0.0346,
+          "novelty": 3.1836,
+          "pop_share": 0.898,
+          "genres": 22.24,
+          "disliked": 0.003,
+          "max_author": 1.92,
+          "pool_recall30": 0.2243
+        },
+        "B5t rrf tuned": {
+          "ndcg10": 0.2245,
+          "recall10": 0.1291,
+          "hit10": 0.81,
+          "coverage": 0.0444,
+          "novelty": 3.8479,
+          "pop_share": 0.801,
+          "genres": 21.5,
+          "disliked": 0.004,
+          "max_author": 1.93,
+          "pool_recall30": 0.2592
+        }
+      },
+      "best_ml": "B3 svd@200",
+      "b5_vs_best": [
+        0.0537,
+        0.0246,
+        0.0842
+      ]
+    },
+    "short": {
+      "n": 100,
+      "arms": {
+        "B1 popularity": {
+          "ndcg10": 0.0517,
+          "recall10": 0.0342,
+          "hit10": 0.33,
+          "coverage": 0.0024,
+          "novelty": 1.6773,
+          "pop_share": 1.0,
+          "genres": 16.75,
+          "disliked": 0.005,
+          "max_author": 4.01
+        },
+        "B2 user_cf": {
+          "ndcg10": 0.0938,
+          "recall10": 0.0736,
+          "hit10": 0.56,
+          "coverage": 0.0502,
+          "novelty": 3.7482,
+          "pop_share": 0.8265,
+          "genres": 21.86,
+          "disliked": 0.0,
+          "max_author": 2.43
+        },
+        "B2 item_cf": {
+          "ndcg10": 0.1902,
+          "recall10": 0.1321,
+          "hit10": 0.74,
+          "coverage": 0.0566,
+          "novelty": 4.7485,
+          "pop_share": 0.5992,
+          "genres": 18.33,
+          "disliked": 0.0053,
+          "max_author": 3.87
+        },
+        "B3 svd@50": {
+          "ndcg10": 0.1056,
+          "recall10": 0.0647,
+          "hit10": 0.47,
+          "coverage": 0.0187,
+          "novelty": 2.8047,
+          "pop_share": 1.0,
+          "genres": 21.43,
+          "disliked": 0.003,
+          "max_author": 2.07
+        },
+        "B3 svd@100": {
+          "ndcg10": 0.1042,
+          "recall10": 0.0623,
+          "hit10": 0.49,
+          "coverage": 0.0262,
+          "novelty": 3.304,
+          "pop_share": 0.9969,
+          "genres": 22.94,
+          "disliked": 0.002,
+          "max_author": 2.09
+        },
+        "B3 svd@200": {
+          "ndcg10": 0.1125,
+          "recall10": 0.066,
+          "hit10": 0.52,
+          "coverage": 0.037,
+          "novelty": 3.8545,
+          "pop_share": 0.9714,
+          "genres": 25.39,
+          "disliked": 0.002,
+          "max_author": 2.18
+        },
+        "B4 tfidf": {
+          "ndcg10": 0.0846,
+          "recall10": 0.0527,
+          "hit10": 0.46,
+          "coverage": 0.0719,
+          "novelty": 6.9903,
+          "pop_share": 0.165,
+          "genres": 15.22,
+          "disliked": 0.0,
+          "max_author": 4.58
+        },
+        "B5 rrf": {
+          "ndcg10": 0.2087,
+          "recall10": 0.1419,
+          "hit10": 0.8,
+          "coverage": 0.0364,
+          "novelty": 3.3,
+          "pop_share": 0.864,
+          "genres": 22.04,
+          "disliked": 0.007,
+          "max_author": 1.9,
+          "pool_recall30": 0.2343
+        },
+        "B5t rrf tuned": {
+          "ndcg10": 0.2249,
+          "recall10": 0.152,
+          "hit10": 0.81,
+          "coverage": 0.047,
+          "novelty": 3.9794,
+          "pop_share": 0.767,
+          "genres": 21.77,
+          "disliked": 0.009,
+          "max_author": 1.9,
+          "pool_recall30": 0.2715
+        }
+      },
+      "best_ml": "B2 item_cf",
+      "b5_vs_best": [
+        0.0185,
+        -0.0107,
+        0.048
+      ]
+    }
+  }
+}

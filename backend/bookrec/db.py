@@ -22,7 +22,7 @@ CREATE TABLE IF NOT EXISTS books (
   avg_rating REAL NOT NULL,          -- crawl rating_value, else books.csv average_rating
   ratings_count INTEGER NOT NULL,    -- crawl ratings_count, else books.csv
   pages INTEGER,                     -- only when crawl num_pages is an int (some rows hold a format string)
-  genres TEXT NOT NULL,              -- JSON list, crawl genres without "...more", max 6
+  genres TEXT NOT NULL,              -- JSON list, crawl genres without format labels, max 6
   tags TEXT NOT NULL,                -- JSON list, top 8 tags by count after IGNORE + regex filter from prep.py
   description TEXT NOT NULL,         -- whitespace collapsed, "" when missing
   crawled INTEGER NOT NULL           -- 1 when the crawl has a title
@@ -30,6 +30,11 @@ CREATE TABLE IF NOT EXISTS books (
 CREATE TABLE IF NOT EXISTS users (
   id INTEGER PRIMARY KEY,            -- Goodbooks user_id; new accounts later get ids above the max
   name TEXT
+);
+CREATE TABLE IF NOT EXISTS readers (
+  user_id INTEGER PRIMARY KEY REFERENCES users(id),
+  name_key TEXT NOT NULL UNIQUE,
+  genres TEXT NOT NULL
 );
 CREATE TABLE IF NOT EXISTS ratings (
   user_id INTEGER NOT NULL REFERENCES users(id),
@@ -119,6 +124,14 @@ def _top_tags(repo: Path) -> dict[str, list[str]]:
     return {gid: sorted(c, key=lambda t: (-c[t], t))[:8] for gid, c in counts.items()}
 
 
+def page_count(record: dict) -> int | None:
+    fmt = str(record.get("book_format", "")).lower()
+    value = record.get("num_pages")
+    if "audio" in fmt or "mp3" in fmt or type(value) is not int or value <= 0:
+        return None
+    return value
+
+
 def _book_rows(repo: Path):
     with open(repo / "data/books.csv", newline="", encoding="utf-8") as f:
         fallback = {int(r["book_id"]): r for r in csv.DictReader(f)}
@@ -136,8 +149,8 @@ def _book_rows(repo: Path):
                 int(float(year)) if year else None,
                 r.get("rating_value") or float(c["average_rating"]),
                 r.get("ratings_count") or int(c["ratings_count"]),
-                r["num_pages"] if isinstance(r.get("num_pages"), int) else None,
-                _json([g for g in (r.get("genres") or []) if g != "...more"][:6]),
+                page_count(r),
+                _json([g for g in (r.get("genres") or []) if g.strip().lower() not in {"...more", "audiobook", "audiobooks", ""}][:6]),
                 _json(tags.get(c["goodreads_book_id"], [])),
                 " ".join((r.get("description") or "").split()),
                 int(bool(r.get("title"))),

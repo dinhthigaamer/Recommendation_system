@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Khu vực thực nghiệm · Tủ Sách Gợi Ý</title>
+<link rel="stylesheet" href="/admin/css/admin.css">
+<link rel="icon" href="data:,">
+<script defer src="/admin/js/admin.js"></script>
+</head>
+<body>
+<header>
+  <div class="wrap bar">
+    <a class="brand" href="/admin/">Tủ Sách Gợi Ý · Thực nghiệm</a>
+    <nav class="nav" aria-label="Điều hướng thực nghiệm">
+      <a href="/admin/" aria-current="page">So sánh trọng số</a>
+      <a id="compare-link" href="/compare.html">Đối chứng 5 độc giả</a>
+      <a href="/workflow/">Agent Workflow</a>
+      <a href="/">Trang độc giả ↗</a>
+      <button id="btn-logout" type="button" class="ghost">Đăng xuất</button>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="info-banner">
+    <strong>Phạm vi quan sát:</strong> Bảng này chạy cùng bộ xếp hạng với trang độc giả, không ghi trọng số thử nghiệm vào cơ sở dữ liệu và không làm đổi hồ sơ đang mở ở tab độc giả. Kết quả trực tiếp minh họa độ nhạy thứ hạng của từng nguồn điểm; chỉ số đánh giá chất lượng (NDCG@10) được đo ngoại tuyến trên tập test trong báo cáo, không gắn cho danh sách trực tiếp khi chưa có tập test.
+  </div>
+
+  <section class="panel" aria-label="Chọn hồ sơ và truy vấn">
+    <div class="toolbar">
+      <div>
+        <small>HỒ SƠ QUAN SÁT</small>
+        <div class="field-row">
+          <select id="profile-select" aria-label="Chọn hồ sơ quan sát"></select>
+          <button id="btn-refresh-profiles" type="button">Tải lại danh sách</button>
+        </div>
+        <div id="profile-meta" class="meta-strip"></div>
+      </div>
+      <div>
+        <small>TRUY VẤN &amp; BỘ LỌC CÙNG ÁP DỤNG</small>
+        <form id="admin-search" class="field-row">
+          <input id="admin-q" maxlength="160" aria-label="Truy vấn thử nghiệm" placeholder="Ví dụ: trinh thám dưới 300 trang không lãng mạn">
+          <button type="submit" class="primary">Áp dụng</button>
+          <button id="btn-clear-q" type="button" hidden>Xóa lọc</button>
+        </form>
+        <div id="admin-examples" class="examples">
+          <button type="button">trinh thám dưới 300 trang không lãng mạn</button>
+          <button type="button">tiểu thuyết giả tưởng có rồng, không lãng mạn</button>
+          <button type="button">Harry Potter</button>
+        </div>
+        <div id="admin-filters" class="meta-strip"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="panel" aria-label="Thử trọng số bốn nguồn">
+    <div class="col-head" style="border:0;padding:0;margin-bottom:4px">
+      <div>
+        <small>THỬ TRỌNG SỐ TRONG YÊU CẦU HIỆN TẠI</small>
+        <h2>Cấu hình bốn nhánh: User-CF · Item-CF · BiasedMF · CBF</h2>
+      </div>
+      <span id="auto-weights-text" class="col-sub"></span>
+    </div>
+    <p id="weight-stage-note" class="note-line"></p>
+    <div id="sliders" class="sliders-grid"></div>
+    <div class="btn-row">
+      <button id="btn-apply" type="button" class="primary">Xếp hạng lại</button>
+      <button id="btn-equal" type="button">Chia đều</button>
+      <button id="btn-no-cbf" type="button">Bỏ CBF</button>
+      <button id="btn-reset" type="button">Khôi phục mặc định</button>
+    </div>
+    <p id="weight-warning" class="alert" hidden></p>
+  </section>
+
+  <section class="panel snap-grid" aria-label="So sánh trước và sau phản hồi">
+    <div class="btn-row">
+      <button id="btn-snap" type="button">Chụp mốc hiện tại</button>
+      <button id="btn-compare-snap" type="button" disabled>Tải lại và so sánh</button>
+    </div>
+    <div id="snap-summary" class="note-line" style="margin:0">
+      Để demo trước và sau phản hồi: bấm <b>Chụp mốc hiện tại</b>, chấm sao hoặc ẩn sách bên tab độc giả, rồi bấm <b>Tải lại và so sánh</b>.
+    </div>
+  </section>
+
+  <section id="diff-summary" class="diff-box" hidden></section>
+
+  <div class="mobile-tabs" role="tablist" aria-label="Chuyển danh sách trên màn hình hẹp">
+    <button type="button" role="tab" data-mobtab="default" aria-selected="true">Mặc định</button>
+    <button type="button" role="tab" data-mobtab="trial" aria-selected="false">Thử nghiệm</button>
+  </div>
+
+  <section class="columns" aria-label="So sánh danh sách mặc định và thử nghiệm">
+    <div id="col-default" class="col-panel">
+      <div class="col-head">
+        <div><h2>Mặc định</h2><span id="default-sub" class="col-sub"></span></div>
+      </div>
+      <div id="list-default" class="book-list"></div>
+    </div>
+    <div id="col-trial" class="col-panel mob-hidden">
+      <div class="col-head">
+        <div><h2>Thử nghiệm</h2><span id="trial-sub" class="col-sub"></span></div>
+      </div>
+      <div id="list-trial" class="book-list"></div>
+    </div>
+  </section>
+</main>
+
+<dialog id="admin-detail" aria-labelledby="adm-book-title"></dialog>
+<div id="admin-status" role="status" hidden></div>
+<footer>IT4613 · Nhóm 8 · Khu vực thực nghiệm chỉ đọc phản hồi, không thay đổi lịch sử độc giả</footer>
+</body>
+</html>

@@ -3,27 +3,51 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Tủ Sách Gợi Ý</title>
-<meta name="description" content="Demo giao diện app gợi ý sách: 3 luồng gợi ý sau khi đăng nhập.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Literata:opsz,wght@7..72,500;7..72,700&family=JetBrains+Mono:wght@400;600&display=swap">
-<link rel="stylesheet" href="css/styles.css">
+<title>Tủ Sách Gợi Ý · Nhóm 8</title>
+<link rel="stylesheet" href="css/library.css">
+<link rel="icon" href="data:,">
+<script defer src="js/library.js"></script>
 </head>
 <body>
-<header class="top">
-  <div class="wrap">
-    <div class="brand"><span class="brand-mark" aria-hidden="true"><i style="height:22px;background:var(--l1)"></i><i style="height:17px;background:var(--l2)"></i><i style="height:20px;background:var(--l3)"></i></span>Tủ Sách Gợi Ý</div>
-    <nav class="nav" aria-label="Trang" id="nav" hidden>
-      <a href="#home" data-nav="home">Trang chủ</a>
-      <a href="#search" data-nav="search">Tìm kiếm</a>
-      <a id="wf-link" href="workflow/" target="_blank" rel="noopener">Agent Workflow</a>
-    </nav>
-    <div class="who" id="who"></div>
-  </div>
-</header>
-<main class="wrap" id="view"></main>
-<div class="drawer" id="drawer" hidden></div>
-<script src="js/app.js"></script>
+<header><div class="bar">
+  <a class="brand" href="/"><svg viewBox="0 0 38 36" width="38" aria-hidden="true">
+  <path d="M1 4Q10 3 17 9V33Q11 28 1 28Z" fill="#165448"/>
+  <path d="M37 4Q28 3 21 9V33Q27 28 37 28Z" fill="#bc592e"/>
+  <path d="M5 10L13 13M5 15L13 18M33 10L25 13M33 15L25 18" stroke="#fff9e8" stroke-width="1.6"/></svg>Tủ Sách Gợi Ý</a>
+  <nav id="nav" hidden><button id="home" type="button">Dành cho bạn</button><button id="history" type="button">Đã đánh giá</button></nav>
+  <button id="switch" type="button" hidden></button>
+</div></header>
+<main>
+<section id="welcome" hidden>
+<div class="intro"><small>THƯ VIỆN CÁ NHÂN</small><h1>Hôm nay bạn <br>muốn đọc gì?</h1>
+<p>Chọn một hồ sơ để xem gợi ý ngay, hoặc tạo tủ sách riêng từ những thể loại bạn thích.</p>
+<div class="shelf" aria-hidden="true"></div></div>
+<div id="choices" class="paper"></div>
+<form id="create" class="paper" hidden>
+<button type="button" id="back" class="link">← Chọn hồ sơ</button>
+<h2>Tạo tủ sách của bạn</h2>
+<label for="name">Tên hiển thị</label>
+<input id="name" required minlength="2" maxlength="40" placeholder="Tên của bạn" autocomplete="off">
+<p>Chọn 3 đến 5 thể loại yêu thích <b id="count"></b></p>
+<div class="chips" id="genres"></div>
+<button type="submit" class="primary" disabled>Tạo hồ sơ và xem gợi ý →</button>
+</form>
+</section>
+<section id="reader" hidden>
+<div id="discover">
+<div class="banner"><div><small id="eyebrow"></small><h1 id="greeting"></h1><p id="reason"></p></div>
+<div class="tools">
+<form id="search"><input id="q" aria-label="Tìm sách" maxlength="160" placeholder="Tên sách, tác giả, thể loại…"><button type="submit" class="primary">Tìm sách</button></form>
+<div class="chips" id="examples"><button type="button">Trinh thám dưới 300 trang</button><button type="button">Giả tưởng</button><button type="button">Harry Potter</button></div>
+</div></div>
+</div>
+<div class="heading"><h2 id="title"></h2><button id="clear" type="button" hidden>× Xóa bộ lọc</button></div>
+<div id="filters" class="chips"></div>
+<div id="grid"></div>
+</section>
+<div id="status" role="status" hidden></div>
+</main>
+<dialog id="detail" aria-labelledby="booktitle"></dialog>
+<footer>IT4613 &nbsp; / &nbsp; Nhóm 8 &nbsp; · &nbsp; Goodbooks-10k &nbsp; · &nbsp; Bìa minh họa do ứng dụng tạo</footer>
 </body>
 </html>

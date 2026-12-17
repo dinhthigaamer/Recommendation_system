@@ -1,3 +1,7 @@
+# Phiên bản v3
+
+Giao diện v3 dùng `index.html`, `js/library.js` và `css/library.css`. Chạy qua FastAPI theo README gốc. Phần dưới mô tả trang đối chứng /compare.html cho 5 tài khoản mẫu.
+
 # Tủ Sách Gợi Ý: demo giao diện
 
 Bản demo của app gợi ý sách, giúp cả nhóm hình dung app sẽ chạy thế nào. Sau khi đăng nhập, trang chủ hiện 3 luồng gợi ý đặt cạnh nhau. Mỗi luồng cho thấy đầu vào, các bước đã chạy và sách trả về.

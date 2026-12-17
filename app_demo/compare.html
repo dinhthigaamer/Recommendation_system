@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Đối chứng 5 độc giả mẫu · Tủ Sách Gợi Ý</title>
+<meta name="description" content="Màn hình đối chứng chỉ đọc cho 5 độc giả mẫu và Agent Workflow.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Literata:opsz,wght@7..72,500;7..72,700&family=JetBrains+Mono:wght@400;600&display=swap">
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <div class="brand"><span class="brand-mark" aria-hidden="true"><i style="height:22px;background:var(--l1)"></i><i style="height:17px;background:var(--l2)"></i><i style="height:20px;background:var(--l3)"></i></span>Tủ Sách Gợi Ý · Đối chứng</div>
+    <nav class="nav" aria-label="Trang" id="nav" hidden>
+      <a href="#home" data-nav="home">Trang chủ</a>
+      <a href="#search" data-nav="search">Tìm kiếm</a>
+      <a id="wf-link" href="workflow/" target="_blank" rel="noopener">Agent Workflow</a>
+    </nav>
+    <div class="who" id="who"></div>
+  </div>
+</header>
+<aside class="wrap" style="padding:15px 0">
+  <a href="/admin/">← Về khu vực thực nghiệm</a> · <a href="/">Trang độc giả ↗</a> · Khu vực đối chứng chỉ đọc cho 5 độc giả mẫu. Ba tab ML (WeightedHybrid, StackingHybrid, XGBoost) lọc từ Top-30 tính sẵn cho 5 hồ sơ mẫu; RRF (B5t) gộp hạng riêng.
+</aside>
+<main class="wrap" id="view"></main>
+<div class="drawer" id="drawer" hidden></div>
+<script src="js/app.js"></script>
+</body>
+</html>

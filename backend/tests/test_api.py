@@ -6,6 +6,8 @@ from bookrec.api import create_app
 from bookrec.db import connect
 from tests.conftest import FakeClient
 
+TEST_ADMIN_PW = "test-admin-pw"
+
 
 class Inline:
     """Runs the job at once in the calling thread."""
@@ -31,10 +33,18 @@ def fitted(cluster_db):
     return m
 
 
+def login_admin(client: TestClient, password: str = TEST_ADMIN_PW) -> TestClient:
+    res = client.post("/api/admin/login", json={"password": password})
+    assert res.status_code == 200, res.text
+    return client
+
+
 @pytest.fixture
 def app_client(cluster_db, monkeypatch):
     monkeypatch.setattr(config, "DEMO_USERS", (1, 2))
-    return TestClient(create_app(cluster_db, client=None, models=fitted(cluster_db), executor=Inline()))
+    c = TestClient(create_app(cluster_db, client=None, models=fitted(cluster_db), executor=Inline(),
+                              admin_password=TEST_ADMIN_PW))
+    return login_admin(c)
 
 
 def test_login_then_home_has_three_streams(app_client):
@@ -71,7 +81,8 @@ def test_events_endpoint_pages_reports_done_and_lists_runs(app_client):
 
 def test_duplicate_run_returns_same_id_and_queued(cluster_db):
     ex = Never()
-    c = TestClient(create_app(cluster_db, client=None, models=fitted(cluster_db), executor=ex))
+    c = login_admin(TestClient(create_app(cluster_db, client=None, models=fitted(cluster_db), executor=ex,
+                                          admin_password=TEST_ADMIN_PW)))
     a = c.post("/api/runs", json={"user_id": 1, "stream": "s1"}).json()["run_id"]
     b = c.post("/api/runs", json={"user_id": 1, "stream": "s1"}).json()["run_id"]
     assert a == b and len(ex.jobs) == 1 and c.get(f"/api/runs/{a}").json()["run"]["status"] == "queued"
@@ -91,7 +102,9 @@ def test_feedback_endpoint(app_client):
     app_client.post("/api/login", json={"user_id": 1})
     b = app_client.get("/api/home/1").json()["streams"]["s1"]["payload"]["items"][0]["b"]
     out = app_client.post("/api/feedback", json={"user_id": 1, "book_id": b, "kind": "not_for_me", "reason": "off_taste"}).json()
-    assert b not in [x["b"] for x in out["s1"]["items"]] and out["feedback_version"] == 1
+    assert out == {"ok": True, "feedback_version": 1}
+    s1 = app_client.get("/api/home/1").json()["streams"]["s1"]["payload"]
+    assert b not in [x["b"] for x in s1["items"]]
     assert app_client.post("/api/feedback", json={"user_id": 1, "book_id": b, "kind": "rating"}).status_code == 422
 
 
@@ -101,8 +114,9 @@ def test_feedback_reports_success_when_s3_rerun_fails(app_client, monkeypatch):
     monkeypatch.setattr(rank, "default_pool", lambda *a, **kw: (_ for _ in ()).throw(RuntimeError("boom")))
     r = app_client.post("/api/feedback", json={"user_id": 1, "book_id": b, "kind": "not_for_me", "reason": "off_taste"})
     out = r.json()
-    assert r.status_code == 200 and out["feedback_version"] == 1 and out["s3_rerun_failed"]
-    assert b not in [x["b"] for x in out["s1"]["items"]]
+    assert r.status_code == 200 and out == {"ok": True, "feedback_version": 1}
+    s1 = app_client.get("/api/home/1").json()["streams"]["s1"]["payload"]
+    assert b not in [x["b"] for x in s1["items"]]
 
 
 def test_flag_run_keeps_default_snapshot(app_client):
@@ -113,8 +127,10 @@ def test_flag_run_keeps_default_snapshot(app_client):
 
 
 def test_static_index_and_demo_replay_returns_saved_runs(cluster_db):
-    c = TestClient(create_app(cluster_db, client=FakeClient(), models=fitted(cluster_db), executor=Inline(), demo_replay=True))
+    c = TestClient(create_app(cluster_db, client=FakeClient(), models=fitted(cluster_db), executor=Inline(),
+                              demo_replay=True, admin_password=TEST_ADMIN_PW))
     assert "<title>" in c.get("/").text
+    login_admin(c)
     first = c.post("/api/runs", json={"user_id": 1, "stream": "s3"}).json()["run_id"]
     assert c.post("/api/runs", json={"user_id": 1, "stream": "s3"}).json()["run_id"] == first
     q = c.post("/api/runs", json={"user_id": 1, "stream": "search", "query": "dragon wizard"}).json()["run_id"]
@@ -131,8 +147,9 @@ def test_demo_replay_reveals_saved_events_over_time(cluster_db):
     now = [100.0]
 
     def app():
-        return TestClient(create_app(cluster_db, client=None, models=m, executor=Inline(), demo_replay=True,
-                                     clock=lambda: now[0]))
+        c = TestClient(create_app(cluster_db, client=None, models=m, executor=Inline(), demo_replay=True,
+                                  clock=lambda: now[0], admin_password=TEST_ADMIN_PW))
+        return login_admin(c)
 
     c = app()
     assert c.post("/api/runs", json={"user_id": 1, "stream": "s3"}).json()["run_id"] == rid
@@ -159,7 +176,8 @@ class Later:
 @pytest.mark.parametrize("path, patched", [("/api/runs/{}", "run_detail"), ("/api/runs/{}/events", "events")])
 def test_poll_never_404s_a_run_that_finishes_mid_request(cluster_db, monkeypatch, path, patched):
     ex = Later()
-    c = TestClient(create_app(cluster_db, client=None, models=fitted(cluster_db), executor=ex))
+    c = login_admin(TestClient(create_app(cluster_db, client=None, models=fitted(cluster_db), executor=ex,
+                                          admin_password=TEST_ADMIN_PW)))
     rid = c.post("/api/runs", json={"user_id": 1, "stream": "s3"}).json()["run_id"]
     real = getattr(db, patched)
 
@@ -175,7 +193,8 @@ def test_poll_never_404s_a_run_that_finishes_mid_request(cluster_db, monkeypatch
 
 def test_dedup_is_per_flags(cluster_db):
     ex = Never()
-    c = TestClient(create_app(cluster_db, client=None, models=fitted(cluster_db), executor=ex))
+    c = login_admin(TestClient(create_app(cluster_db, client=None, models=fitted(cluster_db), executor=ex,
+                                          admin_password=TEST_ADMIN_PW)))
 
     def post(flags):
         return c.post("/api/runs", json={"user_id": 1, "stream": "s1", "flags": flags}).json()["run_id"]

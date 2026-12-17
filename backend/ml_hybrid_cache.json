@@ -1,0 +1,5027 @@
+{
+  "mode": "quick",
+  "n_train_users": 2000,
+  "models": {
+    "weighted": {
+      "label": "WeightedHybrid",
+      "subtitle": "Tổ hợp tuyến tính: 0.10·UCF + 0.30·Item-CF + 0.10·MF + 0.50·CBF",
+      "metric": "Top-30 tính sẵn · lọc theo phản hồi",
+      "weights": {
+        "UCF": 0.1,
+        "Item-CF": 0.3,
+        "MF": 0.1,
+        "CBF": 0.5
+      }
+    },
+    "stacking": {
+      "label": "StackingHybrid",
+      "subtitle": "Meta-model Ridge (UCF: 0.152, Item-CF: 0.267, MF: 0.119, CBF: 0.551, intercept: -0.377)",
+      "metric": "Top-30 tính sẵn · lọc theo phản hồi",
+      "weights": {
+        "UCF": 0.1517,
+        "Item-CF": 0.2673,
+        "MF": 0.1186,
+        "CBF": 0.5513,
+        "intercept": -0.3765
+      }
+    },
+    "xgboost": {
+      "label": "XGBoost",
+      "subtitle": "Gradient Boosted Trees (13 đặc trưng: cbf_cosine, genre_affinity, svd_score...)",
+      "metric": "Top-30 tính sẵn · lọc theo phản hồi"
+    }
+  },
+  "users": {
+    "2043": {
+      "weighted": [
+        {
+          "b": 175,
+          "score": 4.6,
+          "components": {
+            "CBF": 4.37,
+            "Item-CF": 5.0,
+            "UCF": 4.75,
+            "MF": 4.4
+          },
+          "reason": "CBF 4.37 · Item-CF 5.00 · UCF 4.75 · MF 4.40 (Fantasy, Young Adult, Mythology)"
+        },
+        {
+          "b": 1828,
+          "score": 4.444,
+          "components": {
+            "CBF": 4.21,
+            "Item-CF": 5.0,
+            "UCF": 3.95,
+            "MF": 4.46
+          },
+          "reason": "CBF 4.21 · Item-CF 5.00 · UCF 3.95 · MF 4.46 (Manga, Fantasy, Graphic Novels)"
+        },
+        {
+          "b": 9457,
+          "score": 4.382,
+          "components": {
+            "CBF": 4.26,
+            "Item-CF": 4.82,
+            "UCF": 3.95,
+            "MF": 4.09
+          },
+          "reason": "CBF 4.26 · Item-CF 4.82 · UCF 3.95 · MF 4.09 (Manga, Romance, Fantasy)"
+        },
+        {
+          "b": 720,
+          "score": 4.374,
+          "components": {
+            "CBF": 4.15,
+            "Item-CF": 5.0,
+            "UCF": 3.95,
+            "MF": 4.02
+          },
+          "reason": "CBF 4.15 · Item-CF 5.00 · UCF 3.95 · MF 4.02 (Manga, Fantasy, Comics)"
+        },
+        {
+          "b": 5502,
+          "score": 4.368,
+          "components": {
+            "CBF": 4.2,
+            "Item-CF": 4.83,
+            "UCF": 3.95,
+            "MF": 4.24
+          },
+          "reason": "CBF 4.20 · Item-CF 4.83 · UCF 3.95 · MF 4.24 (Manga, Fantasy, Romance)"
+        },
+        {
+          "b": 7688,
+          "score": 4.358,
+          "components": {
+            "CBF": 4.06,
+            "Item-CF": 4.95,
+            "UCF": 3.95,
+            "MF": 4.47
+          },
+          "reason": "CBF 4.06 · Item-CF 4.95 · UCF 3.95 · MF 4.47 (Manga, Graphic Novels, Historical Fiction)"
+        },
+        {
+          "b": 9509,
+          "score": 4.324,
+          "components": {
+            "CBF": 4.01,
+            "Item-CF": 5.0,
+            "UCF": 3.95,
+            "MF": 4.22
+          },
+          "reason": "CBF 4.01 · Item-CF 5.00 · UCF 3.95 · MF 4.22 (Realistic Fiction, Middle Grade, Fiction)"
+        },
+        {
+          "b": 4911,
+          "score": 4.323,
+          "components": {
+            "CBF": 4.43,
+            "Item-CF": 3.95,
+            "UCF": 4.67,
+            "MF": 4.58
+          },
+          "reason": "CBF 4.43 · Item-CF 3.95 · UCF 4.67 · MF 4.58 (Fantasy, Young Adult, Mythology)"
+        },
+        {
+          "b": 2195,
+          "score": 4.309,
+          "components": {
+            "CBF": 4.11,
+            "Item-CF": 4.68,
+            "UCF": 4.67,
+            "MF": 3.85
+          },
+          "reason": "CBF 4.11 · Item-CF 4.68 · UCF 4.67 · MF 3.85"
+        },
+        {
+          "b": 9963,
+          "score": 4.285,
+          "components": {
+            "CBF": 3.97,
+            "Item-CF": 5.0,
+            "UCF": 3.95,
+            "MF": 4.07
+          },
+          "reason": "CBF 3.97 · Item-CF 5.00 · UCF 3.95 · MF 4.07 (Fantasy, Fiction, Epic Fantasy)"
+        },
+        {
+          "b": 1321,
+          "score": 4.271,
+          "components": {
+            "CBF": 4.2,
+            "Item-CF": 4.25,
+            "UCF": 3.95,
+            "MF": 4.99
+          },
+          "reason": "CBF 4.20 · Item-CF 4.25 · UCF 3.95 · MF 4.99 (Manga, Fantasy, Comics)"
+        },
+        {
+          "b": 7966,
+          "score": 4.26,
+          "components": {
+            "CBF": 4.32,
+            "Item-CF": 4.25,
+            "UCF": 3.95,
+            "MF": 4.32
+          },
+          "reason": "CBF 4.32 · Item-CF 4.25 · UCF 3.95 · MF 4.32 (Manga, Fantasy, Romance)"
+        },
+        {
+          "b": 428,
+          "score": 4.256,
+          "components": {
+            "CBF": 4.26,
+            "Item-CF": 3.95,
+            "UCF": 4.73,
+            "MF": 4.69
+          },
+          "reason": "CBF 4.26 · Item-CF 3.95 · UCF 4.73 · MF 4.69 (Fantasy, Mythology, Young Adult)"
+        },
+        {
+          "b": 835,
+          "score": 4.239,
+          "components": {
+            "CBF": 4.11,
+            "Item-CF": 4.63,
+            "UCF": 3.95,
+            "MF": 4.0
+          },
+          "reason": "CBF 4.11 · Item-CF 4.63 · UCF 3.95 · MF 4.00"
+        },
+        {
+          "b": 9709,
+          "score": 4.228,
+          "components": {
+            "CBF": 3.95,
+            "Item-CF": 4.7,
+            "UCF": 3.95,
+            "MF": 4.48
+          },
+          "reason": "CBF 3.95 · Item-CF 4.70 · UCF 3.95 · MF 4.48 (Humor, Young Adult, Fiction)"
+        },
+        {
+          "b": 7267,
+          "score": 4.226,
+          "components": {
+            "CBF": 3.93,
+            "Item-CF": 4.79,
+            "UCF": 3.95,
+            "MF": 4.3
+          },
+          "reason": "CBF 3.93 · Item-CF 4.79 · UCF 3.95 · MF 4.30 (Mystery, Fiction, Cozy Mystery)"
+        },
+        {
+          "b": 5328,
+          "score": 4.223,
+          "components": {
+            "CBF": 4.11,
+            "Item-CF": 3.95,
+            "UCF": 4.86,
+            "MF": 5.0
+          },
+          "reason": "CBF 4.11 · Item-CF 3.95 · UCF 4.86 · MF 5.00"
+        },
+        {
+          "b": 2460,
+          "score": 4.221,
+          "components": {
+            "CBF": 4.19,
+            "Item-CF": 4.36,
+            "UCF": 3.95,
+            "MF": 4.26
+          },
+          "reason": "CBF 4.19 · Item-CF 4.36 · UCF 3.95 · MF 4.26 (Manga, Fantasy, Graphic Novels)"
+        },
+        {
+          "b": 684,
+          "score": 4.214,
+          "components": {
+            "CBF": 4.27,
+            "Item-CF": 3.95,
+            "UCF": 4.34,
+            "MF": 4.64
+          },
+          "reason": "CBF 4.27 · Item-CF 3.95 · UCF 4.34 · MF 4.64 (Fantasy, Mythology, Young Adult)"
+        },
+        {
+          "b": 9536,
+          "score": 4.206,
+          "components": {
+            "CBF": 4.25,
+            "Item-CF": 4.25,
+            "UCF": 3.95,
+            "MF": 4.13
+          },
+          "reason": "CBF 4.25 · Item-CF 4.25 · UCF 3.95 · MF 4.13 (Manga, Romance, Fantasy)"
+        },
+        {
+          "b": 1760,
+          "score": 4.205,
+          "components": {
+            "CBF": 4.11,
+            "Item-CF": 3.95,
+            "UCF": 4.66,
+            "MF": 5.0
+          },
+          "reason": "CBF 4.11 · Item-CF 3.95 · UCF 4.66 · MF 5.00 (Fantasy, Young Adult, Fiction)"
+        },
+        {
+          "b": 2851,
+          "score": 4.203,
+          "components": {
+            "CBF": 4.15,
+            "Item-CF": 4.49,
+            "UCF": 3.95,
+            "MF": 3.86
+          },
+          "reason": "CBF 4.15 · Item-CF 4.49 · UCF 3.95 · MF 3.86 (Manga, Romance, Graphic Novels)"
+        },
+        {
+          "b": 422,
+          "score": 4.192,
+          "components": {
+            "CBF": 4.14,
+            "Item-CF": 4.3,
+            "UCF": 4.84,
+            "MF": 3.48
+          },
+          "reason": "CBF 4.14 · Item-CF 4.30 · UCF 4.84 · MF 3.48 (Fantasy, Young Adult, Fiction)"
+        },
+        {
+          "b": 1611,
+          "score": 4.189,
+          "components": {
+            "CBF": 4.05,
+            "Item-CF": 4.31,
+            "UCF": 4.24,
+            "MF": 4.48
+          },
+          "reason": "CBF 4.05 · Item-CF 4.31 · UCF 4.24 · MF 4.48 (Fantasy, Young Adult, Middle Grade)"
+        },
+        {
+          "b": 992,
+          "score": 4.182,
+          "components": {
+            "CBF": 4.0,
+            "Item-CF": 3.95,
+            "UCF": 5.0,
+            "MF": 5.0
+          },
+          "reason": "CBF 4.00 · Item-CF 3.95 · UCF 5.00 · MF 5.00 (Fantasy, Young Adult, Romance)"
+        },
+        {
+          "b": 88,
+          "score": 4.181,
+          "components": {
+            "CBF": 3.99,
+            "Item-CF": 3.95,
+            "UCF": 5.0,
+            "MF": 5.0
+          },
+          "reason": "CBF 3.99 · Item-CF 3.95 · UCF 5.00 · MF 5.00 (Young Adult, Fiction, Contemporary)"
+        },
+        {
+          "b": 5204,
+          "score": 4.181,
+          "components": {
+            "CBF": 3.99,
+            "Item-CF": 3.95,
+            "UCF": 5.0,
+            "MF": 5.0
+          },
+          "reason": "CBF 3.99 · Item-CF 3.95 · UCF 5.00 · MF 5.00 (Comics, Graphic Novels, Horror)"
+        },
+        {
+          "b": 3664,
+          "score": 4.176,
+          "components": {
+            "CBF": 3.96,
+            "Item-CF": 4.44,
+            "UCF": 4.29,
+            "MF": 4.33
+          },
+          "reason": "CBF 3.96 · Item-CF 4.44 · UCF 4.29 · MF 4.33 (Young Adult, Fiction, Adventure)"
+        },
+        {
+          "b": 1352,
+          "score": 4.176,
+          "components": {
+            "CBF": 4.23,
+            "Item-CF": 3.95,
+            "UCF": 4.65,
+            "MF": 4.1
+          },
+          "reason": "CBF 4.23 · Item-CF 3.95 · UCF 4.65 · MF 4.10 (Manga, Fantasy, Graphic Novels)"
+        },
+        {
+          "b": 3809,
+          "score": 4.175,
+          "components": {
+            "CBF": 3.98,
+            "Item-CF": 3.95,
+            "UCF": 5.0,
+            "MF": 5.0
+          },
+          "reason": "CBF 3.98 · Item-CF 3.95 · UCF 5.00 · MF 5.00 (Comics, Graphic Novels, Horror)"
+        }
+      ],
+      "stacking": [
+        {
+          "b": 175,
+          "score": 4.612,
+          "components": {
+            "CBF": 4.37,
+            "Item-CF": 5.0,
+            "UCF": 4.75,
+            "MF": 4.4
+          },
+          "reason": "Ridge(CBF 4.37, Item-CF 5.00, UCF 4.75, MF 4.40) (Fantasy, Young Adult, Mythology)"
+        },
+        {
+          "b": 1828,
+          "score": 4.407,
+          "components": {
+            "CBF": 4.21,
+            "Item-CF": 5.0,
+            "UCF": 3.95,
+            "MF": 4.46
+          },
+          "reason": "Ridge(CBF 4.21, Item-CF 5.00, UCF 3.95, MF 4.46) (Manga, Fantasy, Graphic Novels)"
+        },
+        {
+          "b": 4911,
+          "score": 4.371,
+          "components": {
+            "CBF": 4.43,
+            "Item-CF": 3.95,
+            "UCF": 4.67,
+            "MF": 4.58
+          },
+          "reason": "Ridge(CBF 4.43, Item-CF 3.95, UCF 4.67, MF 4.58) (Fantasy, Young Adult, Mythology)"
+        },
+        {
+          "b": 9457,
+          "score": 4.347,
+          "components": {
+            "CBF": 4.26,
+            "Item-CF": 4.82,
+            "UCF": 3.95,
+            "MF": 4.09
+          },
+          "reason": "Ridge(CBF 4.26, Item-CF 4.82, UCF 3.95, MF 4.09) (Manga, Romance, Fantasy)"
+        },
+        {
+          "b": 5502,
+          "score": 4.332,
+          "components": {
+            "CBF": 4.2,
+            "Item-CF": 4.83,
+            "UCF": 3.95,
+            "MF": 4.24
+          },
+          "reason": "Ridge(CBF 4.20, Item-CF 4.83, UCF 3.95, MF 4.24) (Manga, Fantasy, Romance)"
+        },
+        {
+          "b": 720,
+          "score": 4.325,
+          "components": {
+            "CBF": 4.15,
+            "Item-CF": 5.0,
+            "UCF": 3.95,
+            "MF": 4.02
+          },
+          "reason": "Ridge(CBF 4.15, Item-CF 5.00, UCF 3.95, MF 4.02) (Manga, Fantasy, Comics)"
+        },
+        {
+          "b": 7688,
+          "score": 4.315,
+          "components": {
+            "CBF": 4.06,
+            "Item-CF": 4.95,
+            "UCF": 3.95,
+            "MF": 4.47
+          },
+          "reason": "Ridge(CBF 4.06, Item-CF 4.95, UCF 3.95, MF 4.47) (Manga, Graphic Novels, Historical Fiction)"
+        },
+        {
+          "b": 2195,
+          "score": 4.302,
+          "components": {
+            "CBF": 4.11,
+            "Item-CF": 4.68,
+            "UCF": 4.67,
+            "MF": 3.85
+          },
+          "reason": "Ridge(CBF 4.11, Item-CF 4.68, UCF 4.67, MF 3.85)"
+        },
+        {
+          "b": 428,
+          "score": 4.301,
+          "components": {
+            "CBF": 4.26,
+            "Item-CF": 3.95,
+            "UCF": 4.73,
+            "MF": 4.69
+          },
+          "reason": "Ridge(CBF 4.26, Item-CF 3.95, UCF 4.73, MF 4.69) (Fantasy, Mythology, Young Adult)"
+        },
+        {
+          "b": 9509,
+          "score": 4.272,
+          "components": {
+            "CBF": 4.01,
+            "Item-CF": 5.0,
+            "UCF": 3.95,
+            "MF": 4.22
+          },
+          "reason": "Ridge(CBF 4.01, Item-CF 5.00, UCF 3.95, MF 4.22) (Realistic Fiction, Middle Grade, Fiction)"
+        },
+        {
+          "b": 5328,
+          "score": 4.272,
+          "components": {
+            "CBF": 4.11,
+            "Item-CF": 3.95,
+            "UCF": 4.86,
+            "MF": 5.0
+          },
+          "reason": "Ridge(CBF 4.11, Item-CF 3.95, UCF 4.86, MF 5.00)"
+        },
+        {
+          "b": 1321,
+          "score": 4.268,
+          "components": {
+            "CBF": 4.2,
+            "Item-CF": 4.25,
+            "UCF": 3.95,
+            "MF": 4.99
+          },
+          "reason": "Ridge(CBF 4.20, Item-CF 4.25, UCF 3.95, MF 4.99) (Manga, Fantasy, Comics)"
+        },
+        {
+          "b": 7966,
+          "score": 4.25,
+          "components": {
+            "CBF": 4.32,
+            "Item-CF": 4.25,
+            "UCF": 3.95,
+            "MF": 4.32
+          },
+          "reason": "Ridge(CBF 4.32, Item-CF 4.25, UCF 3.95, MF 4.32) (Manga, Fantasy, Romance)"
+        },
+        {
+          "b": 1760,
+          "score": 4.244,
+          "components": {
+            "CBF": 4.11,
+            "Item-CF": 3.95,
+            "UCF": 4.66,
+            "MF": 5.0
+          },
+          "reason": "Ridge(CBF 4.11, Item-CF 3.95, UCF 4.66, MF 5.00) (Fantasy, Young Adult, Fiction)"
+        },
+        {
+          "b": 684,
+          "score": 4.238,
+          "components": {
+            "CBF": 4.27,
+            "Item-CF": 3.95,
+            "UCF": 4.34,
+            "MF": 4.64
+          },
+          "reason": "Ridge(CBF 4.27, Item-CF 3.95, UCF 4.34, MF 4.64) (Fantasy, Mythology, Young Adult)"
+        },
+        {
+          "b": 992,
+          "score": 4.232,
+          "components": {
+            "CBF": 4.0,
+            "Item-CF": 3.95,
+            "UCF": 5.0,
+            "MF": 5.0
+          },
+          "reason": "Ridge(CBF 4.00, Item-CF 3.95, UCF 5.00, MF 5.00) (Fantasy, Young Adult, Romance)"
+        },
+        {
+          "b": 88,
+          "score": 4.232,
+          "components": {
+            "CBF": 3.99,
+            "Item-CF": 3.95,
+            "UCF": 5.0,
+            "MF": 5.0
+          },
+          "reason": "Ridge(CBF 3.99, Item-CF 3.95, UCF 5.00, MF 5.00) (Young Adult, Fiction, Contemporary)"
+        },
+        {
+          "b": 5204,
+          "score": 4.232,
+          "components": {
+            "CBF": 3.99,
+            "Item-CF": 3.95,
+            "UCF": 5.0,
+            "MF": 5.0
+          },
+          "reason": "Ridge(CBF 3.99, Item-CF 3.95, UCF 5.00, MF 5.00) (Comics, Graphic Novels, Horror)"
+        },
+        {
+          "b": 9963,
+          "score": 4.227,
+          "components": {
+            "CBF": 3.97,
+            "Item-CF": 5.0,
+            "UCF": 3.95,
+            "MF": 4.07
+          },
+          "reason": "Ridge(CBF 3.97, Item-CF 5.00, UCF 3.95, MF 4.07) (Fantasy, Fiction, Epic Fantasy)"
+        },
+        {
+          "b": 3809,
+          "score": 4.225,
+          "components": {
+            "CBF": 3.98,
+            "Item-CF": 3.95,
+            "UCF": 5.0,
+            "MF": 5.0
+          },
+          "reason": "Ridge(CBF 3.98, Item-CF 3.95, UCF 5.00, MF 5.00) (Comics, Graphic Novels, Horror)"
+        },
+        {
+          "b": 1895,
+          "score": 4.217,
+          "components": {
+            "CBF": 3.99,
+            "Item-CF": 3.95,
+            "UCF": 5.0,
+            "MF": 4.9
+          },
+          "reason": "Ridge(CBF 3.99, Item-CF 3.95, UCF 5.00, MF 4.90) (Graphic Novels, Comics, Fantasy)"
+        },
+        {
+          "b": 1993,
+          "score": 4.215,
+          "components": {
+            "CBF": 3.96,
+            "Item-CF": 3.95,
+            "UCF": 5.0,
+            "MF": 5.0
+          },
+          "reason": "Ridge(CBF 3.96, Item-CF 3.95, UCF 5.00, MF 5.00) (Horror, Vampires, Fantasy)"
+        },
+        {
+          "b": 1050,
+          "score": 4.212,
+          "components": {
+            "CBF": 3.99,
+            "Item-CF": 3.95,
+            "UCF": 5.0,
+            "MF": 4.85
+          },
+          "reason": "Ridge(CBF 3.99, Item-CF 3.95, UCF 5.00, MF 4.85) (Young Adult, Dystopia, Science Fiction)"
+        },
+        {
+          "b": 1500,
+          "score": 4.21,
+          "components": {
+            "CBF": 3.97,
+            "Item-CF": 3.95,
+            "UCF": 5.0,
+            "MF": 4.91
+          },
+          "reason": "Ridge(CBF 3.97, Item-CF 3.95, UCF 5.00, MF 4.91)"
+        },
+        {
+          "b": 620,
+          "score": 4.209,
+          "components": {
+            "CBF": 3.96,
+            "Item-CF": 3.95,
+            "UCF": 5.0,
+            "MF": 4.97
+          },
+          "reason": "Ridge(CBF 3.96, Item-CF 3.95, UCF 5.00, MF 4.97) (Fantasy, Fiction, Historical Fiction)"
+        },
+        {
+          "b": 510,
+          "score": 4.209,
+          "components": {
+            "CBF": 3.98,
+            "Item-CF": 3.95,
+            "UCF": 4.9,
+            "MF": 5.0
+          },
+          "reason": "Ridge(CBF 3.98, Item-CF 3.95, UCF 4.90, MF 5.00) (Fantasy, Fiction, Epic Fantasy)"
+        },
+        {
+          "b": 3614,
+          "score": 4.205,
+          "components": {
+            "CBF": 3.95,
+            "Item-CF": 3.95,
+            "UCF": 5.0,
+            "MF": 5.0
+          },
+          "reason": "Ridge(CBF 3.95, Item-CF 3.95, UCF 5.00, MF 5.00) (Fiction, Christian Fiction, Christian)"
+        },
+        {
+          "b": 1128,
+          "score": 4.204,
+          "components": {
+            "CBF": 3.96,
+            "Item-CF": 3.95,
+            "UCF": 5.0,
+            "MF": 4.93
+          },
+          "reason": "Ridge(CBF 3.96, Item-CF 3.95, UCF 5.00, MF 4.93) (Fantasy, Science Fiction, Dragons)"
+        },
+        {
+          "b": 1352,
+          "score": 4.204,
+          "components": {
+            "CBF": 4.23,
+            "Item-CF": 3.95,
+            "UCF": 4.65,
+            "MF": 4.1
+          },
+          "reason": "Ridge(CBF 4.23, Item-CF 3.95, UCF 4.65, MF 4.10) (Manga, Fantasy, Graphic Novels)"
+        },
+        {
+          "b": 422,
+          "score": 4.202,
+          "components": {
+            "CBF": 4.14,
+            "Item-CF": 4.3,
+            "UCF": 4.84,
+            "MF": 3.48
+          },
+          "reason": "Ridge(CBF 4.14, Item-CF 4.30, UCF 4.84, MF 3.48) (Fantasy, Young Adult, Fiction)"
+        }
+      ],
+      "xgboost": [
+        {
+          "b": 9093,
+          "score": 4.703,
+          "features": {
+            "cbf_cosine": 0.203,
+            "genre_affinity": 4.25,
+            "svd_score": 3.94,
+            "author_match": 0
+          },
+          "reason": "TF-IDF 0.203 · thể loại 4.25★ · SVD 3.94 (Graphic Novels, Fantasy, Mythology)"
+        },
+        {
+          "b": 4998,
+          "score": 4.665,
+          "features": {
+            "cbf_cosine": 0.175,
+            "genre_affinity": 4.19,
+            "svd_score": 3.95,
+            "author_match": 3
+          },
+          "reason": "TF-IDF 0.175 · thể loại 4.19★ · SVD 3.95 · cùng tác giả đã đọc (3) (Fantasy, Mythology, Young Adult)"
+        },
+        {
+          "b": 1027,
+          "score": 4.665,
+          "features": {
+            "cbf_cosine": 0.191,
+            "genre_affinity": 4.19,
+            "svd_score": 3.96,
+            "author_match": 3
+          },
+          "reason": "TF-IDF 0.191 · thể loại 4.19★ · SVD 3.96 · cùng tác giả đã đọc (3) (Fantasy, Mythology, Young Adult)"
+        },
+        {
+          "b": 7966,
+          "score": 4.661,
+          "features": {
+            "cbf_cosine": 0.237,
+            "genre_affinity": 4.11,
+            "svd_score": 3.95,
+            "author_match": 3
+          },
+          "reason": "TF-IDF 0.237 · thể loại 4.11★ · SVD 3.95 · cùng tác giả đã đọc (3) (Manga, Fantasy, Romance)"
+        },
+        {
+          "b": 4911,
+          "score": 4.656,
+          "features": {
+            "cbf_cosine": 0.305,
+            "genre_affinity": 4.19,
+            "svd_score": 3.94,
+            "author_match": 3
+          },
+          "reason": "TF-IDF 0.305 · thể loại 4.19★ · SVD 3.94 · cùng tác giả đã đọc (3) (Fantasy, Young Adult, Mythology)"
+        },
+        {
+          "b": 428,
+          "score": 4.655,
+          "features": {
+            "cbf_cosine": 0.2,
+            "genre_affinity": 4.19,
+            "svd_score": 3.96,
+            "author_match": 3
+          },
+          "reason": "TF-IDF 0.200 · thể loại 4.19★ · SVD 3.96 · cùng tác giả đã đọc (3) (Fantasy, Mythology, Young Adult)"
+        },
+        {
+          "b": 3220,
+          "score": 4.655,
+          "features": {
+            "cbf_cosine": 0.262,
+            "genre_affinity": 4.19,
+            "svd_score": 3.94,
+            "author_match": 3
+          },
+          "reason": "TF-IDF 0.262 · thể loại 4.19★ · SVD 3.94 · cùng tác giả đã đọc (3) (Fantasy, Young Adult, Mythology)"
+        },
+        {
+          "b": 5405,
+          "score": 4.655,
+          "features": {
+            "cbf_cosine": 0.184,
+            "genre_affinity": 4.19,
+            "svd_score": 3.95,
+            "author_match": 3
+          },
+          "reason": "TF-IDF 0.184 · thể loại 4.19★ · SVD 3.95 · cùng tác giả đã đọc (3) (Fantasy, Mythology, Percy Jackson)"
+        },
+        {
+          "b": 5502,
+          "score": 4.652,
+          "features": {
+            "cbf_cosine": 0.163,
+            "genre_affinity": 4.07,
+            "svd_score": 3.94,
+            "author_match": 0
+          },
+          "reason": "TF-IDF 0.163 · thể loại 4.07★ · SVD 3.94 (Manga, Fantasy, Romance)"
+        },
+        {
+          "b": 163,
+          "score": 4.65,
+          "features": {
+            "cbf_cosine": 0.176,
+            "genre_affinity": 4.19,
+            "svd_score": 3.94,
+            "author_match": 3
+          },
+          "reason": "TF-IDF 0.176 · thể loại 4.19★ · SVD 3.94 · cùng tác giả đã đọc (3) (Fantasy, Mythology, Young Adult)"
+        },
+        {
+          "b": 2420,
+          "score": 4.65,
+          "features": {
+            "cbf_cosine": 0.25,
+            "genre_affinity": 4.19,
+            "svd_score": 3.93,
+            "author_match": 3
+          },
+          "reason": "TF-IDF 0.250 · thể loại 4.19★ · SVD 3.93 · cùng tác giả đã đọc (3) (Fantasy, Mythology, Young Adult)"
+        },
+        {
+          "b": 294,
+          "score": 4.649,
+          "features": {
+            "cbf_cosine": 0.176,
+            "genre_affinity": 4.19,
+            "svd_score": 3.95,
+            "author_match": 3
+          },
+          "reason": "TF-IDF 0.176 · thể loại 4.19★ · SVD 3.95 · cùng tác giả đã đọc (3) (Fantasy, Mythology, Young Adult)"
+        },
+        {
+          "b": 684,
+          "score": 4.649,
+          "features": {
+            "cbf_cosine": 0.203,
+            "genre_affinity": 4.19,
+            "svd_score": 3.95,
+            "author_match": 3
+          },
+          "reason": "TF-IDF 0.203 · thể loại 4.19★ · SVD 3.95 · cùng tác giả đã đọc (3) (Fantasy, Mythology, Young Adult)"
+        },
+        {
+          "b": 175,
+          "score": 4.647,
+          "features": {
+            "cbf_cosine": 0.27,
+            "genre_affinity": 4.19,
+            "svd_score": 3.97,
+            "author_match": 3
+          },
+          "reason": "TF-IDF 0.270 · thể loại 4.19★ · SVD 3.97 · cùng tác giả đã đọc (3) (Fantasy, Young Adult, Mythology)"
+        },
+        {
+          "b": 9740,
+          "score": 4.647,
+          "features": {
+            "cbf_cosine": 0.234,
+            "genre_affinity": 4.19,
+            "svd_score": 3.95,
+            "author_match": 3
+          },
+          "reason": "TF-IDF 0.234 · thể loại 4.19★ · SVD 3.95 · cùng tác giả đã đọc (3) (Fantasy, Mythology, Percy Jackson)"
+        },
+        {
+          "b": 1510,
+          "score": 4.638,
+          "features": {
+            "cbf_cosine": 0.146,
+            "genre_affinity": 4.14,
+            "svd_score": 3.95,
+            "author_match": 0
+          },
+          "reason": "TF-IDF 0.146 · thể loại 4.14★ · SVD 3.95 (Manga, Fantasy, Graphic Novels)"
+        },
+        {
+          "b": 4415,
+          "score": 4.633,
+          "features": {
+            "cbf_cosine": 0.204,
+            "genre_affinity": 4.14,
+            "svd_score": 3.95,
+            "author_match": 0
+          },
+          "reason": "TF-IDF 0.204 · thể loại 4.14★ · SVD 3.95 (Manga, Fantasy, Graphic Novels)"
+        },
+        {
+          "b": 8599,
+          "score": 4.633,
+          "features": {
+            "cbf_cosine": 0.165,
+            "genre_affinity": 4.14,
+            "svd_score": 3.95,
+            "author_match": 1
+          },
+          "reason": "TF-IDF 0.165 · thể loại 4.14★ · SVD 3.95 · cùng tác giả đã đọc (1) (Manga, Vampires, Romance)"
+        },
+        {
+          "b": 9457,
+          "score": 4.628,
+          "features": {
+            "cbf_cosine": 0.202,
+            "genre_affinity": 4.11,
+            "svd_score": 3.94,
+            "author_match": 3
+          },
+          "reason": "TF-IDF 0.202 · thể loại 4.11★ · SVD 3.94 · cùng tác giả đã đọc (3) (Manga, Romance, Fantasy)"
+        },
+        {
+          "b": 2537,
+          "score": 4.621,
+          "features": {
+            "cbf_cosine": 0.146,
+            "genre_affinity": 4.11,
+            "svd_score": 3.95,
+            "author_match": 0
+          },
+          "reason": "TF-IDF 0.146 · thể loại 4.11★ · SVD 3.95 (Manga, Fantasy, Comics)"
+        },
+        {
+          "b": 1321,
+          "score": 4.616,
+          "features": {
+            "cbf_cosine": 0.165,
+            "genre_affinity": 4.13,
+            "svd_score": 3.96,
+            "author_match": 0
+          },
+          "reason": "TF-IDF 0.165 · thể loại 4.13★ · SVD 3.96 (Manga, Fantasy, Comics)"
+        },
+        {
+          "b": 8487,
+          "score": 4.614,
+          "features": {
+            "cbf_cosine": 0.137,
+            "genre_affinity": 4.19,
+            "svd_score": 3.95,
+            "author_match": 3
+          },
+          "reason": "TF-IDF 0.137 · thể loại 4.19★ · SVD 3.95 · cùng tác giả đã đọc (3) (Fantasy, Mythology, Young Adult)"
+        },
+        {
+          "b": 9806,
+          "score": 4.611,
+          "features": {
+            "cbf_cosine": 0.128,
+            "genre_affinity": 4.12,
+            "svd_score": 3.95,
+            "author_match": 0
+          },
+          "reason": "TF-IDF 0.128 · thể loại 4.12★ · SVD 3.95 (Manga, Fantasy, Comics)"
+        },
+        {
+          "b": 8270,
+          "score": 4.607,
+          "features": {
+            "cbf_cosine": 0.237,
+            "genre_affinity": 4.19,
+            "svd_score": 3.94,
+            "author_match": 3
+          },
+          "reason": "TF-IDF 0.237 · thể loại 4.19★ · SVD 3.94 · cùng tác giả đã đọc (3) (Fantasy, Mythology, Percy Jackson)"
+        },
+        {
+          "b": 9536,
+          "score": 4.603,
+          "features": {
+            "cbf_cosine": 0.193,
+            "genre_affinity": 4.11,
+            "svd_score": 3.95,
+            "author_match": 3
+          },
+          "reason": "TF-IDF 0.193 · thể loại 4.11★ · SVD 3.95 · cùng tác giả đã đọc (3) (Manga, Romance, Fantasy)"
+        },
+        {
+          "b": 6651,
+          "score": 4.603,
+          "features": {
+            "cbf_cosine": 0.193,
+            "genre_affinity": 4.14,
+            "svd_score": 3.95,
+            "author_match": 0
+          },
+          "reason": "TF-IDF 0.193 · thể loại 4.14★ · SVD 3.95 (Manga, Fantasy, Graphic Novels)"
+        },
+        {
+          "b": 9798,
+          "score": 4.599,
+          "features": {
+            "cbf_cosine": 0.149,
+            "genre_affinity": 4.11,
+            "svd_score": 3.95,
+            "author_match": 0
+          },
+          "reason": "TF-IDF 0.149 · thể loại 4.11★ · SVD 3.95 (Manga, Fantasy, Graphic Novels)"
+        },
+        {
+          "b": 810,
+          "score": 4.598,
+          "features": {
+            "cbf_cosine": 0.125,
+            "genre_affinity": 4.13,
+            "svd_score": 3.95,
+            "author_match": 0
+          },
+          "reason": "TF-IDF 0.125 · thể loại 4.13★ · SVD 3.95 (Manga, Romance, Graphic Novels)"
+        },
+        {
+          "b": 1352,
+          "score": 4.589,
+          "features": {
+            "cbf_cosine": 0.183,
+            "genre_affinity": 3.95,
+            "svd_score": 3.96,
+            "author_match": 0
+          },
+          "reason": "TF-IDF 0.183 · thể loại 3.95★ · SVD 3.96 (Manga, Fantasy, Graphic Novels)"
+        },
+        {
+          "b": 7361,
+          "score": 4.589,
+          "features": {
+            "cbf_cosine": 0.144,
+            "genre_affinity": 4.16,
+            "svd_score": 3.94,
+            "author_match": 0
+          },
+          "reason": "TF-IDF 0.144 · thể loại 4.16★ · SVD 3.94 (Manga, Vampires, Graphic Novels)"
+        }
+      ]
+    },
+    "1029": {
+      "weighted": [
+        {
+          "b": 8792,
+          "score": 4.201,
+          "components": {
+            "CBF": 4.19,
+            "Item-CF": 4.39,
+            "UCF": 3.83,
+            "MF": 4.05
+          },
+          "reason": "CBF 4.19 · Item-CF 4.39 · UCF 3.83 · MF 4.05 (Classics, Fiction, Russian Literature)"
+        },
+        {
+          "b": 5908,
+          "score": 4.114,
+          "components": {
+            "CBF": 3.71,
+            "Item-CF": 5.0,
+            "UCF": 3.6,
+            "MF": 3.99
+          },
+          "reason": "CBF 3.71 · Item-CF 5.00 · UCF 3.60 · MF 3.99 (Fiction, Classics, Literature)"
+        },
+        {
+          "b": 2257,
+          "score": 4.086,
+          "components": {
+            "CBF": 3.5,
+            "Item-CF": 5.0,
+            "UCF": 4.22,
+            "MF": 4.15
+          },
+          "reason": "CBF 3.50 · Item-CF 5.00 · UCF 4.22 · MF 4.15 (Plays, Classics, Drama)"
+        },
+        {
+          "b": 4202,
+          "score": 4.073,
+          "components": {
+            "CBF": 3.6,
+            "Item-CF": 4.66,
+            "UCF": 4.64,
+            "MF": 4.1
+          },
+          "reason": "CBF 3.60 · Item-CF 4.66 · UCF 4.64 · MF 4.10 (Fiction, Novels, Spanish Literature)"
+        },
+        {
+          "b": 3650,
+          "score": 4.038,
+          "components": {
+            "CBF": 3.67,
+            "Item-CF": 4.38,
+            "UCF": 4.73,
+            "MF": 4.17
+          },
+          "reason": "CBF 3.67 · Item-CF 4.38 · UCF 4.73 · MF 4.17 (Nonfiction, Essays, Humor)"
+        },
+        {
+          "b": 9097,
+          "score": 4.027,
+          "components": {
+            "CBF": 3.63,
+            "Item-CF": 5.0,
+            "UCF": 3.6,
+            "MF": 3.49
+          },
+          "reason": "CBF 3.63 · Item-CF 5.00 · UCF 3.60 · MF 3.49 (Nonfiction, Politics, Environment)"
+        },
+        {
+          "b": 9884,
+          "score": 3.989,
+          "components": {
+            "CBF": 4.06,
+            "Item-CF": 4.0,
+            "UCF": 3.6,
+            "MF": 4.0
+          },
+          "reason": "CBF 4.06 · Item-CF 4.00 · UCF 3.60 · MF 4.00 (Classics, Russia, Fiction)"
+        },
+        {
+          "b": 405,
+          "score": 3.989,
+          "components": {
+            "CBF": 4.06,
+            "Item-CF": 3.6,
+            "UCF": 3.99,
+            "MF": 4.8
+          },
+          "reason": "CBF 4.06 · Item-CF 3.60 · UCF 3.99 · MF 4.80 (Fiction, Classics, Science Fiction)"
+        },
+        {
+          "b": 4336,
+          "score": 3.951,
+          "components": {
+            "CBF": 3.6,
+            "Item-CF": 4.09,
+            "UCF": 5.0,
+            "MF": 4.26
+          },
+          "reason": "CBF 3.60 · Item-CF 4.09 · UCF 5.00 · MF 4.26 (Fiction, Short Stories, Classics)"
+        },
+        {
+          "b": 4106,
+          "score": 3.937,
+          "components": {
+            "CBF": 4.2,
+            "Item-CF": 3.6,
+            "UCF": 3.64,
+            "MF": 3.93
+          },
+          "reason": "CBF 4.20 · Item-CF 3.60 · UCF 3.64 · MF 3.93 (Classics, Fiction, Philosophy)"
+        },
+        {
+          "b": 6291,
+          "score": 3.936,
+          "components": {
+            "CBF": 3.57,
+            "Item-CF": 4.45,
+            "UCF": 3.6,
+            "MF": 4.55
+          },
+          "reason": "CBF 3.57 · Item-CF 4.45 · UCF 3.60 · MF 4.55 (Historical Fiction, Art, Fiction)"
+        },
+        {
+          "b": 789,
+          "score": 3.913,
+          "components": {
+            "CBF": 3.69,
+            "Item-CF": 3.6,
+            "UCF": 4.85,
+            "MF": 5.0
+          },
+          "reason": "CBF 3.69 · Item-CF 3.60 · UCF 4.85 · MF 5.00 (Science Fiction, Fiction, Classics)"
+        },
+        {
+          "b": 54,
+          "score": 3.912,
+          "components": {
+            "CBF": 3.86,
+            "Item-CF": 3.6,
+            "UCF": 4.16,
+            "MF": 4.82
+          },
+          "reason": "CBF 3.86 · Item-CF 3.60 · UCF 4.16 · MF 4.82 (Science Fiction, Fiction, Classics)"
+        },
+        {
+          "b": 599,
+          "score": 3.91,
+          "components": {
+            "CBF": 3.79,
+            "Item-CF": 3.6,
+            "UCF": 4.31,
+            "MF": 5.0
+          },
+          "reason": "CBF 3.79 · Item-CF 3.60 · UCF 4.31 · MF 5.00"
+        },
+        {
+          "b": 9454,
+          "score": 3.908,
+          "components": {
+            "CBF": 3.6,
+            "Item-CF": 4.52,
+            "UCF": 3.6,
+            "MF": 3.91
+          },
+          "reason": "CBF 3.60 · Item-CF 4.52 · UCF 3.60 · MF 3.91 (Fiction, Thriller, Historical Fiction)"
+        },
+        {
+          "b": 1561,
+          "score": 3.905,
+          "components": {
+            "CBF": 4.01,
+            "Item-CF": 3.6,
+            "UCF": 3.49,
+            "MF": 4.68
+          },
+          "reason": "CBF 4.01 · Item-CF 3.60 · UCF 3.49 · MF 4.68 (Classics, Fiction, Historical Fiction)"
+        },
+        {
+          "b": 3377,
+          "score": 3.9,
+          "components": {
+            "CBF": 4.12,
+            "Item-CF": 3.6,
+            "UCF": 3.6,
+            "MF": 3.99
+          },
+          "reason": "CBF 4.12 · Item-CF 3.60 · UCF 3.60 · MF 3.99"
+        },
+        {
+          "b": 1337,
+          "score": 3.895,
+          "components": {
+            "CBF": 3.69,
+            "Item-CF": 3.6,
+            "UCF": 4.68,
+            "MF": 5.0
+          },
+          "reason": "CBF 3.69 · Item-CF 3.60 · UCF 4.68 · MF 5.00 (Fantasy, Fiction, Humor)"
+        },
+        {
+          "b": 2982,
+          "score": 3.893,
+          "components": {
+            "CBF": 3.94,
+            "Item-CF": 3.62,
+            "UCF": 4.66,
+            "MF": 3.69
+          },
+          "reason": "CBF 3.94 · Item-CF 3.62 · UCF 4.66 · MF 3.69 (Classics, Poetry, Russia)"
+        },
+        {
+          "b": 5057,
+          "score": 3.887,
+          "components": {
+            "CBF": 3.68,
+            "Item-CF": 3.6,
+            "UCF": 4.68,
+            "MF": 4.97
+          },
+          "reason": "CBF 3.68 · Item-CF 3.60 · UCF 4.68 · MF 4.97 (Fiction, Nature, Environment)"
+        },
+        {
+          "b": 2172,
+          "score": 3.886,
+          "components": {
+            "CBF": 3.97,
+            "Item-CF": 3.6,
+            "UCF": 4.19,
+            "MF": 3.99
+          },
+          "reason": "CBF 3.97 · Item-CF 3.60 · UCF 4.19 · MF 3.99 (Fiction, Short Stories, Science Fiction)"
+        },
+        {
+          "b": 9440,
+          "score": 3.885,
+          "components": {
+            "CBF": 3.56,
+            "Item-CF": 4.53,
+            "UCF": 3.6,
+            "MF": 3.82
+          },
+          "reason": "CBF 3.56 · Item-CF 4.53 · UCF 3.60 · MF 3.82 (Fiction, Thriller, Historical Fiction)"
+        },
+        {
+          "b": 7145,
+          "score": 3.885,
+          "components": {
+            "CBF": 3.69,
+            "Item-CF": 4.0,
+            "UCF": 4.64,
+            "MF": 3.75
+          },
+          "reason": "CBF 3.69 · Item-CF 4.00 · UCF 4.64 · MF 3.75 (Science Fiction, Fiction, Fantasy)"
+        },
+        {
+          "b": 8704,
+          "score": 3.883,
+          "components": {
+            "CBF": 4.11,
+            "Item-CF": 3.6,
+            "UCF": 3.6,
+            "MF": 3.86
+          },
+          "reason": "CBF 4.11 · Item-CF 3.60 · UCF 3.60 · MF 3.86 (Classics, Fiction, Russian Literature)"
+        },
+        {
+          "b": 9561,
+          "score": 3.878,
+          "components": {
+            "CBF": 4.12,
+            "Item-CF": 3.6,
+            "UCF": 3.6,
+            "MF": 3.75
+          },
+          "reason": "CBF 4.12 · Item-CF 3.60 · UCF 3.60 · MF 3.75 (Classics, Short Stories, Russia)"
+        },
+        {
+          "b": 9972,
+          "score": 3.868,
+          "components": {
+            "CBF": 3.99,
+            "Item-CF": 3.6,
+            "UCF": 4.66,
+            "MF": 3.27
+          },
+          "reason": "CBF 3.99 · Item-CF 3.60 · UCF 4.66 · MF 3.27 (Fiction, Short Stories, Science Fiction)"
+        },
+        {
+          "b": 3068,
+          "score": 3.867,
+          "components": {
+            "CBF": 4.11,
+            "Item-CF": 3.6,
+            "UCF": 3.76,
+            "MF": 3.54
+          },
+          "reason": "CBF 4.11 · Item-CF 3.60 · UCF 3.76 · MF 3.54 (Fiction, Science Fiction, Classics)"
+        },
+        {
+          "b": 3321,
+          "score": 3.866,
+          "components": {
+            "CBF": 4.0,
+            "Item-CF": 3.6,
+            "UCF": 3.66,
+            "MF": 4.2
+          },
+          "reason": "CBF 4.00 · Item-CF 3.60 · UCF 3.66 · MF 4.20 (Fiction, Classics, Poetry)"
+        },
+        {
+          "b": 5853,
+          "score": 3.86,
+          "components": {
+            "CBF": 3.55,
+            "Item-CF": 4.45,
+            "UCF": 3.6,
+            "MF": 3.88
+          },
+          "reason": "CBF 3.55 · Item-CF 4.45 · UCF 3.60 · MF 3.88 (Classics, Fiction, Poetry)"
+        },
+        {
+          "b": 374,
+          "score": 3.86,
+          "components": {
+            "CBF": 3.68,
+            "Item-CF": 3.6,
+            "UCF": 4.84,
+            "MF": 4.55
+          },
+          "reason": "CBF 3.68 · Item-CF 3.60 · UCF 4.84 · MF 4.55 (Nonfiction, Science, History)"
+        }
+      ],
+      "stacking": [
+        {
+          "b": 8792,
+          "score": 4.169,
+          "components": {
+            "CBF": 4.19,
+            "Item-CF": 4.39,
+            "UCF": 3.83,
+            "MF": 4.05
+          },
+          "reason": "Ridge(CBF 4.19, Item-CF 4.39, UCF 3.83, MF 4.05) (Classics, Fiction, Russian Literature)"
+        },
+        {
+          "b": 4202,
+          "score": 4.044,
+          "components": {
+            "CBF": 3.6,
+            "Item-CF": 4.66,
+            "UCF": 4.64,
+            "MF": 4.1
+          },
+          "reason": "Ridge(CBF 3.60, Item-CF 4.66, UCF 4.64, MF 4.10) (Fiction, Novels, Spanish Literature)"
+        },
+        {
+          "b": 3650,
+          "score": 4.028,
+          "components": {
+            "CBF": 3.67,
+            "Item-CF": 4.38,
+            "UCF": 4.73,
+            "MF": 4.17
+          },
+          "reason": "Ridge(CBF 3.67, Item-CF 4.38, UCF 4.73, MF 4.17) (Nonfiction, Essays, Humor)"
+        },
+        {
+          "b": 5908,
+          "score": 4.024,
+          "components": {
+            "CBF": 3.71,
+            "Item-CF": 5.0,
+            "UCF": 3.6,
+            "MF": 3.99
+          },
+          "reason": "Ridge(CBF 3.71, Item-CF 5.00, UCF 3.60, MF 3.99) (Fiction, Classics, Literature)"
+        },
+        {
+          "b": 2257,
+          "score": 4.02,
+          "components": {
+            "CBF": 3.5,
+            "Item-CF": 5.0,
+            "UCF": 4.22,
+            "MF": 4.15
+          },
+          "reason": "Ridge(CBF 3.50, Item-CF 5.00, UCF 4.22, MF 4.15) (Plays, Classics, Drama)"
+        },
+        {
+          "b": 405,
+          "score": 3.998,
+          "components": {
+            "CBF": 4.06,
+            "Item-CF": 3.6,
+            "UCF": 3.99,
+            "MF": 4.8
+          },
+          "reason": "Ridge(CBF 4.06, Item-CF 3.60, UCF 3.99, MF 4.80) (Fiction, Classics, Science Fiction)"
+        },
+        {
+          "b": 4336,
+          "score": 3.963,
+          "components": {
+            "CBF": 3.6,
+            "Item-CF": 4.09,
+            "UCF": 5.0,
+            "MF": 4.26
+          },
+          "reason": "Ridge(CBF 3.60, Item-CF 4.09, UCF 5.00, MF 4.26) (Fiction, Short Stories, Classics)"
+        },
+        {
+          "b": 789,
+          "score": 3.951,
+          "components": {
+            "CBF": 3.69,
+            "Item-CF": 3.6,
+            "UCF": 4.85,
+            "MF": 5.0
+          },
+          "reason": "Ridge(CBF 3.69, Item-CF 3.60, UCF 4.85, MF 5.00) (Science Fiction, Fiction, Classics)"
+        },
+        {
+          "b": 9884,
+          "score": 3.95,
+          "components": {
+            "CBF": 4.06,
+            "Item-CF": 4.0,
+            "UCF": 3.6,
+            "MF": 4.0
+          },
+          "reason": "Ridge(CBF 4.06, Item-CF 4.00, UCF 3.60, MF 4.00) (Classics, Russia, Fiction)"
+        },
+        {
+          "b": 599,
+          "score": 3.926,
+          "components": {
+            "CBF": 3.79,
+            "Item-CF": 3.6,
+            "UCF": 4.31,
+            "MF": 5.0
+          },
+          "reason": "Ridge(CBF 3.79, Item-CF 3.60, UCF 4.31, MF 5.00)"
+        },
+        {
+          "b": 1337,
+          "score": 3.925,
+          "components": {
+            "CBF": 3.69,
+            "Item-CF": 3.6,
+            "UCF": 4.68,
+            "MF": 5.0
+          },
+          "reason": "Ridge(CBF 3.69, Item-CF 3.60, UCF 4.68, MF 5.00) (Fantasy, Fiction, Humor)"
+        },
+        {
+          "b": 9097,
+          "score": 3.924,
+          "components": {
+            "CBF": 3.63,
+            "Item-CF": 5.0,
+            "UCF": 3.6,
+            "MF": 3.49
+          },
+          "reason": "Ridge(CBF 3.63, Item-CF 5.00, UCF 3.60, MF 3.49) (Nonfiction, Politics, Environment)"
+        },
+        {
+          "b": 54,
+          "score": 3.92,
+          "components": {
+            "CBF": 3.86,
+            "Item-CF": 3.6,
+            "UCF": 4.16,
+            "MF": 4.82
+          },
+          "reason": "Ridge(CBF 3.86, Item-CF 3.60, UCF 4.16, MF 4.82) (Science Fiction, Fiction, Classics)"
+        },
+        {
+          "b": 4106,
+          "score": 3.919,
+          "components": {
+            "CBF": 4.2,
+            "Item-CF": 3.6,
+            "UCF": 3.64,
+            "MF": 3.93
+          },
+          "reason": "Ridge(CBF 4.20, Item-CF 3.60, UCF 3.64, MF 3.93) (Classics, Fiction, Philosophy)"
+        },
+        {
+          "b": 5057,
+          "score": 3.915,
+          "components": {
+            "CBF": 3.68,
+            "Item-CF": 3.6,
+            "UCF": 4.68,
+            "MF": 4.97
+          },
+          "reason": "Ridge(CBF 3.68, Item-CF 3.60, UCF 4.68, MF 4.97) (Fiction, Nature, Environment)"
+        },
+        {
+          "b": 2982,
+          "score": 3.91,
+          "components": {
+            "CBF": 3.94,
+            "Item-CF": 3.62,
+            "UCF": 4.66,
+            "MF": 3.69
+          },
+          "reason": "Ridge(CBF 3.94, Item-CF 3.62, UCF 4.66, MF 3.69) (Classics, Poetry, Russia)"
+        },
+        {
+          "b": 374,
+          "score": 3.889,
+          "components": {
+            "CBF": 3.68,
+            "Item-CF": 3.6,
+            "UCF": 4.84,
+            "MF": 4.55
+          },
+          "reason": "Ridge(CBF 3.68, Item-CF 3.60, UCF 4.84, MF 4.55) (Nonfiction, Science, History)"
+        },
+        {
+          "b": 2172,
+          "score": 3.886,
+          "components": {
+            "CBF": 3.97,
+            "Item-CF": 3.6,
+            "UCF": 4.19,
+            "MF": 3.99
+          },
+          "reason": "Ridge(CBF 3.97, Item-CF 3.60, UCF 4.19, MF 3.99) (Fiction, Short Stories, Science Fiction)"
+        },
+        {
+          "b": 1561,
+          "score": 3.884,
+          "components": {
+            "CBF": 4.01,
+            "Item-CF": 3.6,
+            "UCF": 3.49,
+            "MF": 4.68
+          },
+          "reason": "Ridge(CBF 4.01, Item-CF 3.60, UCF 3.49, MF 4.68) (Classics, Fiction, Historical Fiction)"
+        },
+        {
+          "b": 359,
+          "score": 3.884,
+          "components": {
+            "CBF": 3.57,
+            "Item-CF": 3.6,
+            "UCF": 4.84,
+            "MF": 5.0
+          },
+          "reason": "Ridge(CBF 3.57, Item-CF 3.60, UCF 4.84, MF 5.00) (Fiction, Historical Fiction, Book Club)"
+        },
+        {
+          "b": 5439,
+          "score": 3.88,
+          "components": {
+            "CBF": 3.75,
+            "Item-CF": 3.6,
+            "UCF": 4.68,
+            "MF": 4.35
+          },
+          "reason": "Ridge(CBF 3.75, Item-CF 3.60, UCF 4.68, MF 4.35) (Nonfiction, Biography, Humor)"
+        },
+        {
+          "b": 9972,
+          "score": 3.88,
+          "components": {
+            "CBF": 3.99,
+            "Item-CF": 3.6,
+            "UCF": 4.66,
+            "MF": 3.27
+          },
+          "reason": "Ridge(CBF 3.99, Item-CF 3.60, UCF 4.66, MF 3.27) (Fiction, Short Stories, Science Fiction)"
+        },
+        {
+          "b": 3377,
+          "score": 3.877,
+          "components": {
+            "CBF": 4.12,
+            "Item-CF": 3.6,
+            "UCF": 3.6,
+            "MF": 3.99
+          },
+          "reason": "Ridge(CBF 4.12, Item-CF 3.60, UCF 3.60, MF 3.99)"
+        },
+        {
+          "b": 7145,
+          "score": 3.876,
+          "components": {
+            "CBF": 3.69,
+            "Item-CF": 4.0,
+            "UCF": 4.64,
+            "MF": 3.75
+          },
+          "reason": "Ridge(CBF 3.69, Item-CF 4.00, UCF 4.64, MF 3.75) (Science Fiction, Fiction, Fantasy)"
+        },
+        {
+          "b": 6291,
+          "score": 3.868,
+          "components": {
+            "CBF": 3.57,
+            "Item-CF": 4.45,
+            "UCF": 3.6,
+            "MF": 4.55
+          },
+          "reason": "Ridge(CBF 3.57, Item-CF 4.45, UCF 3.60, MF 4.55) (Historical Fiction, Art, Fiction)"
+        },
+        {
+          "b": 453,
+          "score": 3.867,
+          "components": {
+            "CBF": 3.6,
+            "Item-CF": 3.6,
+            "UCF": 4.64,
+            "MF": 4.99
+          },
+          "reason": "Ridge(CBF 3.60, Item-CF 3.60, UCF 4.64, MF 4.99) (Historical Fiction, Fiction, Historical)"
+        },
+        {
+          "b": 3505,
+          "score": 3.865,
+          "components": {
+            "CBF": 3.6,
+            "Item-CF": 3.6,
+            "UCF": 5.0,
+            "MF": 4.5
+          },
+          "reason": "Ridge(CBF 3.60, Item-CF 3.60, UCF 5.00, MF 4.50) (Classics, Fiction, Queer)"
+        },
+        {
+          "b": 2645,
+          "score": 3.864,
+          "components": {
+            "CBF": 3.63,
+            "Item-CF": 3.6,
+            "UCF": 4.64,
+            "MF": 4.83
+          },
+          "reason": "Ridge(CBF 3.63, Item-CF 3.60, UCF 4.64, MF 4.83) (Fantasy, Fiction, Epic Fantasy)"
+        },
+        {
+          "b": 1536,
+          "score": 3.863,
+          "components": {
+            "CBF": 3.64,
+            "Item-CF": 3.6,
+            "UCF": 4.64,
+            "MF": 4.78
+          },
+          "reason": "Ridge(CBF 3.64, Item-CF 3.60, UCF 4.64, MF 4.78) (Fantasy, Fiction, Epic Fantasy)"
+        },
+        {
+          "b": 502,
+          "score": 3.861,
+          "components": {
+            "CBF": 3.63,
+            "Item-CF": 3.6,
+            "UCF": 4.48,
+            "MF": 5.0
+          },
+          "reason": "Ridge(CBF 3.63, Item-CF 3.60, UCF 4.48, MF 5.00) (Comics, Graphic Novels, Horror)"
+        }
+      ],
+      "xgboost": [
+        {
+          "b": 54,
+          "score": 4.587,
+          "features": {
+            "cbf_cosine": 0.124,
+            "genre_affinity": 3.94,
+            "svd_score": 3.96,
+            "author_match": 1
+          },
+          "reason": "TF-IDF 0.124 · thể loại 3.94★ · SVD 3.96 · cùng tác giả đã đọc (1) (Science Fiction, Fiction, Classics)"
+        },
+        {
+          "b": 8704,
+          "score": 4.566,
+          "features": {
+            "cbf_cosine": 0.241,
+            "genre_affinity": 3.95,
+            "svd_score": 3.61,
+            "author_match": 2
+          },
+          "reason": "TF-IDF 0.241 · thể loại 3.95★ · SVD 3.61 · cùng tác giả đã đọc (2) (Classics, Fiction, Russian Literature)"
+        },
+        {
+          "b": 8504,
+          "score": 4.543,
+          "features": {
+            "cbf_cosine": 0.192,
+            "genre_affinity": 3.86,
+            "svd_score": 3.6,
+            "author_match": 1
+          },
+          "reason": "TF-IDF 0.192 · thể loại 3.86★ · SVD 3.60 · cùng tác giả đã đọc (1) (Plays, Classics, Russia)"
+        },
+        {
+          "b": 2982,
+          "score": 4.52,
+          "features": {
+            "cbf_cosine": 0.161,
+            "genre_affinity": 3.88,
+            "svd_score": 3.61,
+            "author_match": 0
+          },
+          "reason": "TF-IDF 0.161 · thể loại 3.88★ · SVD 3.61 (Classics, Poetry, Russia)"
+        },
+        {
+          "b": 405,
+          "score": 4.511,
+          "features": {
+            "cbf_cosine": 0.215,
+            "genre_affinity": 3.95,
+            "svd_score": 3.65,
+            "author_match": 3
+          },
+          "reason": "TF-IDF 0.215 · thể loại 3.95★ · SVD 3.65 · cùng tác giả đã đọc (3) (Fiction, Classics, Science Fiction)"
+        },
+        {
+          "b": 9123,
+          "score": 4.511,
+          "features": {
+            "cbf_cosine": 0.216,
+            "genre_affinity": 3.82,
+            "svd_score": 3.61,
+            "author_match": 1
+          },
+          "reason": "TF-IDF 0.216 · thể loại 3.82★ · SVD 3.61 · cùng tác giả đã đọc (1) (Fiction, Classics, Russia)"
+        },
+        {
+          "b": 8792,
+          "score": 4.51,
+          "features": {
+            "cbf_cosine": 0.279,
+            "genre_affinity": 3.95,
+            "svd_score": 3.61,
+            "author_match": 3
+          },
+          "reason": "TF-IDF 0.279 · thể loại 3.95★ · SVD 3.61 · cùng tác giả đã đọc (3) (Classics, Fiction, Russian Literature)"
+        },
+        {
+          "b": 3068,
+          "score": 4.503,
+          "features": {
+            "cbf_cosine": 0.241,
+            "genre_affinity": 3.95,
+            "svd_score": 3.62,
+            "author_match": 3
+          },
+          "reason": "TF-IDF 0.241 · thể loại 3.95★ · SVD 3.62 · cùng tác giả đã đọc (3) (Fiction, Science Fiction, Classics)"
+        },
+        {
+          "b": 751,
+          "score": 4.486,
+          "features": {
+            "cbf_cosine": 0.136,
+            "genre_affinity": 3.94,
+            "svd_score": 3.61,
+            "author_match": 1
+          },
+          "reason": "TF-IDF 0.136 · thể loại 3.94★ · SVD 3.61 · cùng tác giả đã đọc (1) (Science Fiction, Fiction, Humor)"
+        },
+        {
+          "b": 9561,
+          "score": 4.482,
+          "features": {
+            "cbf_cosine": 0.246,
+            "genre_affinity": 3.82,
+            "svd_score": 3.6,
+            "author_match": 0
+          },
+          "reason": "TF-IDF 0.246 · thể loại 3.82★ · SVD 3.60 (Classics, Short Stories, Russia)"
+        },
+        {
+          "b": 1332,
+          "score": 4.465,
+          "features": {
+            "cbf_cosine": 0.124,
+            "genre_affinity": 3.94,
+            "svd_score": 3.62,
+            "author_match": 1
+          },
+          "reason": "TF-IDF 0.124 · thể loại 3.94★ · SVD 3.62 · cùng tác giả đã đọc (1) (Science Fiction, Fiction, Humor)"
+        },
+        {
+          "b": 1561,
+          "score": 4.456,
+          "features": {
+            "cbf_cosine": 0.194,
+            "genre_affinity": 3.74,
+            "svd_score": 3.61,
+            "author_match": 0
+          },
+          "reason": "TF-IDF 0.194 · thể loại 3.74★ · SVD 3.61 (Classics, Fiction, Historical Fiction)"
+        },
+        {
+          "b": 9884,
+          "score": 4.454,
+          "features": {
+            "cbf_cosine": 0.215,
+            "genre_affinity": 3.85,
+            "svd_score": 3.61,
+            "author_match": 0
+          },
+          "reason": "TF-IDF 0.215 · thể loại 3.85★ · SVD 3.61 (Classics, Russia, Fiction)"
+        },
+        {
+          "b": 2172,
+          "score": 4.444,
+          "features": {
+            "cbf_cosine": 0.176,
+            "genre_affinity": 3.82,
+            "svd_score": 3.62,
+            "author_match": 3
+          },
+          "reason": "TF-IDF 0.176 · thể loại 3.82★ · SVD 3.62 · cùng tác giả đã đọc (3) (Fiction, Short Stories, Science Fiction)"
+        },
+        {
+          "b": 4106,
+          "score": 4.443,
+          "features": {
+            "cbf_cosine": 0.282,
+            "genre_affinity": 3.88,
+            "svd_score": 3.6,
+            "author_match": 3
+          },
+          "reason": "TF-IDF 0.282 · thể loại 3.88★ · SVD 3.60 · cùng tác giả đã đọc (3) (Classics, Fiction, Philosophy)"
+        },
+        {
+          "b": 3600,
+          "score": 4.428,
+          "features": {
+            "cbf_cosine": 0.206,
+            "genre_affinity": 3.95,
+            "svd_score": 3.62,
+            "author_match": 3
+          },
+          "reason": "TF-IDF 0.206 · thể loại 3.95★ · SVD 3.62 · cùng tác giả đã đọc (3) (Fiction, Classics, Science Fiction)"
+        },
+        {
+          "b": 1676,
+          "score": 4.427,
+          "features": {
+            "cbf_cosine": 0.221,
+            "genre_affinity": 3.95,
+            "svd_score": 3.59,
+            "author_match": 3
+          },
+          "reason": "TF-IDF 0.221 · thể loại 3.95★ · SVD 3.59 · cùng tác giả đã đọc (3) (Fiction, Science Fiction, Classics)"
+        },
+        {
+          "b": 3202,
+          "score": 4.422,
+          "features": {
+            "cbf_cosine": 0.199,
+            "genre_affinity": 3.95,
+            "svd_score": 3.61,
+            "author_match": 3
+          },
+          "reason": "TF-IDF 0.199 · thể loại 3.95★ · SVD 3.61 · cùng tác giả đã đọc (3) (Fiction, Classics, Humor)"
+        },
+        {
+          "b": 1704,
+          "score": 4.415,
+          "features": {
+            "cbf_cosine": 0.162,
+            "genre_affinity": 3.81,
+            "svd_score": 3.61,
+            "author_match": 3
+          },
+          "reason": "TF-IDF 0.162 · thể loại 3.81★ · SVD 3.61 · cùng tác giả đã đọc (3) (Fiction, Classics, Historical Fiction)"
+        },
+        {
+          "b": 3321,
+          "score": 4.403,
+          "features": {
+            "cbf_cosine": 0.186,
+            "genre_affinity": 3.83,
+            "svd_score": 3.6,
+            "author_match": 3
+          },
+          "reason": "TF-IDF 0.186 · thể loại 3.83★ · SVD 3.60 · cùng tác giả đã đọc (3) (Fiction, Classics, Poetry)"
+        },
+        {
+          "b": 9972,
+          "score": 4.398,
+          "features": {
+            "cbf_cosine": 0.182,
+            "genre_affinity": 3.82,
+            "svd_score": 3.61,
+            "author_match": 3
+          },
+          "reason": "TF-IDF 0.182 · thể loại 3.82★ · SVD 3.61 · cùng tác giả đã đọc (3) (Fiction, Short Stories, Science Fiction)"
+        },
+        {
+          "b": 3377,
+          "score": 4.362,
+          "features": {
+            "cbf_cosine": 0.245,
+            "genre_affinity": 0.0,
+            "svd_score": 3.6,
+            "author_match": 0
+          },
+          "reason": "TF-IDF 0.245 · thể loại 0.00★ · SVD 3.60"
+        },
+        {
+          "b": 4517,
+          "score": 4.361,
+          "features": {
+            "cbf_cosine": 0.175,
+            "genre_affinity": 3.88,
+            "svd_score": 3.62,
+            "author_match": 3
+          },
+          "reason": "TF-IDF 0.175 · thể loại 3.88★ · SVD 3.62 · cùng tác giả đã đọc (3) (Fiction, Classics, Humor)"
+        },
+        {
+          "b": 3358,
+          "score": 4.361,
+          "features": {
+            "cbf_cosine": 0.113,
+            "genre_affinity": 3.94,
+            "svd_score": 3.61,
+            "author_match": 1
+          },
+          "reason": "TF-IDF 0.113 · thể loại 3.94★ · SVD 3.61 · cùng tác giả đã đọc (1) (Science Fiction, Fiction, Humor)"
+        },
+        {
+          "b": 1014,
+          "score": 4.351,
+          "features": {
+            "cbf_cosine": 0.116,
+            "genre_affinity": 3.94,
+            "svd_score": 3.63,
+            "author_match": 1
+          },
+          "reason": "TF-IDF 0.116 · thể loại 3.94★ · SVD 3.63 · cùng tác giả đã đọc (1) (Science Fiction, Fiction, Humor)"
+        },
+        {
+          "b": 7338,
+          "score": 4.322,
+          "features": {
+            "cbf_cosine": 0.137,
+            "genre_affinity": 3.82,
+            "svd_score": 3.61,
+            "author_match": 3
+          },
+          "reason": "TF-IDF 0.137 · thể loại 3.82★ · SVD 3.61 · cùng tác giả đã đọc (3) (Fiction, Short Stories, Humor)"
+        },
+        {
+          "b": 2098,
+          "score": 4.316,
+          "features": {
+            "cbf_cosine": 0.212,
+            "genre_affinity": 0.0,
+            "svd_score": 3.61,
+            "author_match": 3
+          },
+          "reason": "TF-IDF 0.212 · thể loại 0.00★ · SVD 3.61 · cùng tác giả đã đọc (3)"
+        },
+        {
+          "b": 6892,
+          "score": 4.297,
+          "features": {
+            "cbf_cosine": 0.09,
+            "genre_affinity": 3.92,
+            "svd_score": 3.6,
+            "author_match": 0
+          },
+          "reason": "TF-IDF 0.090 · thể loại 3.92★ · SVD 3.60 (Short Stories, Fiction, Science Fiction)"
+        },
+        {
+          "b": 4783,
+          "score": 4.285,
+          "features": {
+            "cbf_cosine": 0.116,
+            "genre_affinity": 3.86,
+            "svd_score": 3.6,
+            "author_match": 0
+          },
+          "reason": "TF-IDF 0.116 · thể loại 3.86★ · SVD 3.60 (Science Fiction, Fiction, Horror)"
+        },
+        {
+          "b": 5783,
+          "score": 4.282,
+          "features": {
+            "cbf_cosine": 0.115,
+            "genre_affinity": 3.82,
+            "svd_score": 3.61,
+            "author_match": 1
+          },
+          "reason": "TF-IDF 0.115 · thể loại 3.82★ · SVD 3.61 · cùng tác giả đã đọc (1) (Fiction, Classics, Science Fiction)"
+        }
+      ]
+    },
+    "496": {
+      "weighted": [
+        {
+          "b": 5042,
+          "score": 4.978,
+          "components": {
+            "CBF": 5.0,
+            "Item-CF": 5.0,
+            "UCF": 4.94,
+            "MF": 4.84
+          },
+          "reason": "CBF 5.00 · Item-CF 5.00 · UCF 4.94 · MF 4.84 (Mystery, Romance, Crime)"
+        },
+        {
+          "b": 7976,
+          "score": 4.969,
+          "components": {
+            "CBF": 5.0,
+            "Item-CF": 5.0,
+            "UCF": 4.88,
+            "MF": 4.81
+          },
+          "reason": "CBF 5.00 · Item-CF 5.00 · UCF 4.88 · MF 4.81 (Mystery, Romance, Crime)"
+        },
+        {
+          "b": 5340,
+          "score": 4.953,
+          "components": {
+            "CBF": 5.0,
+            "Item-CF": 5.0,
+            "UCF": 4.91,
+            "MF": 4.64
+          },
+          "reason": "CBF 5.00 · Item-CF 5.00 · UCF 4.91 · MF 4.64 (Mystery, Romance, Crime)"
+        },
+        {
+          "b": 9676,
+          "score": 4.947,
+          "components": {
+            "CBF": 4.97,
+            "Item-CF": 5.0,
+            "UCF": 5.0,
+            "MF": 4.63
+          },
+          "reason": "CBF 4.97 · Item-CF 5.00 · UCF 5.00 · MF 4.63 (Mystery, Romance, Crime)"
+        },
+        {
+          "b": 8008,
+          "score": 4.94,
+          "components": {
+            "CBF": 4.95,
+            "Item-CF": 5.0,
+            "UCF": 4.91,
+            "MF": 4.76
+          },
+          "reason": "CBF 4.95 · Item-CF 5.00 · UCF 4.91 · MF 4.76 (Mystery, Romance, Crime)"
+        },
+        {
+          "b": 5512,
+          "score": 4.931,
+          "components": {
+            "CBF": 4.95,
+            "Item-CF": 5.0,
+            "UCF": 4.91,
+            "MF": 4.64
+          },
+          "reason": "CBF 4.95 · Item-CF 5.00 · UCF 4.91 · MF 4.64"
+        },
+        {
+          "b": 6129,
+          "score": 4.928,
+          "components": {
+            "CBF": 4.9,
+            "Item-CF": 5.0,
+            "UCF": 5.0,
+            "MF": 4.79
+          },
+          "reason": "CBF 4.90 · Item-CF 5.00 · UCF 5.00 · MF 4.79 (Mystery, Romance, Fiction)"
+        },
+        {
+          "b": 7328,
+          "score": 4.876,
+          "components": {
+            "CBF": 4.96,
+            "Item-CF": 4.78,
+            "UCF": 4.94,
+            "MF": 4.69
+          },
+          "reason": "CBF 4.96 · Item-CF 4.78 · UCF 4.94 · MF 4.69 (Mystery, Romance, Crime)"
+        },
+        {
+          "b": 8102,
+          "score": 4.788,
+          "components": {
+            "CBF": 4.8,
+            "Item-CF": 5.0,
+            "UCF": 4.46,
+            "MF": 4.4
+          },
+          "reason": "CBF 4.80 · Item-CF 5.00 · UCF 4.46 · MF 4.40 (Mystery, Romance, Crime)"
+        },
+        {
+          "b": 9488,
+          "score": 4.756,
+          "components": {
+            "CBF": 4.99,
+            "Item-CF": 4.33,
+            "UCF": 4.99,
+            "MF": 4.64
+          },
+          "reason": "CBF 4.99 · Item-CF 4.33 · UCF 4.99 · MF 4.64 (Mystery, Romance, Crime)"
+        },
+        {
+          "b": 9528,
+          "score": 4.744,
+          "components": {
+            "CBF": 4.96,
+            "Item-CF": 4.34,
+            "UCF": 4.99,
+            "MF": 4.65
+          },
+          "reason": "CBF 4.96 · Item-CF 4.34 · UCF 4.99 · MF 4.65 (Mystery, Romance, Crime)"
+        },
+        {
+          "b": 4006,
+          "score": 4.728,
+          "components": {
+            "CBF": 4.46,
+            "Item-CF": 5.0,
+            "UCF": 5.0,
+            "MF": 4.99
+          },
+          "reason": "CBF 4.46 · Item-CF 5.00 · UCF 5.00 · MF 4.99 (Fantasy, Fiction, Short Stories)"
+        },
+        {
+          "b": 6210,
+          "score": 4.718,
+          "components": {
+            "CBF": 4.56,
+            "Item-CF": 5.0,
+            "UCF": 4.84,
+            "MF": 4.54
+          },
+          "reason": "CBF 4.56 · Item-CF 5.00 · UCF 4.84 · MF 4.54 (Historical Romance, Romance, Historical)"
+        },
+        {
+          "b": 4889,
+          "score": 4.708,
+          "components": {
+            "CBF": 4.46,
+            "Item-CF": 5.0,
+            "UCF": 5.0,
+            "MF": 4.8
+          },
+          "reason": "CBF 4.46 · Item-CF 5.00 · UCF 5.00 · MF 4.80 (Urban Fantasy, Fantasy, Paranormal)"
+        },
+        {
+          "b": 4912,
+          "score": 4.7,
+          "components": {
+            "CBF": 4.47,
+            "Item-CF": 5.0,
+            "UCF": 5.0,
+            "MF": 4.65
+          },
+          "reason": "CBF 4.47 · Item-CF 5.00 · UCF 5.00 · MF 4.65 (Mystery, Thriller, Fiction)"
+        },
+        {
+          "b": 4794,
+          "score": 4.696,
+          "components": {
+            "CBF": 4.48,
+            "Item-CF": 5.0,
+            "UCF": 5.0,
+            "MF": 4.57
+          },
+          "reason": "CBF 4.48 · Item-CF 5.00 · UCF 5.00 · MF 4.57 (Thriller, Mystery, Crime)"
+        },
+        {
+          "b": 6369,
+          "score": 4.694,
+          "components": {
+            "CBF": 4.48,
+            "Item-CF": 5.0,
+            "UCF": 5.0,
+            "MF": 4.51
+          },
+          "reason": "CBF 4.48 · Item-CF 5.00 · UCF 5.00 · MF 4.51 (Fantasy, Science Fiction, Dragons)"
+        },
+        {
+          "b": 5548,
+          "score": 4.693,
+          "components": {
+            "CBF": 4.48,
+            "Item-CF": 5.0,
+            "UCF": 5.0,
+            "MF": 4.54
+          },
+          "reason": "CBF 4.48 · Item-CF 5.00 · UCF 5.00 · MF 4.54 (Thriller, Mystery, Crime)"
+        },
+        {
+          "b": 5886,
+          "score": 4.691,
+          "components": {
+            "CBF": 4.54,
+            "Item-CF": 5.0,
+            "UCF": 4.86,
+            "MF": 4.36
+          },
+          "reason": "CBF 4.54 · Item-CF 5.00 · UCF 4.86 · MF 4.36 (Historical Romance, Romance, Historical)"
+        },
+        {
+          "b": 3183,
+          "score": 4.69,
+          "components": {
+            "CBF": 4.49,
+            "Item-CF": 5.0,
+            "UCF": 4.46,
+            "MF": 5.0
+          },
+          "reason": "CBF 4.49 · Item-CF 5.00 · UCF 4.46 · MF 5.00 (Paranormal Romance, Paranormal, Romance)"
+        },
+        {
+          "b": 9366,
+          "score": 4.689,
+          "components": {
+            "CBF": 4.53,
+            "Item-CF": 5.0,
+            "UCF": 4.69,
+            "MF": 4.55
+          },
+          "reason": "CBF 4.53 · Item-CF 5.00 · UCF 4.69 · MF 4.55 (Historical Romance, Romance, Historical)"
+        },
+        {
+          "b": 8615,
+          "score": 4.682,
+          "components": {
+            "CBF": 4.93,
+            "Item-CF": 4.36,
+            "UCF": 4.89,
+            "MF": 4.2
+          },
+          "reason": "CBF 4.93 · Item-CF 4.36 · UCF 4.89 · MF 4.20 (Mystery, Romance, Crime)"
+        },
+        {
+          "b": 4556,
+          "score": 4.681,
+          "components": {
+            "CBF": 4.51,
+            "Item-CF": 5.0,
+            "UCF": 4.81,
+            "MF": 4.48
+          },
+          "reason": "CBF 4.51 · Item-CF 5.00 · UCF 4.81 · MF 4.48 (Paranormal Romance, Paranormal, Romance)"
+        },
+        {
+          "b": 6826,
+          "score": 4.679,
+          "components": {
+            "CBF": 4.46,
+            "Item-CF": 5.0,
+            "UCF": 5.0,
+            "MF": 4.48
+          },
+          "reason": "CBF 4.46 · Item-CF 5.00 · UCF 5.00 · MF 4.48 (Mystery, Fiction, Crime)"
+        },
+        {
+          "b": 5434,
+          "score": 4.677,
+          "components": {
+            "CBF": 4.43,
+            "Item-CF": 5.0,
+            "UCF": 4.87,
+            "MF": 4.77
+          },
+          "reason": "CBF 4.43 · Item-CF 5.00 · UCF 4.87 · MF 4.77 (Young Adult, Fiction, Chick Lit)"
+        },
+        {
+          "b": 3527,
+          "score": 4.671,
+          "components": {
+            "CBF": 4.51,
+            "Item-CF": 5.0,
+            "UCF": 5.0,
+            "MF": 4.15
+          },
+          "reason": "CBF 4.51 · Item-CF 5.00 · UCF 5.00 · MF 4.15"
+        },
+        {
+          "b": 7101,
+          "score": 4.668,
+          "components": {
+            "CBF": 4.47,
+            "Item-CF": 5.0,
+            "UCF": 4.87,
+            "MF": 4.48
+          },
+          "reason": "CBF 4.47 · Item-CF 5.00 · UCF 4.87 · MF 4.48 (Urban Fantasy, Fantasy, Paranormal)"
+        },
+        {
+          "b": 7867,
+          "score": 4.662,
+          "components": {
+            "CBF": 4.42,
+            "Item-CF": 5.0,
+            "UCF": 5.0,
+            "MF": 4.52
+          },
+          "reason": "CBF 4.42 · Item-CF 5.00 · UCF 5.00 · MF 4.52 (Fiction, Chick Lit, Romance)"
+        },
+        {
+          "b": 8136,
+          "score": 4.662,
+          "components": {
+            "CBF": 4.49,
+            "Item-CF": 5.0,
+            "UCF": 5.0,
+            "MF": 4.15
+          },
+          "reason": "CBF 4.49 · Item-CF 5.00 · UCF 5.00 · MF 4.15 (Historical Fiction, Romance, Fiction)"
+        },
+        {
+          "b": 7312,
+          "score": 4.653,
+          "components": {
+            "CBF": 4.51,
+            "Item-CF": 5.0,
+            "UCF": 4.46,
+            "MF": 4.5
+          },
+          "reason": "CBF 4.51 · Item-CF 5.00 · UCF 4.46 · MF 4.50 (Paranormal, Romance, Paranormal Romance)"
+        }
+      ],
+      "stacking": [
+        {
+          "b": 5042,
+          "score": 5.0,
+          "components": {
+            "CBF": 5.0,
+            "Item-CF": 5.0,
+            "UCF": 4.94,
+            "MF": 4.84
+          },
+          "reason": "Ridge(CBF 5.00, Item-CF 5.00, UCF 4.94, MF 4.84) (Mystery, Romance, Crime)"
+        },
+        {
+          "b": 5340,
+          "score": 5.0,
+          "components": {
+            "CBF": 5.0,
+            "Item-CF": 5.0,
+            "UCF": 4.91,
+            "MF": 4.64
+          },
+          "reason": "Ridge(CBF 5.00, Item-CF 5.00, UCF 4.91, MF 4.64) (Mystery, Romance, Crime)"
+        },
+        {
+          "b": 7976,
+          "score": 5.0,
+          "components": {
+            "CBF": 5.0,
+            "Item-CF": 5.0,
+            "UCF": 4.88,
+            "MF": 4.81
+          },
+          "reason": "Ridge(CBF 5.00, Item-CF 5.00, UCF 4.88, MF 4.81) (Mystery, Romance, Crime)"
+        },
+        {
+          "b": 9676,
+          "score": 5.0,
+          "components": {
+            "CBF": 4.97,
+            "Item-CF": 5.0,
+            "UCF": 5.0,
+            "MF": 4.63
+          },
+          "reason": "Ridge(CBF 4.97, Item-CF 5.00, UCF 5.00, MF 4.63) (Mystery, Romance, Crime)"
+        },
+        {
+          "b": 8008,
+          "score": 4.996,
+          "components": {
+            "CBF": 4.95,
+            "Item-CF": 5.0,
+            "UCF": 4.91,
+            "MF": 4.76
+          },
+          "reason": "Ridge(CBF 4.95, Item-CF 5.00, UCF 4.91, MF 4.76) (Mystery, Romance, Crime)"
+        },
+        {
+          "b": 6129,
+          "score": 4.987,
+          "components": {
+            "CBF": 4.9,
+            "Item-CF": 5.0,
+            "UCF": 5.0,
+            "MF": 4.79
+          },
+          "reason": "Ridge(CBF 4.90, Item-CF 5.00, UCF 5.00, MF 4.79) (Mystery, Romance, Fiction)"
+        },
+        {
+          "b": 5512,
+          "score": 4.985,
+          "components": {
+            "CBF": 4.95,
+            "Item-CF": 5.0,
+            "UCF": 4.91,
+            "MF": 4.64
+          },
+          "reason": "Ridge(CBF 4.95, Item-CF 5.00, UCF 4.91, MF 4.64)"
+        },
+        {
+          "b": 7328,
+          "score": 4.939,
+          "components": {
+            "CBF": 4.96,
+            "Item-CF": 4.78,
+            "UCF": 4.94,
+            "MF": 4.69
+          },
+          "reason": "Ridge(CBF 4.96, Item-CF 4.78, UCF 4.94, MF 4.69) (Mystery, Romance, Crime)"
+        },
+        {
+          "b": 9488,
+          "score": 4.838,
+          "components": {
+            "CBF": 4.99,
+            "Item-CF": 4.33,
+            "UCF": 4.99,
+            "MF": 4.64
+          },
+          "reason": "Ridge(CBF 4.99, Item-CF 4.33, UCF 4.99, MF 4.64) (Mystery, Romance, Crime)"
+        },
+        {
+          "b": 9528,
+          "score": 4.824,
+          "components": {
+            "CBF": 4.96,
+            "Item-CF": 4.34,
+            "UCF": 4.99,
+            "MF": 4.65
+          },
+          "reason": "Ridge(CBF 4.96, Item-CF 4.34, UCF 4.99, MF 4.65) (Mystery, Romance, Crime)"
+        },
+        {
+          "b": 8102,
+          "score": 4.807,
+          "components": {
+            "CBF": 4.8,
+            "Item-CF": 5.0,
+            "UCF": 4.46,
+            "MF": 4.4
+          },
+          "reason": "Ridge(CBF 4.80, Item-CF 5.00, UCF 4.46, MF 4.40) (Mystery, Romance, Crime)"
+        },
+        {
+          "b": 4006,
+          "score": 4.768,
+          "components": {
+            "CBF": 4.46,
+            "Item-CF": 5.0,
+            "UCF": 5.0,
+            "MF": 4.99
+          },
+          "reason": "Ridge(CBF 4.46, Item-CF 5.00, UCF 5.00, MF 4.99) (Fantasy, Fiction, Short Stories)"
+        },
+        {
+          "b": 6210,
+          "score": 4.746,
+          "components": {
+            "CBF": 4.56,
+            "Item-CF": 5.0,
+            "UCF": 4.84,
+            "MF": 4.54
+          },
+          "reason": "Ridge(CBF 4.56, Item-CF 5.00, UCF 4.84, MF 4.54) (Historical Romance, Romance, Historical)"
+        },
+        {
+          "b": 8615,
+          "score": 4.746,
+          "components": {
+            "CBF": 4.93,
+            "Item-CF": 4.36,
+            "UCF": 4.89,
+            "MF": 4.2
+          },
+          "reason": "Ridge(CBF 4.93, Item-CF 4.36, UCF 4.89, MF 4.20) (Mystery, Romance, Crime)"
+        },
+        {
+          "b": 4889,
+          "score": 4.743,
+          "components": {
+            "CBF": 4.46,
+            "Item-CF": 5.0,
+            "UCF": 5.0,
+            "MF": 4.8
+          },
+          "reason": "Ridge(CBF 4.46, Item-CF 5.00, UCF 5.00, MF 4.80) (Urban Fantasy, Fantasy, Paranormal)"
+        },
+        {
+          "b": 4912,
+          "score": 4.734,
+          "components": {
+            "CBF": 4.47,
+            "Item-CF": 5.0,
+            "UCF": 5.0,
+            "MF": 4.65
+          },
+          "reason": "Ridge(CBF 4.47, Item-CF 5.00, UCF 5.00, MF 4.65) (Mystery, Thriller, Fiction)"
+        },
+        {
+          "b": 4794,
+          "score": 4.729,
+          "components": {
+            "CBF": 4.48,
+            "Item-CF": 5.0,
+            "UCF": 5.0,
+            "MF": 4.57
+          },
+          "reason": "Ridge(CBF 4.48, Item-CF 5.00, UCF 5.00, MF 4.57) (Thriller, Mystery, Crime)"
+        },
+        {
+          "b": 5548,
+          "score": 4.726,
+          "components": {
+            "CBF": 4.48,
+            "Item-CF": 5.0,
+            "UCF": 5.0,
+            "MF": 4.54
+          },
+          "reason": "Ridge(CBF 4.48, Item-CF 5.00, UCF 5.00, MF 4.54) (Thriller, Mystery, Crime)"
+        },
+        {
+          "b": 6369,
+          "score": 4.726,
+          "components": {
+            "CBF": 4.48,
+            "Item-CF": 5.0,
+            "UCF": 5.0,
+            "MF": 4.51
+          },
+          "reason": "Ridge(CBF 4.48, Item-CF 5.00, UCF 5.00, MF 4.51) (Fantasy, Science Fiction, Dragons)"
+        },
+        {
+          "b": 5886,
+          "score": 4.716,
+          "components": {
+            "CBF": 4.54,
+            "Item-CF": 5.0,
+            "UCF": 4.86,
+            "MF": 4.36
+          },
+          "reason": "Ridge(CBF 4.54, Item-CF 5.00, UCF 4.86, MF 4.36) (Historical Romance, Romance, Historical)"
+        },
+        {
+          "b": 6826,
+          "score": 4.71,
+          "components": {
+            "CBF": 4.46,
+            "Item-CF": 5.0,
+            "UCF": 5.0,
+            "MF": 4.48
+          },
+          "reason": "Ridge(CBF 4.46, Item-CF 5.00, UCF 5.00, MF 4.48) (Mystery, Fiction, Crime)"
+        },
+        {
+          "b": 9366,
+          "score": 4.708,
+          "components": {
+            "CBF": 4.53,
+            "Item-CF": 5.0,
+            "UCF": 4.69,
+            "MF": 4.55
+          },
+          "reason": "Ridge(CBF 4.53, Item-CF 5.00, UCF 4.69, MF 4.55) (Historical Romance, Romance, Historical)"
+        },
+        {
+          "b": 5434,
+          "score": 4.704,
+          "components": {
+            "CBF": 4.43,
+            "Item-CF": 5.0,
+            "UCF": 4.87,
+            "MF": 4.77
+          },
+          "reason": "Ridge(CBF 4.43, Item-CF 5.00, UCF 4.87, MF 4.77) (Young Adult, Fiction, Chick Lit)"
+        },
+        {
+          "b": 3183,
+          "score": 4.704,
+          "components": {
+            "CBF": 4.49,
+            "Item-CF": 5.0,
+            "UCF": 4.46,
+            "MF": 5.0
+          },
+          "reason": "Ridge(CBF 4.49, Item-CF 5.00, UCF 4.46, MF 5.00) (Paranormal Romance, Paranormal, Romance)"
+        },
+        {
+          "b": 4556,
+          "score": 4.704,
+          "components": {
+            "CBF": 4.51,
+            "Item-CF": 5.0,
+            "UCF": 4.81,
+            "MF": 4.48
+          },
+          "reason": "Ridge(CBF 4.51, Item-CF 5.00, UCF 4.81, MF 4.48) (Paranormal Romance, Paranormal, Romance)"
+        },
+        {
+          "b": 3527,
+          "score": 4.698,
+          "components": {
+            "CBF": 4.51,
+            "Item-CF": 5.0,
+            "UCF": 5.0,
+            "MF": 4.15
+          },
+          "reason": "Ridge(CBF 4.51, Item-CF 5.00, UCF 5.00, MF 4.15)"
+        },
+        {
+          "b": 7101,
+          "score": 4.692,
+          "components": {
+            "CBF": 4.47,
+            "Item-CF": 5.0,
+            "UCF": 4.87,
+            "MF": 4.48
+          },
+          "reason": "Ridge(CBF 4.47, Item-CF 5.00, UCF 4.87, MF 4.48) (Urban Fantasy, Fantasy, Paranormal)"
+        },
+        {
+          "b": 7867,
+          "score": 4.691,
+          "components": {
+            "CBF": 4.42,
+            "Item-CF": 5.0,
+            "UCF": 5.0,
+            "MF": 4.52
+          },
+          "reason": "Ridge(CBF 4.42, Item-CF 5.00, UCF 5.00, MF 4.52) (Fiction, Chick Lit, Romance)"
+        },
+        {
+          "b": 8136,
+          "score": 4.688,
+          "components": {
+            "CBF": 4.49,
+            "Item-CF": 5.0,
+            "UCF": 5.0,
+            "MF": 4.15
+          },
+          "reason": "Ridge(CBF 4.49, Item-CF 5.00, UCF 5.00, MF 4.15) (Historical Fiction, Romance, Fiction)"
+        },
+        {
+          "b": 4048,
+          "score": 4.675,
+          "components": {
+            "CBF": 4.45,
+            "Item-CF": 5.0,
+            "UCF": 4.99,
+            "MF": 4.25
+          },
+          "reason": "Ridge(CBF 4.45, Item-CF 5.00, UCF 4.99, MF 4.25) (Mystery, Fiction, Crime)"
+        }
+      ],
+      "xgboost": [
+        {
+          "b": 3153,
+          "score": 4.816,
+          "features": {
+            "cbf_cosine": 0.063,
+            "genre_affinity": 4.65,
+            "svd_score": 4.46,
+            "author_match": 0
+          },
+          "reason": "TF-IDF 0.063 · thể loại 4.65★ · SVD 4.46 (Historical Romance, Romance, Historical)"
+        },
+        {
+          "b": 6210,
+          "score": 4.809,
+          "features": {
+            "cbf_cosine": 0.063,
+            "genre_affinity": 4.65,
+            "svd_score": 4.46,
+            "author_match": 0
+          },
+          "reason": "TF-IDF 0.063 · thể loại 4.65★ · SVD 4.46 (Historical Romance, Romance, Historical)"
+        },
+        {
+          "b": 4328,
+          "score": 4.803,
+          "features": {
+            "cbf_cosine": 0.063,
+            "genre_affinity": 4.72,
+            "svd_score": 4.46,
+            "author_match": 0
+          },
+          "reason": "TF-IDF 0.063 · thể loại 4.72★ · SVD 4.46 (Romance, Time Travel, Historical Romance)"
+        },
+        {
+          "b": 5609,
+          "score": 4.797,
+          "features": {
+            "cbf_cosine": 0.067,
+            "genre_affinity": 4.64,
+            "svd_score": 4.46,
+            "author_match": 0
+          },
+          "reason": "TF-IDF 0.067 · thể loại 4.64★ · SVD 4.46 (Fantasy, Urban Fantasy, Paranormal)"
+        },
+        {
+          "b": 1619,
+          "score": 4.791,
+          "features": {
+            "cbf_cosine": 0.083,
+            "genre_affinity": 4.58,
+            "svd_score": 4.46,
+            "author_match": 4
+          },
+          "reason": "TF-IDF 0.083 · thể loại 4.58★ · SVD 4.46 · cùng tác giả đã đọc (4) (Fantasy, Romance, Young Adult)"
+        },
+        {
+          "b": 5684,
+          "score": 4.784,
+          "features": {
+            "cbf_cosine": 0.073,
+            "genre_affinity": 4.64,
+            "svd_score": 4.47,
+            "author_match": 0
+          },
+          "reason": "TF-IDF 0.073 · thể loại 4.64★ · SVD 4.47 (Fantasy, Urban Fantasy, Paranormal)"
+        },
+        {
+          "b": 5042,
+          "score": 4.774,
+          "features": {
+            "cbf_cosine": 0.381,
+            "genre_affinity": 4.55,
+            "svd_score": 4.46,
+            "author_match": 22
+          },
+          "reason": "TF-IDF 0.381 · thể loại 4.55★ · SVD 4.46 · cùng tác giả đã đọc (22) (Mystery, Romance, Crime)"
+        },
+        {
+          "b": 2021,
+          "score": 4.772,
+          "features": {
+            "cbf_cosine": 0.081,
+            "genre_affinity": 4.58,
+            "svd_score": 4.47,
+            "author_match": 4
+          },
+          "reason": "TF-IDF 0.081 · thể loại 4.58★ · SVD 4.47 · cùng tác giả đã đọc (4) (Fantasy, Young Adult, Romance)"
+        },
+        {
+          "b": 9488,
+          "score": 4.762,
+          "features": {
+            "cbf_cosine": 0.343,
+            "genre_affinity": 4.55,
+            "svd_score": 4.46,
+            "author_match": 22
+          },
+          "reason": "TF-IDF 0.343 · thể loại 4.55★ · SVD 4.46 · cùng tác giả đã đọc (22) (Mystery, Romance, Crime)"
+        },
+        {
+          "b": 7976,
+          "score": 4.753,
+          "features": {
+            "cbf_cosine": 0.353,
+            "genre_affinity": 4.55,
+            "svd_score": 4.46,
+            "author_match": 22
+          },
+          "reason": "TF-IDF 0.353 · thể loại 4.55★ · SVD 4.46 · cùng tác giả đã đọc (22) (Mystery, Romance, Crime)"
+        },
+        {
+          "b": 8008,
+          "score": 4.753,
+          "features": {
+            "cbf_cosine": 0.316,
+            "genre_affinity": 4.55,
+            "svd_score": 4.46,
+            "author_match": 22
+          },
+          "reason": "TF-IDF 0.316 · thể loại 4.55★ · SVD 4.46 · cùng tác giả đã đọc (22) (Mystery, Romance, Crime)"
+        },
+        {
+          "b": 9528,
+          "score": 4.753,
+          "features": {
+            "cbf_cosine": 0.324,
+            "genre_affinity": 4.55,
+            "svd_score": 4.46,
+            "author_match": 22
+          },
+          "reason": "TF-IDF 0.324 · thể loại 4.55★ · SVD 4.46 · cùng tác giả đã đọc (22) (Mystery, Romance, Crime)"
+        },
+        {
+          "b": 9676,
+          "score": 4.753,
+          "features": {
+            "cbf_cosine": 0.33,
+            "genre_affinity": 4.55,
+            "svd_score": 4.46,
+            "author_match": 22
+          },
+          "reason": "TF-IDF 0.330 · thể loại 4.55★ · SVD 4.46 · cùng tác giả đã đọc (22) (Mystery, Romance, Crime)"
+        },
+        {
+          "b": 5092,
+          "score": 4.749,
+          "features": {
+            "cbf_cosine": 0.064,
+            "genre_affinity": 4.64,
+            "svd_score": 4.47,
+            "author_match": 0
+          },
+          "reason": "TF-IDF 0.064 · thể loại 4.64★ · SVD 4.47 (Fantasy, Urban Fantasy, Paranormal)"
+        },
+        {
+          "b": 6129,
+          "score": 4.748,
+          "features": {
+            "cbf_cosine": 0.285,
+            "genre_affinity": 4.55,
+            "svd_score": 4.46,
+            "author_match": 22
+          },
+          "reason": "TF-IDF 0.285 · thể loại 4.55★ · SVD 4.46 · cùng tác giả đã đọc (22) (Mystery, Romance, Fiction)"
+        },
+        {
+          "b": 6766,
+          "score": 4.745,
+          "features": {
+            "cbf_cosine": 0.055,
+            "genre_affinity": 4.65,
+            "svd_score": 4.47,
+            "author_match": 0
+          },
+          "reason": "TF-IDF 0.055 · thể loại 4.65★ · SVD 4.47 (Historical Romance, Romance, Historical)"
+        },
+        {
+          "b": 7167,
+          "score": 4.745,
+          "features": {
+            "cbf_cosine": 0.055,
+            "genre_affinity": 4.65,
+            "svd_score": 4.47,
+            "author_match": 0
+          },
+          "reason": "TF-IDF 0.055 · thể loại 4.65★ · SVD 4.47 (Historical Romance, Romance, Historical)"
+        },
+        {
+          "b": 3927,
+          "score": 4.744,
+          "features": {
+            "cbf_cosine": 0.051,
+            "genre_affinity": 4.61,
+            "svd_score": 4.47,
+            "author_match": 0
+          },
+          "reason": "TF-IDF 0.051 · thể loại 4.61★ · SVD 4.47 (Paranormal, Romance, Vampires)"
+        },
+        {
+          "b": 9031,
+          "score": 4.744,
+          "features": {
+            "cbf_cosine": 0.049,
+            "genre_affinity": 4.64,
+            "svd_score": 4.46,
+            "author_match": 0
+          },
+          "reason": "TF-IDF 0.049 · thể loại 4.64★ · SVD 4.46 (Historical Romance, Romance, Historical)"
+        },
+        {
+          "b": 3073,
+          "score": 4.739,
+          "features": {
+            "cbf_cosine": 0.062,
+            "genre_affinity": 4.64,
+            "svd_score": 4.46,
+            "author_match": 0
+          },
+          "reason": "TF-IDF 0.062 · thể loại 4.64★ · SVD 4.46 (Fantasy, Young Adult, Romance)"
+        },
+        {
+          "b": 5295,
+          "score": 4.739,
+          "features": {
+            "cbf_cosine": 0.061,
+            "genre_affinity": 4.64,
+            "svd_score": 4.47,
+            "author_match": 0
+          },
+          "reason": "TF-IDF 0.061 · thể loại 4.64★ · SVD 4.47 (Fantasy, Urban Fantasy, Paranormal)"
+        },
+        {
+          "b": 5572,
+          "score": 4.736,
+          "features": {
+            "cbf_cosine": 0.05,
+            "genre_affinity": 4.66,
+            "svd_score": 4.46,
+            "author_match": 0
+          },
+          "reason": "TF-IDF 0.050 · thể loại 4.66★ · SVD 4.46 (Historical Romance, Romance, Historical)"
+        },
+        {
+          "b": 8615,
+          "score": 4.735,
+          "features": {
+            "cbf_cosine": 0.304,
+            "genre_affinity": 4.55,
+            "svd_score": 4.46,
+            "author_match": 22
+          },
+          "reason": "TF-IDF 0.304 · thể loại 4.55★ · SVD 4.46 · cùng tác giả đã đọc (22) (Mystery, Romance, Crime)"
+        },
+        {
+          "b": 3710,
+          "score": 4.735,
+          "features": {
+            "cbf_cosine": 0.053,
+            "genre_affinity": 4.66,
+            "svd_score": 4.46,
+            "author_match": 0
+          },
+          "reason": "TF-IDF 0.053 · thể loại 4.66★ · SVD 4.46 (Historical Romance, Romance, Historical)"
+        },
+        {
+          "b": 3887,
+          "score": 4.735,
+          "features": {
+            "cbf_cosine": 0.058,
+            "genre_affinity": 4.66,
+            "svd_score": 4.46,
+            "author_match": 0
+          },
+          "reason": "TF-IDF 0.058 · thể loại 4.66★ · SVD 4.46 (Historical Romance, Romance, Historical)"
+        },
+        {
+          "b": 3166,
+          "score": 4.733,
+          "features": {
+            "cbf_cosine": 0.05,
+            "genre_affinity": 4.64,
+            "svd_score": 4.46,
+            "author_match": 0
+          },
+          "reason": "TF-IDF 0.050 · thể loại 4.64★ · SVD 4.46 (Fantasy, Urban Fantasy, Paranormal)"
+        },
+        {
+          "b": 3990,
+          "score": 4.733,
+          "features": {
+            "cbf_cosine": 0.048,
+            "genre_affinity": 4.61,
+            "svd_score": 4.47,
+            "author_match": 0
+          },
+          "reason": "TF-IDF 0.048 · thể loại 4.61★ · SVD 4.47 (Urban Fantasy, Vampires, Paranormal)"
+        },
+        {
+          "b": 636,
+          "score": 4.728,
+          "features": {
+            "cbf_cosine": 0.055,
+            "genre_affinity": 4.58,
+            "svd_score": 4.46,
+            "author_match": 0
+          },
+          "reason": "TF-IDF 0.055 · thể loại 4.58★ · SVD 4.46 (Fantasy, Young Adult, Romance)"
+        },
+        {
+          "b": 5340,
+          "score": 4.726,
+          "features": {
+            "cbf_cosine": 0.348,
+            "genre_affinity": 4.55,
+            "svd_score": 4.46,
+            "author_match": 22
+          },
+          "reason": "TF-IDF 0.348 · thể loại 4.55★ · SVD 4.46 · cùng tác giả đã đọc (22) (Mystery, Romance, Crime)"
+        },
+        {
+          "b": 7328,
+          "score": 4.726,
+          "features": {
+            "cbf_cosine": 0.322,
+            "genre_affinity": 4.55,
+            "svd_score": 4.46,
+            "author_match": 22
+          },
+          "reason": "TF-IDF 0.322 · thể loại 4.55★ · SVD 4.46 · cùng tác giả đã đọc (22) (Mystery, Romance, Crime)"
+        }
+      ]
+    },
+    "34590": {
+      "weighted": [
+        {
+          "b": 2902,
+          "score": 4.791,
+          "components": {
+            "CBF": 4.69,
+            "Item-CF": 5.0,
+            "UCF": 5.0,
+            "MF": 4.45
+          },
+          "reason": "CBF 4.69 · Item-CF 5.00 · UCF 5.00 · MF 4.45"
+        },
+        {
+          "b": 7495,
+          "score": 4.757,
+          "components": {
+            "CBF": 4.62,
+            "Item-CF": 5.0,
+            "UCF": 4.72,
+            "MF": 4.73
+          },
+          "reason": "CBF 4.62 · Item-CF 5.00 · UCF 4.72 · MF 4.73 (Fiction, Classics, Africa)"
+        },
+        {
+          "b": 4475,
+          "score": 4.752,
+          "components": {
+            "CBF": 4.61,
+            "Item-CF": 5.0,
+            "UCF": 5.0,
+            "MF": 4.44
+          },
+          "reason": "CBF 4.61 · Item-CF 5.00 · UCF 5.00 · MF 4.44 (Fiction, Classics, Philosophy)"
+        },
+        {
+          "b": 9078,
+          "score": 4.732,
+          "components": {
+            "CBF": 4.65,
+            "Item-CF": 5.0,
+            "UCF": 4.59,
+            "MF": 4.49
+          },
+          "reason": "CBF 4.65 · Item-CF 5.00 · UCF 4.59 · MF 4.49 (Nonfiction, History, Philosophy)"
+        },
+        {
+          "b": 9123,
+          "score": 4.724,
+          "components": {
+            "CBF": 4.58,
+            "Item-CF": 5.0,
+            "UCF": 5.0,
+            "MF": 4.36
+          },
+          "reason": "CBF 4.58 · Item-CF 5.00 · UCF 5.00 · MF 4.36 (Fiction, Classics, Russia)"
+        },
+        {
+          "b": 7778,
+          "score": 4.687,
+          "components": {
+            "CBF": 4.63,
+            "Item-CF": 5.0,
+            "UCF": 4.59,
+            "MF": 4.11
+          },
+          "reason": "CBF 4.63 · Item-CF 5.00 · UCF 4.59 · MF 4.11 (Philosophy, Classics, Nonfiction)"
+        },
+        {
+          "b": 4149,
+          "score": 4.682,
+          "components": {
+            "CBF": 4.57,
+            "Item-CF": 5.0,
+            "UCF": 4.59,
+            "MF": 4.36
+          },
+          "reason": "CBF 4.57 · Item-CF 5.00 · UCF 4.59 · MF 4.36 (Classics, Plays, Drama)"
+        },
+        {
+          "b": 9587,
+          "score": 4.681,
+          "components": {
+            "CBF": 4.59,
+            "Item-CF": 5.0,
+            "UCF": 4.59,
+            "MF": 4.29
+          },
+          "reason": "CBF 4.59 · Item-CF 5.00 · UCF 4.59 · MF 4.29 (Religion, Spirituality, Biography)"
+        },
+        {
+          "b": 185,
+          "score": 4.68,
+          "components": {
+            "CBF": 4.62,
+            "Item-CF": 4.59,
+            "UCF": 4.94,
+            "MF": 5.0
+          },
+          "reason": "CBF 4.62 · Item-CF 4.59 · UCF 4.94 · MF 5.00 (Fantasy, Fiction, Romance)"
+        },
+        {
+          "b": 285,
+          "score": 4.675,
+          "components": {
+            "CBF": 4.61,
+            "Item-CF": 4.59,
+            "UCF": 4.94,
+            "MF": 5.0
+          },
+          "reason": "CBF 4.61 · Item-CF 4.59 · UCF 4.94 · MF 5.00"
+        },
+        {
+          "b": 2967,
+          "score": 4.674,
+          "components": {
+            "CBF": 4.59,
+            "Item-CF": 4.59,
+            "UCF": 5.0,
+            "MF": 5.0
+          },
+          "reason": "CBF 4.59 · Item-CF 4.59 · UCF 5.00 · MF 5.00 (Nonfiction, Middle East, Memoir)"
+        },
+        {
+          "b": 7628,
+          "score": 4.672,
+          "components": {
+            "CBF": 4.58,
+            "Item-CF": 5.0,
+            "UCF": 4.59,
+            "MF": 4.26
+          },
+          "reason": "CBF 4.58 · Item-CF 5.00 · UCF 4.59 · MF 4.26 (Business, Nonfiction, Biography)"
+        },
+        {
+          "b": 359,
+          "score": 4.668,
+          "components": {
+            "CBF": 4.58,
+            "Item-CF": 4.59,
+            "UCF": 5.0,
+            "MF": 5.0
+          },
+          "reason": "CBF 4.58 · Item-CF 4.59 · UCF 5.00 · MF 5.00 (Fiction, Historical Fiction, Book Club)"
+        },
+        {
+          "b": 2015,
+          "score": 4.667,
+          "components": {
+            "CBF": 4.63,
+            "Item-CF": 4.59,
+            "UCF": 5.0,
+            "MF": 4.76
+          },
+          "reason": "CBF 4.63 · Item-CF 4.59 · UCF 5.00 · MF 4.76 (Fiction, Romance, Classics)"
+        },
+        {
+          "b": 231,
+          "score": 4.662,
+          "components": {
+            "CBF": 4.62,
+            "Item-CF": 4.59,
+            "UCF": 5.0,
+            "MF": 4.76
+          },
+          "reason": "CBF 4.62 · Item-CF 4.59 · UCF 5.00 · MF 4.76 (Historical Fiction, Fiction, Book Club)"
+        },
+        {
+          "b": 144,
+          "score": 4.662,
+          "components": {
+            "CBF": 4.61,
+            "Item-CF": 4.59,
+            "UCF": 5.0,
+            "MF": 4.8
+          },
+          "reason": "CBF 4.61 · Item-CF 4.59 · UCF 5.00 · MF 4.80 (Nonfiction, History, Biography)"
+        },
+        {
+          "b": 114,
+          "score": 4.66,
+          "components": {
+            "CBF": 4.6,
+            "Item-CF": 4.59,
+            "UCF": 5.0,
+            "MF": 4.85
+          },
+          "reason": "CBF 4.60 · Item-CF 4.59 · UCF 5.00 · MF 4.85 (Nonfiction, Memoir, Biography)"
+        },
+        {
+          "b": 979,
+          "score": 4.66,
+          "components": {
+            "CBF": 4.62,
+            "Item-CF": 4.59,
+            "UCF": 5.0,
+            "MF": 4.72
+          },
+          "reason": "CBF 4.62 · Item-CF 4.59 · UCF 5.00 · MF 4.72 (Fiction, Mystery, Book Club)"
+        },
+        {
+          "b": 1544,
+          "score": 4.66,
+          "components": {
+            "CBF": 4.6,
+            "Item-CF": 4.59,
+            "UCF": 4.94,
+            "MF": 4.91
+          },
+          "reason": "CBF 4.60 · Item-CF 4.59 · UCF 4.94 · MF 4.91 (Fiction, Africa, South Africa)"
+        },
+        {
+          "b": 757,
+          "score": 4.659,
+          "components": {
+            "CBF": 4.61,
+            "Item-CF": 4.59,
+            "UCF": 5.0,
+            "MF": 4.78
+          },
+          "reason": "CBF 4.61 · Item-CF 4.59 · UCF 5.00 · MF 4.78 (Fiction, Historical Fiction, Westerns)"
+        },
+        {
+          "b": 27,
+          "score": 4.657,
+          "components": {
+            "CBF": 4.58,
+            "Item-CF": 4.59,
+            "UCF": 5.0,
+            "MF": 4.88
+          },
+          "reason": "CBF 4.58 · Item-CF 4.59 · UCF 5.00 · MF 4.88 (Fantasy, Fiction, Young Adult)"
+        },
+        {
+          "b": 265,
+          "score": 4.657,
+          "components": {
+            "CBF": 4.62,
+            "Item-CF": 4.59,
+            "UCF": 5.0,
+            "MF": 4.7
+          },
+          "reason": "CBF 4.62 · Item-CF 4.59 · UCF 5.00 · MF 4.70 (Classics, Fiction, Historical Fiction)"
+        },
+        {
+          "b": 566,
+          "score": 4.654,
+          "components": {
+            "CBF": 4.64,
+            "Item-CF": 4.59,
+            "UCF": 4.59,
+            "MF": 5.0
+          },
+          "reason": "CBF 4.64 · Item-CF 4.59 · UCF 4.59 · MF 5.00 (Romance, Fiction, Contemporary)"
+        },
+        {
+          "b": 236,
+          "score": 4.654,
+          "components": {
+            "CBF": 4.59,
+            "Item-CF": 4.59,
+            "UCF": 5.0,
+            "MF": 4.82
+          },
+          "reason": "CBF 4.59 · Item-CF 4.59 · UCF 5.00 · MF 4.82 (Nonfiction, Memoir, Adventure)"
+        },
+        {
+          "b": 2175,
+          "score": 4.653,
+          "components": {
+            "CBF": 4.6,
+            "Item-CF": 4.59,
+            "UCF": 5.0,
+            "MF": 4.76
+          },
+          "reason": "CBF 4.60 · Item-CF 4.59 · UCF 5.00 · MF 4.76 (History, Biography, Nonfiction)"
+        },
+        {
+          "b": 178,
+          "score": 4.652,
+          "components": {
+            "CBF": 4.61,
+            "Item-CF": 4.59,
+            "UCF": 5.0,
+            "MF": 4.72
+          },
+          "reason": "CBF 4.61 · Item-CF 4.59 · UCF 5.00 · MF 4.72 (Classics, Fiction, Feminism)"
+        },
+        {
+          "b": 408,
+          "score": 4.649,
+          "components": {
+            "CBF": 4.65,
+            "Item-CF": 4.59,
+            "UCF": 4.59,
+            "MF": 4.89
+          },
+          "reason": "CBF 4.65 · Item-CF 4.59 · UCF 4.59 · MF 4.89 (History, Nonfiction, Science)"
+        },
+        {
+          "b": 1595,
+          "score": 4.649,
+          "components": {
+            "CBF": 4.59,
+            "Item-CF": 4.59,
+            "UCF": 5.0,
+            "MF": 4.78
+          },
+          "reason": "CBF 4.59 · Item-CF 4.59 · UCF 5.00 · MF 4.78 (Biography, Nonfiction, History)"
+        },
+        {
+          "b": 40,
+          "score": 4.649,
+          "components": {
+            "CBF": 4.6,
+            "Item-CF": 4.59,
+            "UCF": 5.0,
+            "MF": 4.71
+          },
+          "reason": "CBF 4.60 · Item-CF 4.59 · UCF 5.00 · MF 4.71 (Nonfiction, Memoir, Travel)"
+        },
+        {
+          "b": 663,
+          "score": 4.648,
+          "components": {
+            "CBF": 4.63,
+            "Item-CF": 4.59,
+            "UCF": 4.59,
+            "MF": 5.0
+          },
+          "reason": "CBF 4.63 · Item-CF 4.59 · UCF 4.59 · MF 5.00 (History, Nonfiction, Politics)"
+        }
+      ],
+      "stacking": [
+        {
+          "b": 2902,
+          "score": 4.832,
+          "components": {
+            "CBF": 4.69,
+            "Item-CF": 5.0,
+            "UCF": 5.0,
+            "MF": 4.45
+          },
+          "reason": "Ridge(CBF 4.69, Item-CF 5.00, UCF 5.00, MF 4.45)"
+        },
+        {
+          "b": 4475,
+          "score": 4.789,
+          "components": {
+            "CBF": 4.61,
+            "Item-CF": 5.0,
+            "UCF": 5.0,
+            "MF": 4.44
+          },
+          "reason": "Ridge(CBF 4.61, Item-CF 5.00, UCF 5.00, MF 4.44) (Fiction, Classics, Philosophy)"
+        },
+        {
+          "b": 7495,
+          "score": 4.786,
+          "components": {
+            "CBF": 4.62,
+            "Item-CF": 5.0,
+            "UCF": 4.72,
+            "MF": 4.73
+          },
+          "reason": "Ridge(CBF 4.62, Item-CF 5.00, UCF 4.72, MF 4.73) (Fiction, Classics, Africa)"
+        },
+        {
+          "b": 9123,
+          "score": 4.758,
+          "components": {
+            "CBF": 4.58,
+            "Item-CF": 5.0,
+            "UCF": 5.0,
+            "MF": 4.36
+          },
+          "reason": "Ridge(CBF 4.58, Item-CF 5.00, UCF 5.00, MF 4.36) (Fiction, Classics, Russia)"
+        },
+        {
+          "b": 9078,
+          "score": 4.751,
+          "components": {
+            "CBF": 4.65,
+            "Item-CF": 5.0,
+            "UCF": 4.59,
+            "MF": 4.49
+          },
+          "reason": "Ridge(CBF 4.65, Item-CF 5.00, UCF 4.59, MF 4.49) (Nonfiction, History, Philosophy)"
+        },
+        {
+          "b": 185,
+          "score": 4.739,
+          "components": {
+            "CBF": 4.62,
+            "Item-CF": 4.59,
+            "UCF": 4.94,
+            "MF": 5.0
+          },
+          "reason": "Ridge(CBF 4.62, Item-CF 4.59, UCF 4.94, MF 5.00) (Fantasy, Fiction, Romance)"
+        },
+        {
+          "b": 2967,
+          "score": 4.734,
+          "components": {
+            "CBF": 4.59,
+            "Item-CF": 4.59,
+            "UCF": 5.0,
+            "MF": 5.0
+          },
+          "reason": "Ridge(CBF 4.59, Item-CF 4.59, UCF 5.00, MF 5.00) (Nonfiction, Middle East, Memoir)"
+        },
+        {
+          "b": 285,
+          "score": 4.733,
+          "components": {
+            "CBF": 4.61,
+            "Item-CF": 4.59,
+            "UCF": 4.94,
+            "MF": 5.0
+          },
+          "reason": "Ridge(CBF 4.61, Item-CF 4.59, UCF 4.94, MF 5.00)"
+        },
+        {
+          "b": 359,
+          "score": 4.728,
+          "components": {
+            "CBF": 4.58,
+            "Item-CF": 4.59,
+            "UCF": 5.0,
+            "MF": 5.0
+          },
+          "reason": "Ridge(CBF 4.58, Item-CF 4.59, UCF 5.00, MF 5.00) (Fiction, Historical Fiction, Book Club)"
+        },
+        {
+          "b": 2015,
+          "score": 4.725,
+          "components": {
+            "CBF": 4.63,
+            "Item-CF": 4.59,
+            "UCF": 5.0,
+            "MF": 4.76
+          },
+          "reason": "Ridge(CBF 4.63, Item-CF 4.59, UCF 5.00, MF 4.76) (Fiction, Romance, Classics)"
+        },
+        {
+          "b": 144,
+          "score": 4.719,
+          "components": {
+            "CBF": 4.61,
+            "Item-CF": 4.59,
+            "UCF": 5.0,
+            "MF": 4.8
+          },
+          "reason": "Ridge(CBF 4.61, Item-CF 4.59, UCF 5.00, MF 4.80) (Nonfiction, History, Biography)"
+        },
+        {
+          "b": 231,
+          "score": 4.719,
+          "components": {
+            "CBF": 4.62,
+            "Item-CF": 4.59,
+            "UCF": 5.0,
+            "MF": 4.76
+          },
+          "reason": "Ridge(CBF 4.62, Item-CF 4.59, UCF 5.00, MF 4.76) (Historical Fiction, Fiction, Book Club)"
+        },
+        {
+          "b": 114,
+          "score": 4.718,
+          "components": {
+            "CBF": 4.6,
+            "Item-CF": 4.59,
+            "UCF": 5.0,
+            "MF": 4.85
+          },
+          "reason": "Ridge(CBF 4.60, Item-CF 4.59, UCF 5.00, MF 4.85) (Nonfiction, Memoir, Biography)"
+        },
+        {
+          "b": 979,
+          "score": 4.716,
+          "components": {
+            "CBF": 4.62,
+            "Item-CF": 4.59,
+            "UCF": 5.0,
+            "MF": 4.72
+          },
+          "reason": "Ridge(CBF 4.62, Item-CF 4.59, UCF 5.00, MF 4.72) (Fiction, Mystery, Book Club)"
+        },
+        {
+          "b": 757,
+          "score": 4.716,
+          "components": {
+            "CBF": 4.61,
+            "Item-CF": 4.59,
+            "UCF": 5.0,
+            "MF": 4.78
+          },
+          "reason": "Ridge(CBF 4.61, Item-CF 4.59, UCF 5.00, MF 4.78) (Fiction, Historical Fiction, Westerns)"
+        },
+        {
+          "b": 1544,
+          "score": 4.716,
+          "components": {
+            "CBF": 4.6,
+            "Item-CF": 4.59,
+            "UCF": 4.94,
+            "MF": 4.91
+          },
+          "reason": "Ridge(CBF 4.60, Item-CF 4.59, UCF 4.94, MF 4.91) (Fiction, Africa, South Africa)"
+        },
+        {
+          "b": 27,
+          "score": 4.714,
+          "components": {
+            "CBF": 4.58,
+            "Item-CF": 4.59,
+            "UCF": 5.0,
+            "MF": 4.88
+          },
+          "reason": "Ridge(CBF 4.58, Item-CF 4.59, UCF 5.00, MF 4.88) (Fantasy, Fiction, Young Adult)"
+        },
+        {
+          "b": 265,
+          "score": 4.713,
+          "components": {
+            "CBF": 4.62,
+            "Item-CF": 4.59,
+            "UCF": 5.0,
+            "MF": 4.7
+          },
+          "reason": "Ridge(CBF 4.62, Item-CF 4.59, UCF 5.00, MF 4.70) (Classics, Fiction, Historical Fiction)"
+        },
+        {
+          "b": 236,
+          "score": 4.711,
+          "components": {
+            "CBF": 4.59,
+            "Item-CF": 4.59,
+            "UCF": 5.0,
+            "MF": 4.82
+          },
+          "reason": "Ridge(CBF 4.59, Item-CF 4.59, UCF 5.00, MF 4.82) (Nonfiction, Memoir, Adventure)"
+        },
+        {
+          "b": 2175,
+          "score": 4.709,
+          "components": {
+            "CBF": 4.6,
+            "Item-CF": 4.59,
+            "UCF": 5.0,
+            "MF": 4.76
+          },
+          "reason": "Ridge(CBF 4.60, Item-CF 4.59, UCF 5.00, MF 4.76) (History, Biography, Nonfiction)"
+        },
+        {
+          "b": 178,
+          "score": 4.708,
+          "components": {
+            "CBF": 4.61,
+            "Item-CF": 4.59,
+            "UCF": 5.0,
+            "MF": 4.72
+          },
+          "reason": "Ridge(CBF 4.61, Item-CF 4.59, UCF 5.00, MF 4.72) (Classics, Fiction, Feminism)"
+        },
+        {
+          "b": 1595,
+          "score": 4.705,
+          "components": {
+            "CBF": 4.59,
+            "Item-CF": 4.59,
+            "UCF": 5.0,
+            "MF": 4.78
+          },
+          "reason": "Ridge(CBF 4.59, Item-CF 4.59, UCF 5.00, MF 4.78) (Biography, Nonfiction, History)"
+        },
+        {
+          "b": 40,
+          "score": 4.704,
+          "components": {
+            "CBF": 4.6,
+            "Item-CF": 4.59,
+            "UCF": 5.0,
+            "MF": 4.71
+          },
+          "reason": "Ridge(CBF 4.60, Item-CF 4.59, UCF 5.00, MF 4.71) (Nonfiction, Memoir, Travel)"
+        },
+        {
+          "b": 8362,
+          "score": 4.702,
+          "components": {
+            "CBF": 4.61,
+            "Item-CF": 4.59,
+            "UCF": 5.0,
+            "MF": 4.67
+          },
+          "reason": "Ridge(CBF 4.61, Item-CF 4.59, UCF 5.00, MF 4.67) (Nonfiction, Sociology, Politics)"
+        },
+        {
+          "b": 141,
+          "score": 4.7,
+          "components": {
+            "CBF": 4.61,
+            "Item-CF": 4.59,
+            "UCF": 5.0,
+            "MF": 4.65
+          },
+          "reason": "Ridge(CBF 4.61, Item-CF 4.59, UCF 5.00, MF 4.65)"
+        },
+        {
+          "b": 4749,
+          "score": 4.7,
+          "components": {
+            "CBF": 4.59,
+            "Item-CF": 4.59,
+            "UCF": 4.94,
+            "MF": 4.79
+          },
+          "reason": "Ridge(CBF 4.59, Item-CF 4.59, UCF 4.94, MF 4.79) (History, Nonfiction, World War II)"
+        },
+        {
+          "b": 162,
+          "score": 4.698,
+          "components": {
+            "CBF": 4.6,
+            "Item-CF": 4.59,
+            "UCF": 5.0,
+            "MF": 4.66
+          },
+          "reason": "Ridge(CBF 4.60, Item-CF 4.59, UCF 5.00, MF 4.66) (Classics, Fiction, Philosophy)"
+        },
+        {
+          "b": 7778,
+          "score": 4.698,
+          "components": {
+            "CBF": 4.63,
+            "Item-CF": 5.0,
+            "UCF": 4.59,
+            "MF": 4.11
+          },
+          "reason": "Ridge(CBF 4.63, Item-CF 5.00, UCF 4.59, MF 4.11) (Philosophy, Classics, Nonfiction)"
+        },
+        {
+          "b": 93,
+          "score": 4.697,
+          "components": {
+            "CBF": 4.59,
+            "Item-CF": 4.59,
+            "UCF": 5.0,
+            "MF": 4.69
+          },
+          "reason": "Ridge(CBF 4.59, Item-CF 4.59, UCF 5.00, MF 4.69) (Classics, Fiction, Childrens)"
+        },
+        {
+          "b": 358,
+          "score": 4.696,
+          "components": {
+            "CBF": 4.61,
+            "Item-CF": 4.59,
+            "UCF": 5.0,
+            "MF": 4.6
+          },
+          "reason": "Ridge(CBF 4.61, Item-CF 4.59, UCF 5.00, MF 4.60) (Childrens, Picture Books, Fiction)"
+        }
+      ],
+      "xgboost": [
+        {
+          "b": 4684,
+          "score": 4.804,
+          "features": {
+            "cbf_cosine": 0.099,
+            "genre_affinity": 4.73,
+            "svd_score": 4.59,
+            "author_match": 0
+          },
+          "reason": "TF-IDF 0.099 · thể loại 4.73★ · SVD 4.59 (Economics, Nonfiction, Philosophy)"
+        },
+        {
+          "b": 9732,
+          "score": 4.799,
+          "features": {
+            "cbf_cosine": 0.089,
+            "genre_affinity": 4.67,
+            "svd_score": 4.59,
+            "author_match": 0
+          },
+          "reason": "TF-IDF 0.089 · thể loại 4.67★ · SVD 4.59 (Economics, Nonfiction, Business)"
+        },
+        {
+          "b": 4943,
+          "score": 4.795,
+          "features": {
+            "cbf_cosine": 0.077,
+            "genre_affinity": 4.68,
+            "svd_score": 4.59,
+            "author_match": 0
+          },
+          "reason": "TF-IDF 0.077 · thể loại 4.68★ · SVD 4.59 (Classics, Fiction, Romance)"
+        },
+        {
+          "b": 7086,
+          "score": 4.793,
+          "features": {
+            "cbf_cosine": 0.066,
+            "genre_affinity": 4.7,
+            "svd_score": 4.59,
+            "author_match": 0
+          },
+          "reason": "TF-IDF 0.066 · thể loại 4.70★ · SVD 4.59 (Philosophy, History, Politics)"
+        },
+        {
+          "b": 8560,
+          "score": 4.792,
+          "features": {
+            "cbf_cosine": 0.069,
+            "genre_affinity": 4.66,
+            "svd_score": 4.59,
+            "author_match": 0
+          },
+          "reason": "TF-IDF 0.069 · thể loại 4.66★ · SVD 4.59 (Nonfiction, Science, Spirituality)"
+        },
+        {
+          "b": 408,
+          "score": 4.789,
+          "features": {
+            "cbf_cosine": 0.062,
+            "genre_affinity": 4.64,
+            "svd_score": 4.58,
+            "author_match": 0
+          },
+          "reason": "TF-IDF 0.062 · thể loại 4.64★ · SVD 4.58 (History, Nonfiction, Science)"
+        },
+        {
+          "b": 374,
+          "score": 4.788,
+          "features": {
+            "cbf_cosine": 0.063,
+            "genre_affinity": 4.66,
+            "svd_score": 4.59,
+            "author_match": 0
+          },
+          "reason": "TF-IDF 0.063 · thể loại 4.66★ · SVD 4.59 (Nonfiction, Science, History)"
+        },
+        {
+          "b": 479,
+          "score": 4.786,
+          "features": {
+            "cbf_cosine": 0.064,
+            "genre_affinity": 4.7,
+            "svd_score": 4.59,
+            "author_match": 0
+          },
+          "reason": "TF-IDF 0.064 · thể loại 4.70★ · SVD 4.59 (Philosophy, Classics, Nonfiction)"
+        },
+        {
+          "b": 546,
+          "score": 4.786,
+          "features": {
+            "cbf_cosine": 0.067,
+            "genre_affinity": 4.69,
+            "svd_score": 4.59,
+            "author_match": 0
+          },
+          "reason": "TF-IDF 0.067 · thể loại 4.69★ · SVD 4.59 (Philosophy, Fiction, Classics)"
+        },
+        {
+          "b": 6401,
+          "score": 4.785,
+          "features": {
+            "cbf_cosine": 0.065,
+            "genre_affinity": 4.67,
+            "svd_score": 4.59,
+            "author_match": 0
+          },
+          "reason": "TF-IDF 0.065 · thể loại 4.67★ · SVD 4.59 (Nonfiction, Science, History)"
+        },
+        {
+          "b": 7839,
+          "score": 4.785,
+          "features": {
+            "cbf_cosine": 0.066,
+            "genre_affinity": 4.66,
+            "svd_score": 4.59,
+            "author_match": 0
+          },
+          "reason": "TF-IDF 0.066 · thể loại 4.66★ · SVD 4.59 (Nonfiction, Science, Spirituality)"
+        },
+        {
+          "b": 5376,
+          "score": 4.785,
+          "features": {
+            "cbf_cosine": 0.039,
+            "genre_affinity": 0.0,
+            "svd_score": 4.59,
+            "author_match": 0
+          },
+          "reason": "TF-IDF 0.039 · thể loại 0.00★ · SVD 4.59"
+        },
+        {
+          "b": 6896,
+          "score": 4.785,
+          "features": {
+            "cbf_cosine": 0.048,
+            "genre_affinity": 4.7,
+            "svd_score": 4.59,
+            "author_match": 0
+          },
+          "reason": "TF-IDF 0.048 · thể loại 4.70★ · SVD 4.59 (Philosophy, Classics, Nonfiction)"
+        },
+        {
+          "b": 3069,
+          "score": 4.784,
+          "features": {
+            "cbf_cosine": 0.063,
+            "genre_affinity": 4.69,
+            "svd_score": 4.59,
+            "author_match": 0
+          },
+          "reason": "TF-IDF 0.063 · thể loại 4.69★ · SVD 4.59 (Nonfiction, Economics, Business)"
+        },
+        {
+          "b": 5132,
+          "score": 4.784,
+          "features": {
+            "cbf_cosine": 0.078,
+            "genre_affinity": 4.66,
+            "svd_score": 4.59,
+            "author_match": 1
+          },
+          "reason": "TF-IDF 0.078 · thể loại 4.66★ · SVD 4.59 · cùng tác giả đã đọc (1) (Fiction, Philosophy, Historical Fiction)"
+        },
+        {
+          "b": 4146,
+          "score": 4.784,
+          "features": {
+            "cbf_cosine": 0.065,
+            "genre_affinity": 4.65,
+            "svd_score": 4.59,
+            "author_match": 0
+          },
+          "reason": "TF-IDF 0.065 · thể loại 4.65★ · SVD 4.59 (Historical Fiction, Fiction, Historical)"
+        },
+        {
+          "b": 5255,
+          "score": 4.784,
+          "features": {
+            "cbf_cosine": 0.066,
+            "genre_affinity": 4.65,
+            "svd_score": 4.59,
+            "author_match": 0
+          },
+          "reason": "TF-IDF 0.066 · thể loại 4.65★ · SVD 4.59 (Psychology, Nonfiction, Science)"
+        },
+        {
+          "b": 9554,
+          "score": 4.784,
+          "features": {
+            "cbf_cosine": 0.067,
+            "genre_affinity": 4.65,
+            "svd_score": 4.59,
+            "author_match": 0
+          },
+          "reason": "TF-IDF 0.067 · thể loại 4.65★ · SVD 4.59 (Politics, Nonfiction, History)"
+        },
+        {
+          "b": 1283,
+          "score": 4.784,
+          "features": {
+            "cbf_cosine": 0.086,
+            "genre_affinity": 4.69,
+            "svd_score": 4.59,
+            "author_match": 0
+          },
+          "reason": "TF-IDF 0.086 · thể loại 4.69★ · SVD 4.59 (Fiction, Philosophy, Spirituality)"
+        },
+        {
+          "b": 9910,
+          "score": 4.783,
+          "features": {
+            "cbf_cosine": 0.089,
+            "genre_affinity": 4.68,
+            "svd_score": 4.59,
+            "author_match": 0
+          },
+          "reason": "TF-IDF 0.089 · thể loại 4.68★ · SVD 4.59 (History, Nonfiction, Science)"
+        },
+        {
+          "b": 3868,
+          "score": 4.782,
+          "features": {
+            "cbf_cosine": 0.058,
+            "genre_affinity": 4.7,
+            "svd_score": 4.59,
+            "author_match": 0
+          },
+          "reason": "TF-IDF 0.058 · thể loại 4.70★ · SVD 4.59 (Philosophy, Classics, Nonfiction)"
+        },
+        {
+          "b": 5765,
+          "score": 4.78,
+          "features": {
+            "cbf_cosine": 0.073,
+            "genre_affinity": 4.66,
+            "svd_score": 4.59,
+            "author_match": 0
+          },
+          "reason": "TF-IDF 0.073 · thể loại 4.66★ · SVD 4.59 (Science, Nonfiction, History)"
+        },
+        {
+          "b": 6544,
+          "score": 4.78,
+          "features": {
+            "cbf_cosine": 0.071,
+            "genre_affinity": 4.66,
+            "svd_score": 4.59,
+            "author_match": 0
+          },
+          "reason": "TF-IDF 0.071 · thể loại 4.66★ · SVD 4.59 (Historical Fiction, Historical, Fiction)"
+        },
+        {
+          "b": 1206,
+          "score": 4.778,
+          "features": {
+            "cbf_cosine": 0.111,
+            "genre_affinity": 4.67,
+            "svd_score": 4.59,
+            "author_match": 1
+          },
+          "reason": "TF-IDF 0.111 · thể loại 4.67★ · SVD 4.59 · cùng tác giả đã đọc (1) (Fiction, Romance, Philosophy)"
+        },
+        {
+          "b": 1967,
+          "score": 4.778,
+          "features": {
+            "cbf_cosine": 0.05,
+            "genre_affinity": 4.7,
+            "svd_score": 4.59,
+            "author_match": 0
+          },
+          "reason": "TF-IDF 0.050 · thể loại 4.70★ · SVD 4.59 (Philosophy, Nonfiction, Classics)"
+        },
+        {
+          "b": 1099,
+          "score": 4.778,
+          "features": {
+            "cbf_cosine": 0.05,
+            "genre_affinity": 4.66,
+            "svd_score": 4.59,
+            "author_match": 0
+          },
+          "reason": "TF-IDF 0.050 · thể loại 4.66★ · SVD 4.59 (Philosophy, Nonfiction, Classics)"
+        },
+        {
+          "b": 8160,
+          "score": 4.777,
+          "features": {
+            "cbf_cosine": 0.08,
+            "genre_affinity": 4.69,
+            "svd_score": 4.59,
+            "author_match": 0
+          },
+          "reason": "TF-IDF 0.080 · thể loại 4.69★ · SVD 4.59 (Politics, Nonfiction, History)"
+        },
+        {
+          "b": 3923,
+          "score": 4.777,
+          "features": {
+            "cbf_cosine": 0.048,
+            "genre_affinity": 4.7,
+            "svd_score": 4.59,
+            "author_match": 0
+          },
+          "reason": "TF-IDF 0.048 · thể loại 4.70★ · SVD 4.59 (Philosophy, Nonfiction, Classics)"
+        },
+        {
+          "b": 6928,
+          "score": 4.777,
+          "features": {
+            "cbf_cosine": 0.054,
+            "genre_affinity": 4.73,
+            "svd_score": 4.59,
+            "author_match": 0
+          },
+          "reason": "TF-IDF 0.054 · thể loại 4.73★ · SVD 4.59 (Economics, Politics, Philosophy)"
+        },
+        {
+          "b": 7444,
+          "score": 4.777,
+          "features": {
+            "cbf_cosine": 0.053,
+            "genre_affinity": 4.7,
+            "svd_score": 4.59,
+            "author_match": 0
+          },
+          "reason": "TF-IDF 0.053 · thể loại 4.70★ · SVD 4.59 (Philosophy, Nonfiction, Classics)"
+        }
+      ]
+    },
+    "12874": {
+      "weighted": [
+        {
+          "b": 27,
+          "score": 3.914,
+          "components": {
+            "CBF": 3.74,
+            "Item-CF": 4.0,
+            "UCF": 4.5,
+            "MF": 3.96
+          },
+          "reason": "CBF 3.74 · Item-CF 4.00 · UCF 4.50 · MF 3.96 (Fantasy, Fiction, Young Adult)"
+        },
+        {
+          "b": 25,
+          "score": 3.908,
+          "components": {
+            "CBF": 3.73,
+            "Item-CF": 4.0,
+            "UCF": 4.41,
+            "MF": 4.02
+          },
+          "reason": "CBF 3.73 · Item-CF 4.00 · UCF 4.41 · MF 4.02 (Fantasy, Fiction, Young Adult)"
+        },
+        {
+          "b": 9813,
+          "score": 3.83,
+          "components": {
+            "CBF": 3.48,
+            "Item-CF": 4.62,
+            "UCF": 3.44,
+            "MF": 3.58
+          },
+          "reason": "CBF 3.48 · Item-CF 4.62 · UCF 3.44 · MF 3.58 (Young Adult, Realistic Fiction, Fiction)"
+        },
+        {
+          "b": 78,
+          "score": 3.828,
+          "components": {
+            "CBF": 3.55,
+            "Item-CF": 4.2,
+            "UCF": 4.15,
+            "MF": 3.77
+          },
+          "reason": "CBF 3.55 · Item-CF 4.20 · UCF 4.15 · MF 3.77 (Fiction, Chick Lit, Contemporary)"
+        },
+        {
+          "b": 8195,
+          "score": 3.813,
+          "components": {
+            "CBF": 3.44,
+            "Item-CF": 4.56,
+            "UCF": 3.44,
+            "MF": 3.82
+          },
+          "reason": "CBF 3.44 · Item-CF 4.56 · UCF 3.44 · MF 3.82 (Nonfiction, Food, Health)"
+        },
+        {
+          "b": 3503,
+          "score": 3.812,
+          "components": {
+            "CBF": 3.5,
+            "Item-CF": 4.65,
+            "UCF": 3.44,
+            "MF": 3.25
+          },
+          "reason": "CBF 3.50 · Item-CF 4.65 · UCF 3.44 · MF 3.25 (Romance, Chick Lit, Fiction)"
+        },
+        {
+          "b": 862,
+          "score": 3.769,
+          "components": {
+            "CBF": 3.47,
+            "Item-CF": 3.44,
+            "UCF": 5.0,
+            "MF": 5.0
+          },
+          "reason": "CBF 3.47 · Item-CF 3.44 · UCF 5.00 · MF 5.00 (Fantasy, Fiction, Epic Fantasy)"
+        },
+        {
+          "b": 422,
+          "score": 3.757,
+          "components": {
+            "CBF": 3.74,
+            "Item-CF": 3.44,
+            "UCF": 4.71,
+            "MF": 3.85
+          },
+          "reason": "CBF 3.74 · Item-CF 3.44 · UCF 4.71 · MF 3.85 (Fantasy, Young Adult, Fiction)"
+        },
+        {
+          "b": 795,
+          "score": 3.754,
+          "components": {
+            "CBF": 3.48,
+            "Item-CF": 3.44,
+            "UCF": 4.96,
+            "MF": 4.88
+          },
+          "reason": "CBF 3.48 · Item-CF 3.44 · UCF 4.96 · MF 4.88 (Fiction, Contemporary, Humor)"
+        },
+        {
+          "b": 338,
+          "score": 3.752,
+          "components": {
+            "CBF": 3.6,
+            "Item-CF": 3.44,
+            "UCF": 4.76,
+            "MF": 4.43
+          },
+          "reason": "CBF 3.60 · Item-CF 3.44 · UCF 4.76 · MF 4.43 (Romance, Fiction, Contemporary)"
+        },
+        {
+          "b": 372,
+          "score": 3.751,
+          "components": {
+            "CBF": 3.54,
+            "Item-CF": 4.18,
+            "UCF": 4.13,
+            "MF": 3.13
+          },
+          "reason": "CBF 3.54 · Item-CF 4.18 · UCF 4.13 · MF 3.13 (Humor, Nonfiction, Memoir)"
+        },
+        {
+          "b": 853,
+          "score": 3.748,
+          "components": {
+            "CBF": 3.54,
+            "Item-CF": 3.44,
+            "UCF": 4.66,
+            "MF": 4.81
+          },
+          "reason": "CBF 3.54 · Item-CF 3.44 · UCF 4.66 · MF 4.81 (Young Adult, Fiction, Middle Grade)"
+        },
+        {
+          "b": 2324,
+          "score": 3.745,
+          "components": {
+            "CBF": 3.75,
+            "Item-CF": 3.44,
+            "UCF": 4.45,
+            "MF": 3.9
+          },
+          "reason": "CBF 3.75 · Item-CF 3.44 · UCF 4.45 · MF 3.90 (Classics, Historical Fiction, Childrens)"
+        },
+        {
+          "b": 6825,
+          "score": 3.744,
+          "components": {
+            "CBF": 3.38,
+            "Item-CF": 4.48,
+            "UCF": 3.55,
+            "MF": 3.58
+          },
+          "reason": "CBF 3.38 · Item-CF 4.48 · UCF 3.55 · MF 3.58 (Spirituality, Psychology, Nonfiction)"
+        },
+        {
+          "b": 9698,
+          "score": 3.742,
+          "components": {
+            "CBF": 3.56,
+            "Item-CF": 4.0,
+            "UCF": 3.44,
+            "MF": 4.16
+          },
+          "reason": "CBF 3.56 · Item-CF 4.00 · UCF 3.44 · MF 4.16 (Picture Books, Childrens, Fiction)"
+        },
+        {
+          "b": 8648,
+          "score": 3.742,
+          "components": {
+            "CBF": 3.55,
+            "Item-CF": 4.21,
+            "UCF": 3.44,
+            "MF": 3.56
+          },
+          "reason": "CBF 3.55 · Item-CF 4.21 · UCF 3.44 · MF 3.56 (Picture Books, Childrens, Fiction)"
+        },
+        {
+          "b": 3518,
+          "score": 3.74,
+          "components": {
+            "CBF": 3.59,
+            "Item-CF": 3.44,
+            "UCF": 4.34,
+            "MF": 4.78
+          },
+          "reason": "CBF 3.59 · Item-CF 3.44 · UCF 4.34 · MF 4.78 (Fiction, Young Adult, Humor)"
+        },
+        {
+          "b": 1,
+          "score": 3.736,
+          "components": {
+            "CBF": 3.5,
+            "Item-CF": 4.0,
+            "UCF": 4.23,
+            "MF": 3.63
+          },
+          "reason": "CBF 3.50 · Item-CF 4.00 · UCF 4.23 · MF 3.63 (Young Adult, Dystopia, Fiction)"
+        },
+        {
+          "b": 808,
+          "score": 3.728,
+          "components": {
+            "CBF": 3.6,
+            "Item-CF": 3.44,
+            "UCF": 4.8,
+            "MF": 4.16
+          },
+          "reason": "CBF 3.60 · Item-CF 3.44 · UCF 4.80 · MF 4.16 (Historical Fiction, Fiction, Young Adult)"
+        },
+        {
+          "b": 738,
+          "score": 3.726,
+          "components": {
+            "CBF": 3.64,
+            "Item-CF": 3.44,
+            "UCF": 4.49,
+            "MF": 4.25
+          },
+          "reason": "CBF 3.64 · Item-CF 3.44 · UCF 4.49 · MF 4.25 (Fantasy, Fiction, Childrens)"
+        },
+        {
+          "b": 3234,
+          "score": 3.726,
+          "components": {
+            "CBF": 3.8,
+            "Item-CF": 3.44,
+            "UCF": 4.45,
+            "MF": 3.48
+          },
+          "reason": "CBF 3.80 · Item-CF 3.44 · UCF 4.45 · MF 3.48 (Classics, Historical Fiction, Childrens)"
+        },
+        {
+          "b": 8956,
+          "score": 3.722,
+          "components": {
+            "CBF": 3.57,
+            "Item-CF": 3.44,
+            "UCF": 4.96,
+            "MF": 4.08
+          },
+          "reason": "CBF 3.57 · Item-CF 3.44 · UCF 4.96 · MF 4.08 (Horror, Childrens, Fiction)"
+        },
+        {
+          "b": 1185,
+          "score": 3.721,
+          "components": {
+            "CBF": 3.54,
+            "Item-CF": 3.44,
+            "UCF": 4.67,
+            "MF": 4.51
+          },
+          "reason": "CBF 3.54 · Item-CF 3.44 · UCF 4.67 · MF 4.51 (Fiction, Historical Fiction, Book Club)"
+        },
+        {
+          "b": 526,
+          "score": 3.718,
+          "components": {
+            "CBF": 3.49,
+            "Item-CF": 3.44,
+            "UCF": 4.83,
+            "MF": 4.56
+          },
+          "reason": "CBF 3.49 · Item-CF 3.44 · UCF 4.83 · MF 4.56 (Fiction, Mystery, Thriller)"
+        },
+        {
+          "b": 1545,
+          "score": 3.718,
+          "components": {
+            "CBF": 3.63,
+            "Item-CF": 3.44,
+            "UCF": 4.34,
+            "MF": 4.37
+          },
+          "reason": "CBF 3.63 · Item-CF 3.44 · UCF 4.34 · MF 4.37 (Classics, Childrens, Fiction)"
+        },
+        {
+          "b": 2049,
+          "score": 3.718,
+          "components": {
+            "CBF": 3.62,
+            "Item-CF": 3.44,
+            "UCF": 4.55,
+            "MF": 4.17
+          },
+          "reason": "CBF 3.62 · Item-CF 3.44 · UCF 4.55 · MF 4.17 (Childrens, Fiction, Middle Grade)"
+        },
+        {
+          "b": 603,
+          "score": 3.713,
+          "components": {
+            "CBF": 3.49,
+            "Item-CF": 3.44,
+            "UCF": 5.0,
+            "MF": 4.32
+          },
+          "reason": "CBF 3.49 · Item-CF 3.44 · UCF 5.00 · MF 4.32"
+        },
+        {
+          "b": 3675,
+          "score": 3.712,
+          "components": {
+            "CBF": 3.46,
+            "Item-CF": 4.32,
+            "UCF": 3.44,
+            "MF": 3.42
+          },
+          "reason": "CBF 3.46 · Item-CF 4.32 · UCF 3.44 · MF 3.42 (History, Nonfiction, Biography)"
+        },
+        {
+          "b": 7645,
+          "score": 3.711,
+          "components": {
+            "CBF": 3.49,
+            "Item-CF": 4.18,
+            "UCF": 3.44,
+            "MF": 3.66
+          },
+          "reason": "CBF 3.49 · Item-CF 4.18 · UCF 3.44 · MF 3.66 (Fiction, Mystery, Thriller)"
+        },
+        {
+          "b": 31,
+          "score": 3.707,
+          "components": {
+            "CBF": 3.57,
+            "Item-CF": 3.44,
+            "UCF": 4.54,
+            "MF": 4.36
+          },
+          "reason": "CBF 3.57 · Item-CF 3.44 · UCF 4.54 · MF 4.36 (Fiction, Historical Fiction, Book Club)"
+        }
+      ],
+      "stacking": [
+        {
+          "b": 27,
+          "score": 3.905,
+          "components": {
+            "CBF": 3.74,
+            "Item-CF": 4.0,
+            "UCF": 4.5,
+            "MF": 3.96
+          },
+          "reason": "Ridge(CBF 3.74, Item-CF 4.00, UCF 4.50, MF 3.96) (Fantasy, Fiction, Young Adult)"
+        },
+        {
+          "b": 25,
+          "score": 3.894,
+          "components": {
+            "CBF": 3.73,
+            "Item-CF": 4.0,
+            "UCF": 4.41,
+            "MF": 4.02
+          },
+          "reason": "Ridge(CBF 3.73, Item-CF 4.00, UCF 4.41, MF 4.02) (Fantasy, Fiction, Young Adult)"
+        },
+        {
+          "b": 862,
+          "score": 3.809,
+          "components": {
+            "CBF": 3.47,
+            "Item-CF": 3.44,
+            "UCF": 5.0,
+            "MF": 5.0
+          },
+          "reason": "Ridge(CBF 3.47, Item-CF 3.44, UCF 5.00, MF 5.00) (Fantasy, Fiction, Epic Fantasy)"
+        },
+        {
+          "b": 795,
+          "score": 3.79,
+          "components": {
+            "CBF": 3.48,
+            "Item-CF": 3.44,
+            "UCF": 4.96,
+            "MF": 4.88
+          },
+          "reason": "Ridge(CBF 3.48, Item-CF 3.44, UCF 4.96, MF 4.88) (Fiction, Contemporary, Humor)"
+        },
+        {
+          "b": 78,
+          "score": 3.78,
+          "components": {
+            "CBF": 3.55,
+            "Item-CF": 4.2,
+            "UCF": 4.15,
+            "MF": 3.77
+          },
+          "reason": "Ridge(CBF 3.55, Item-CF 4.20, UCF 4.15, MF 3.77) (Fiction, Chick Lit, Contemporary)"
+        },
+        {
+          "b": 338,
+          "score": 3.775,
+          "components": {
+            "CBF": 3.6,
+            "Item-CF": 3.44,
+            "UCF": 4.76,
+            "MF": 4.43
+          },
+          "reason": "Ridge(CBF 3.60, Item-CF 3.44, UCF 4.76, MF 4.43) (Romance, Fiction, Contemporary)"
+        },
+        {
+          "b": 422,
+          "score": 3.774,
+          "components": {
+            "CBF": 3.74,
+            "Item-CF": 3.44,
+            "UCF": 4.71,
+            "MF": 3.85
+          },
+          "reason": "Ridge(CBF 3.74, Item-CF 3.44, UCF 4.71, MF 3.85) (Fantasy, Young Adult, Fiction)"
+        },
+        {
+          "b": 853,
+          "score": 3.77,
+          "components": {
+            "CBF": 3.54,
+            "Item-CF": 3.44,
+            "UCF": 4.66,
+            "MF": 4.81
+          },
+          "reason": "Ridge(CBF 3.54, Item-CF 3.44, UCF 4.66, MF 4.81) (Young Adult, Fiction, Middle Grade)"
+        },
+        {
+          "b": 2324,
+          "score": 3.751,
+          "components": {
+            "CBF": 3.75,
+            "Item-CF": 3.44,
+            "UCF": 4.45,
+            "MF": 3.9
+          },
+          "reason": "Ridge(CBF 3.75, Item-CF 3.44, UCF 4.45, MF 3.90) (Classics, Historical Fiction, Childrens)"
+        },
+        {
+          "b": 808,
+          "score": 3.749,
+          "components": {
+            "CBF": 3.6,
+            "Item-CF": 3.44,
+            "UCF": 4.8,
+            "MF": 4.16
+          },
+          "reason": "Ridge(CBF 3.60, Item-CF 3.44, UCF 4.80, MF 4.16) (Historical Fiction, Fiction, Young Adult)"
+        },
+        {
+          "b": 3518,
+          "score": 3.748,
+          "components": {
+            "CBF": 3.59,
+            "Item-CF": 3.44,
+            "UCF": 4.34,
+            "MF": 4.78
+          },
+          "reason": "Ridge(CBF 3.59, Item-CF 3.44, UCF 4.34, MF 4.78) (Fiction, Young Adult, Humor)"
+        },
+        {
+          "b": 8956,
+          "score": 3.748,
+          "components": {
+            "CBF": 3.57,
+            "Item-CF": 3.44,
+            "UCF": 4.96,
+            "MF": 4.08
+          },
+          "reason": "Ridge(CBF 3.57, Item-CF 3.44, UCF 4.96, MF 4.08) (Horror, Childrens, Fiction)"
+        },
+        {
+          "b": 526,
+          "score": 3.742,
+          "components": {
+            "CBF": 3.49,
+            "Item-CF": 3.44,
+            "UCF": 4.83,
+            "MF": 4.56
+          },
+          "reason": "Ridge(CBF 3.49, Item-CF 3.44, UCF 4.83, MF 4.56) (Fiction, Mystery, Thriller)"
+        },
+        {
+          "b": 603,
+          "score": 3.741,
+          "components": {
+            "CBF": 3.49,
+            "Item-CF": 3.44,
+            "UCF": 5.0,
+            "MF": 4.32
+          },
+          "reason": "Ridge(CBF 3.49, Item-CF 3.44, UCF 5.00, MF 4.32)"
+        },
+        {
+          "b": 1185,
+          "score": 3.739,
+          "components": {
+            "CBF": 3.54,
+            "Item-CF": 3.44,
+            "UCF": 4.67,
+            "MF": 4.51
+          },
+          "reason": "Ridge(CBF 3.54, Item-CF 3.44, UCF 4.67, MF 4.51) (Fiction, Historical Fiction, Book Club)"
+        },
+        {
+          "b": 738,
+          "score": 3.734,
+          "components": {
+            "CBF": 3.64,
+            "Item-CF": 3.44,
+            "UCF": 4.49,
+            "MF": 4.25
+          },
+          "reason": "Ridge(CBF 3.64, Item-CF 3.44, UCF 4.49, MF 4.25) (Fantasy, Fiction, Childrens)"
+        },
+        {
+          "b": 268,
+          "score": 3.734,
+          "components": {
+            "CBF": 3.46,
+            "Item-CF": 3.44,
+            "UCF": 4.96,
+            "MF": 4.45
+          },
+          "reason": "Ridge(CBF 3.46, Item-CF 3.44, UCF 4.96, MF 4.45) (Fiction, Science Fiction, Dystopia)"
+        },
+        {
+          "b": 2049,
+          "score": 3.727,
+          "components": {
+            "CBF": 3.62,
+            "Item-CF": 3.44,
+            "UCF": 4.55,
+            "MF": 4.17
+          },
+          "reason": "Ridge(CBF 3.62, Item-CF 3.44, UCF 4.55, MF 4.17) (Childrens, Fiction, Middle Grade)"
+        },
+        {
+          "b": 3234,
+          "score": 3.726,
+          "components": {
+            "CBF": 3.8,
+            "Item-CF": 3.44,
+            "UCF": 4.45,
+            "MF": 3.48
+          },
+          "reason": "Ridge(CBF 3.80, Item-CF 3.44, UCF 4.45, MF 3.48) (Classics, Historical Fiction, Childrens)"
+        },
+        {
+          "b": 2481,
+          "score": 3.726,
+          "components": {
+            "CBF": 3.44,
+            "Item-CF": 3.44,
+            "UCF": 5.0,
+            "MF": 4.46
+          },
+          "reason": "Ridge(CBF 3.44, Item-CF 3.44, UCF 5.00, MF 4.46) (History, Nonfiction, Native American)"
+        },
+        {
+          "b": 9813,
+          "score": 3.726,
+          "components": {
+            "CBF": 3.48,
+            "Item-CF": 4.62,
+            "UCF": 3.44,
+            "MF": 3.58
+          },
+          "reason": "Ridge(CBF 3.48, Item-CF 4.62, UCF 3.44, MF 3.58) (Young Adult, Realistic Fiction, Fiction)"
+        },
+        {
+          "b": 1545,
+          "score": 3.72,
+          "components": {
+            "CBF": 3.63,
+            "Item-CF": 3.44,
+            "UCF": 4.34,
+            "MF": 4.37
+          },
+          "reason": "Ridge(CBF 3.63, Item-CF 3.44, UCF 4.34, MF 4.37) (Classics, Childrens, Fiction)"
+        },
+        {
+          "b": 31,
+          "score": 3.717,
+          "components": {
+            "CBF": 3.57,
+            "Item-CF": 3.44,
+            "UCF": 4.54,
+            "MF": 4.36
+          },
+          "reason": "Ridge(CBF 3.57, Item-CF 3.44, UCF 4.54, MF 4.36) (Fiction, Historical Fiction, Book Club)"
+        },
+        {
+          "b": 8195,
+          "score": 3.713,
+          "components": {
+            "CBF": 3.44,
+            "Item-CF": 4.56,
+            "UCF": 3.44,
+            "MF": 3.82
+          },
+          "reason": "Ridge(CBF 3.44, Item-CF 4.56, UCF 3.44, MF 3.82) (Nonfiction, Food, Health)"
+        },
+        {
+          "b": 190,
+          "score": 3.707,
+          "components": {
+            "CBF": 3.5,
+            "Item-CF": 3.44,
+            "UCF": 4.22,
+            "MF": 5.0
+          },
+          "reason": "Ridge(CBF 3.50, Item-CF 3.44, UCF 4.22, MF 5.00) (Nonfiction, Memoir, Book Club)"
+        },
+        {
+          "b": 1463,
+          "score": 3.707,
+          "components": {
+            "CBF": 3.5,
+            "Item-CF": 3.44,
+            "UCF": 4.22,
+            "MF": 5.0
+          },
+          "reason": "Ridge(CBF 3.50, Item-CF 3.44, UCF 4.22, MF 5.00)"
+        },
+        {
+          "b": 549,
+          "score": 3.707,
+          "components": {
+            "CBF": 3.54,
+            "Item-CF": 3.44,
+            "UCF": 4.36,
+            "MF": 4.65
+          },
+          "reason": "Ridge(CBF 3.54, Item-CF 3.44, UCF 4.36, MF 4.65) (Picture Books, Childrens, Fiction)"
+        },
+        {
+          "b": 857,
+          "score": 3.702,
+          "components": {
+            "CBF": 3.62,
+            "Item-CF": 3.44,
+            "UCF": 4.73,
+            "MF": 3.74
+          },
+          "reason": "Ridge(CBF 3.62, Item-CF 3.44, UCF 4.73, MF 3.74) (Mystery, Fiction, Young Adult)"
+        },
+        {
+          "b": 3503,
+          "score": 3.701,
+          "components": {
+            "CBF": 3.5,
+            "Item-CF": 4.65,
+            "UCF": 3.44,
+            "MF": 3.25
+          },
+          "reason": "Ridge(CBF 3.50, Item-CF 4.65, UCF 3.44, MF 3.25) (Romance, Chick Lit, Fiction)"
+        },
+        {
+          "b": 1159,
+          "score": 3.697,
+          "components": {
+            "CBF": 3.49,
+            "Item-CF": 3.44,
+            "UCF": 4.66,
+            "MF": 4.42
+          },
+          "reason": "Ridge(CBF 3.49, Item-CF 3.44, UCF 4.66, MF 4.42) (Fiction, Historical Fiction, Book Club)"
+        }
+      ],
+      "xgboost": [
+        {
+          "b": 3234,
+          "score": 4.385,
+          "features": {
+            "cbf_cosine": 0.204,
+            "genre_affinity": 3.73,
+            "svd_score": 3.45,
+            "author_match": 3
+          },
+          "reason": "TF-IDF 0.204 · thể loại 3.73★ · SVD 3.45 · cùng tác giả đã đọc (3) (Classics, Historical Fiction, Childrens)"
+        },
+        {
+          "b": 2556,
+          "score": 4.371,
+          "features": {
+            "cbf_cosine": 0.193,
+            "genre_affinity": 3.73,
+            "svd_score": 3.44,
+            "author_match": 3
+          },
+          "reason": "TF-IDF 0.193 · thể loại 3.73★ · SVD 3.44 · cùng tác giả đã đọc (3) (Classics, Historical Fiction, Childrens)"
+        },
+        {
+          "b": 1956,
+          "score": 4.357,
+          "features": {
+            "cbf_cosine": 0.203,
+            "genre_affinity": 3.73,
+            "svd_score": 3.43,
+            "author_match": 3
+          },
+          "reason": "TF-IDF 0.203 · thể loại 3.73★ · SVD 3.43 · cùng tác giả đã đọc (3) (Classics, Historical Fiction, Childrens)"
+        },
+        {
+          "b": 1253,
+          "score": 4.343,
+          "features": {
+            "cbf_cosine": 0.151,
+            "genre_affinity": 3.75,
+            "svd_score": 3.47,
+            "author_match": 0
+          },
+          "reason": "TF-IDF 0.151 · thể loại 3.75★ · SVD 3.47 (Classics, Fantasy, Childrens)"
+        },
+        {
+          "b": 1489,
+          "score": 4.332,
+          "features": {
+            "cbf_cosine": 0.176,
+            "genre_affinity": 3.73,
+            "svd_score": 3.42,
+            "author_match": 3
+          },
+          "reason": "TF-IDF 0.176 · thể loại 3.73★ · SVD 3.42 · cùng tác giả đã đọc (3) (Classics, Historical Fiction, Childrens)"
+        },
+        {
+          "b": 2324,
+          "score": 4.332,
+          "features": {
+            "cbf_cosine": 0.177,
+            "genre_affinity": 3.73,
+            "svd_score": 3.42,
+            "author_match": 3
+          },
+          "reason": "TF-IDF 0.177 · thể loại 3.73★ · SVD 3.42 · cùng tác giả đã đọc (3) (Classics, Historical Fiction, Childrens)"
+        },
+        {
+          "b": 2571,
+          "score": 4.325,
+          "features": {
+            "cbf_cosine": 0.172,
+            "genre_affinity": 3.73,
+            "svd_score": 3.44,
+            "author_match": 3
+          },
+          "reason": "TF-IDF 0.172 · thể loại 3.73★ · SVD 3.44 · cùng tác giả đã đọc (3) (Classics, Historical Fiction, Childrens)"
+        },
+        {
+          "b": 8699,
+          "score": 4.303,
+          "features": {
+            "cbf_cosine": 0.133,
+            "genre_affinity": 3.67,
+            "svd_score": 3.44,
+            "author_match": 1
+          },
+          "reason": "TF-IDF 0.133 · thể loại 3.67★ · SVD 3.44 · cùng tác giả đã đọc (1) (Classics, Childrens, Picture Books)"
+        },
+        {
+          "b": 422,
+          "score": 4.269,
+          "features": {
+            "cbf_cosine": 0.167,
+            "genre_affinity": 3.81,
+            "svd_score": 3.53,
+            "author_match": 5
+          },
+          "reason": "TF-IDF 0.167 · thể loại 3.81★ · SVD 3.53 · cùng tác giả đã đọc (5) (Fantasy, Young Adult, Fiction)"
+        },
+        {
+          "b": 25,
+          "score": 4.266,
+          "features": {
+            "cbf_cosine": 0.164,
+            "genre_affinity": 3.81,
+            "svd_score": 3.7,
+            "author_match": 5
+          },
+          "reason": "TF-IDF 0.164 · thể loại 3.81★ · SVD 3.70 · cùng tác giả đã đọc (5) (Fantasy, Fiction, Young Adult)"
+        },
+        {
+          "b": 3753,
+          "score": 4.263,
+          "features": {
+            "cbf_cosine": 0.133,
+            "genre_affinity": 3.77,
+            "svd_score": 3.43,
+            "author_match": 5
+          },
+          "reason": "TF-IDF 0.133 · thể loại 3.77★ · SVD 3.43 · cùng tác giả đã đọc (5) (Fantasy, Harry Potter, Fiction)"
+        },
+        {
+          "b": 4937,
+          "score": 4.258,
+          "features": {
+            "cbf_cosine": 0.121,
+            "genre_affinity": 3.86,
+            "svd_score": 3.45,
+            "author_match": 0
+          },
+          "reason": "TF-IDF 0.121 · thể loại 3.86★ · SVD 3.45 (Fiction, Young Adult, Middle Grade)"
+        },
+        {
+          "b": 5827,
+          "score": 4.257,
+          "features": {
+            "cbf_cosine": 0.162,
+            "genre_affinity": 3.73,
+            "svd_score": 3.44,
+            "author_match": 3
+          },
+          "reason": "TF-IDF 0.162 · thể loại 3.73★ · SVD 3.44 · cùng tác giả đã đọc (3) (Historical Fiction, Classics, Childrens)"
+        },
+        {
+          "b": 4687,
+          "score": 4.255,
+          "features": {
+            "cbf_cosine": 0.129,
+            "genre_affinity": 3.82,
+            "svd_score": 3.45,
+            "author_match": 0
+          },
+          "reason": "TF-IDF 0.129 · thể loại 3.82★ · SVD 3.45 (Fantasy, Middle Grade, Childrens)"
+        },
+        {
+          "b": 6308,
+          "score": 4.255,
+          "features": {
+            "cbf_cosine": 0.123,
+            "genre_affinity": 3.74,
+            "svd_score": 3.44,
+            "author_match": 0
+          },
+          "reason": "TF-IDF 0.123 · thể loại 3.74★ · SVD 3.44 (Fantasy, Young Adult, Fiction)"
+        },
+        {
+          "b": 3275,
+          "score": 4.243,
+          "features": {
+            "cbf_cosine": 0.137,
+            "genre_affinity": 3.77,
+            "svd_score": 3.45,
+            "author_match": 5
+          },
+          "reason": "TF-IDF 0.137 · thể loại 3.77★ · SVD 3.45 · cùng tác giả đã đọc (5) (Fantasy, Harry Potter, Fiction)"
+        },
+        {
+          "b": 5490,
+          "score": 4.237,
+          "features": {
+            "cbf_cosine": 0.125,
+            "genre_affinity": 3.82,
+            "svd_score": 3.45,
+            "author_match": 0
+          },
+          "reason": "TF-IDF 0.125 · thể loại 3.82★ · SVD 3.45 (Fantasy, Middle Grade, Childrens)"
+        },
+        {
+          "b": 6141,
+          "score": 4.235,
+          "features": {
+            "cbf_cosine": 0.147,
+            "genre_affinity": 3.81,
+            "svd_score": 3.44,
+            "author_match": 5
+          },
+          "reason": "TF-IDF 0.147 · thể loại 3.81★ · SVD 3.44 · cùng tác giả đã đọc (5) (Fantasy, Harry Potter, Fiction)"
+        },
+        {
+          "b": 9081,
+          "score": 4.23,
+          "features": {
+            "cbf_cosine": 0.132,
+            "genre_affinity": 3.82,
+            "svd_score": 3.41,
+            "author_match": 0
+          },
+          "reason": "TF-IDF 0.132 · thể loại 3.82★ · SVD 3.41 (Fantasy, Childrens, Middle Grade)"
+        },
+        {
+          "b": 1373,
+          "score": 4.217,
+          "features": {
+            "cbf_cosine": 0.135,
+            "genre_affinity": 3.75,
+            "svd_score": 3.45,
+            "author_match": 0
+          },
+          "reason": "TF-IDF 0.135 · thể loại 3.75★ · SVD 3.45 (Fantasy, Childrens, Fiction)"
+        },
+        {
+          "b": 386,
+          "score": 4.213,
+          "features": {
+            "cbf_cosine": 0.12,
+            "genre_affinity": 3.73,
+            "svd_score": 3.43,
+            "author_match": 0
+          },
+          "reason": "TF-IDF 0.120 · thể loại 3.73★ · SVD 3.43 (Fiction, Young Adult, Historical Fiction)"
+        },
+        {
+          "b": 4107,
+          "score": 4.213,
+          "features": {
+            "cbf_cosine": 0.11,
+            "genre_affinity": 3.77,
+            "svd_score": 3.44,
+            "author_match": 0
+          },
+          "reason": "TF-IDF 0.110 · thể loại 3.77★ · SVD 3.44 (Harry Potter, Fantasy, Fiction)"
+        },
+        {
+          "b": 7345,
+          "score": 4.19,
+          "features": {
+            "cbf_cosine": 0.128,
+            "genre_affinity": 3.71,
+            "svd_score": 3.43,
+            "author_match": 0
+          },
+          "reason": "TF-IDF 0.128 · thể loại 3.71★ · SVD 3.43 (Young Adult, Fiction, Middle Grade)"
+        },
+        {
+          "b": 47,
+          "score": 4.184,
+          "features": {
+            "cbf_cosine": 0.065,
+            "genre_affinity": 3.68,
+            "svd_score": 3.9,
+            "author_match": 0
+          },
+          "reason": "TF-IDF 0.065 · thể loại 3.68★ · SVD 3.90 (Historical Fiction, Fiction, Young Adult)"
+        },
+        {
+          "b": 4296,
+          "score": 4.178,
+          "features": {
+            "cbf_cosine": 0.119,
+            "genre_affinity": 3.73,
+            "svd_score": 3.45,
+            "author_match": 0
+          },
+          "reason": "TF-IDF 0.119 · thể loại 3.73★ · SVD 3.45 (Classics, Childrens, Fiction)"
+        },
+        {
+          "b": 5959,
+          "score": 4.176,
+          "features": {
+            "cbf_cosine": 0.12,
+            "genre_affinity": 3.84,
+            "svd_score": 3.45,
+            "author_match": 0
+          },
+          "reason": "TF-IDF 0.120 · thể loại 3.84★ · SVD 3.45 (Historical Fiction, Middle Grade, Fiction)"
+        },
+        {
+          "b": 7081,
+          "score": 4.176,
+          "features": {
+            "cbf_cosine": 0.111,
+            "genre_affinity": 3.83,
+            "svd_score": 3.43,
+            "author_match": 0
+          },
+          "reason": "TF-IDF 0.111 · thể loại 3.83★ · SVD 3.43 (Fantasy, Young Adult, Fiction)"
+        },
+        {
+          "b": 2101,
+          "score": 4.173,
+          "features": {
+            "cbf_cosine": 0.129,
+            "genre_affinity": 3.77,
+            "svd_score": 3.45,
+            "author_match": 5
+          },
+          "reason": "TF-IDF 0.129 · thể loại 3.77★ · SVD 3.45 · cùng tác giả đã đọc (5) (Fantasy, Harry Potter, Fiction)"
+        },
+        {
+          "b": 2472,
+          "score": 4.173,
+          "features": {
+            "cbf_cosine": 0.135,
+            "genre_affinity": 3.82,
+            "svd_score": 3.44,
+            "author_match": 0
+          },
+          "reason": "TF-IDF 0.135 · thể loại 3.82★ · SVD 3.44 (Fantasy, Middle Grade, Childrens)"
+        },
+        {
+          "b": 7846,
+          "score": 4.166,
+          "features": {
+            "cbf_cosine": 0.113,
+            "genre_affinity": 3.83,
+            "svd_score": 3.44,
+            "author_match": 0
+          },
+          "reason": "TF-IDF 0.113 · thể loại 3.83★ · SVD 3.44 (Fantasy, Animals, Childrens)"
+        }
+      ]
+    }
+  },
+  "built_seconds": 53.45
+}
